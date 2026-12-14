@@ -177,13 +177,13 @@ nav.in{position:static;background:none;margin:4px 0 0;padding:4px 0}
 
 <section class="step card" id="s-post" data-rw="100" data-name="參加貼文">
 <h2>帶著封面發一則參加推文</h2>
-<p class="hint">不喜歡就按「換一篇」，滿意就按「一鍵發推（附封面）」。</p>
+<p class="hint">不喜歡就按「換一篇」，滿意就按「一鍵發推（附封面）」。手機會直接帶圖分享；電腦會先把封面複製好，打開 X 後在推文框按 <b>Ctrl+V</b> 貼上封面。</p>
 <img id="pCover" alt="你的直播封面" class="hero" hidden>
 <p class="hint" id="pCoverHint">還沒做封面？回到上一步做好，這裡會自動帶入。</p>
 <label for="pName">你的名字</label>
 <input id="pName" class="nm-in" type="text" maxlength="20" placeholder="例如：飯糰泉" autocomplete="off">
 <div class="tpl"><pre id="pTxt"></pre><div class="row"><button type="button" class="btn y" id="pNext">換一篇</button><a class="btn" id="pGo" target="_blank" rel="noopener">一鍵發推（附封面）</a></div></div>
-<p class="note" id="pPaste" hidden>封面已複製！在推文框按 <b>Ctrl+V</b>（Mac 是 ⌘+V）貼上封面，再按「發佈」。</p>
+<p class="note" id="pPaste" hidden></p>
 <label for="postLink">（選填）貼上你的推文連結</label>
 <input id="postLink" type="url" inputmode="url" placeholder="https://x.com/…" autocomplete="off">
 </section>
@@ -378,7 +378,14 @@ function rr(){var n=nm()==='我'?'':nm();var t=YTT[ti](n||'VTuber 聯動').repla
  $('rTags').textContent=YT_TAGS}
 window.rbTextRefresh=function(){rq();rp();rr()};
 $('qNext').addEventListener('click',function(){qi=(qi+1+Math.floor(Math.random()*(QUOTES.length-1)))%QUOTES.length;rq()});
-$('pGo').addEventListener('click',function(e){var b=window.rbCoverBlob,url=this.href;if(!b)return;var f=new File([b],'飯糰聖誕嘉年華_封面.png',{type:'image/png'});if(navigator.canShare&&/Android|iPhone|iPad/i.test(navigator.userAgent)&&navigator.canShare({files:[f]})){e.preventDefault();navigator.share({files:[f],text:$('pTxt').textContent}).catch(function(){window.open(url,'_blank')});return}if(navigator.clipboard&&window.ClipboardItem){e.preventDefault();navigator.clipboard.write([new ClipboardItem({'image/png':b})]).then(function(){$('pPaste').hidden=false}).catch(function(){$('pPaste').hidden=true}).then(function(){window.open(url,'_blank')})}});
+(function(){var d=null;try{d=localStorage.getItem('rb_cover_v1')}catch(e){}if(!d)return;var im=new Image();im.onload=function(){var c=document.createElement('canvas');c.width=im.width;c.height=im.height;c.getContext('2d').drawImage(im,0,0);c.toBlob(function(bl){if(!window.rbCoverBlob)window.rbCoverBlob=bl},'image/png')};im.src=d;var pc=$('pCover');pc.src=d;pc.hidden=false;$('pCoverHint').textContent='這張封面會跟著推文一起發。'})();
+var MOBILE=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+$('pGo').addEventListener('click',function(e){var b=window.rbCoverBlob,url=this.href,m=$('pPaste');if(!b){e.preventDefault();m.innerHTML='還沒有封面。請先回到第 3 步按「產生封面圖」，再回來按這個按鈕。';m.hidden=false;return}
+ var f=new File([b],'飯糰聖誕嘉年華_封面.png',{type:'image/png'});
+ if(MOBILE&&navigator.canShare&&navigator.canShare({files:[f]})){e.preventDefault();navigator.share({files:[f],text:$('pTxt').textContent}).catch(function(){window.open(url,'_blank')});return}
+ e.preventDefault();
+ var go=function(ok){m.innerHTML=ok?'<b>封面已經複製好了！</b>在剛打開的 X 推文框裡按 <b>Ctrl+V</b>（Mac 按 <b>⌘+V</b>），封面就會貼上去，再按「發佈」。':'這個瀏覽器不能自動複製圖片。請在上面的封面圖按右鍵「複製圖片」，再到 X 推文框按 Ctrl+V 貼上。';m.hidden=false;var w=window.open(url,'_blank');if(!w){m.innerHTML+='<br><a class="btn" target="_blank" rel="noopener" href="'+url+'">打開 X 推文框</a>'}};
+ try{navigator.clipboard.write([new ClipboardItem({'image/png':b})]).then(function(){go(true)},function(){go(false)})}catch(err){go(false)}});
 $('pNext').addEventListener('click',function(){pi=(pi+1+Math.floor(Math.random()*(POSTS.length-1)))%POSTS.length;rp()});
 $('rNext').addEventListener('click',function(){ti=(ti+1+Math.floor(Math.random()*(YTT.length-1)))%YTT.length;rr()});
 $('rCopyT').addEventListener('click',function(){copy($('rTitle').textContent,this)});$('rCopyD').addEventListener('click',function(){copy($('rDesc').textContent,this)});$('rCopyG').addEventListener('click',function(){copy($('rTags').textContent,this)});
@@ -427,7 +434,7 @@ function draw(){if(!started)return;var my=++busy;Promise.all([load(bgf(S.bg)),lo
  if(!S.img){ctx.save();ctx.fillStyle='rgba(255,255,255,.82)';var px=S.side==='R'?1060:100;rr(px,300,760,300,40);ctx.fill();ctx.fillStyle='#c9304a';ctx.font='700 56px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('角色會放在這裡',px+380,420);ctx.font='400 36px sans-serif';ctx.fillText('先在上面選一張圖片',px+380,500);ctx.restore()}
 }).catch(function(){})}
 document.getElementById('gmake').addEventListener('click',function(){var b=this;if(!S.img){b.textContent='請先選一張角色圖';setTimeout(function(){b.textContent='產生封面圖'},1800);return}
- var u=cv.toDataURL('image/jpeg',0.9);var im=document.getElementById('gimg');im.src=u;var dl=document.getElementById('gdl');if(CAN_DL&&dl){dl.href=u;dl.hidden=false}cv.toBlob(function(bl){window.rbCoverBlob=bl},'image/png');var pc=document.getElementById('pCover');pc.src=u;pc.hidden=false;document.getElementById('pCoverHint').textContent='這張封面會跟著推文一起發。';var o=document.getElementById('gout');o.hidden=false;o.scrollIntoView({behavior:'smooth',block:'start'})});
+ var u=cv.toDataURL('image/jpeg',0.9);var im=document.getElementById('gimg');im.src=u;var dl=document.getElementById('gdl');if(CAN_DL&&dl){dl.href=u;dl.hidden=false}cv.toBlob(function(bl){window.rbCoverBlob=bl},'image/png');try{localStorage.setItem('rb_cover_v1',cv.toDataURL('image/jpeg',0.85))}catch(e){try{localStorage.setItem('rb_cover_v1',cv.toDataURL('image/jpeg',0.6))}catch(e2){}}var pc=document.getElementById('pCover');pc.src=u;pc.hidden=false;document.getElementById('pCoverHint').textContent='這張封面會跟著推文一起發。';var o=document.getElementById('gout');o.hidden=false;o.scrollIntoView({behavior:'smooth',block:'start'})});
 })();
 
 (function(){
