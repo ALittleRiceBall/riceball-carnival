@@ -1,0 +1,487 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>飯糰聖誕嘉年華｜一鍵造勢包</title>
+<meta property="og:title" content="飯糰聖誕嘉年華｜一鍵造勢包">
+<meta property="og:description" content="12/25（五）21:00 Minecraft 聖誕樂園 VTuber 聯動。一步一步完成造勢任務領飯糰幣，附直播封面生成器與素材包。">
+<meta property="og:image" content="https://alittlericeball.github.io/riceball-carnival/promo/cover_castle_A.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="claude:search" content="給活動參加者的一鍵造勢包，一步一步完成造勢任務領飯糰幣：登記 Minecraft ID、轉推、發參加貼文、做直播封面、建待機室、邀朋友，最後複製登記訊息。按一下就開啟寫好的推文、一鍵複製 YouTube 待機室與 Twitch 的標題、說明欄和標籤，並附可直接使用的直播封面、去背 Logo、標籤與飯糰貼紙。可愛的聖誕糖果風單頁，手機也好按。">
+<style>
+:root{--r:#e8475f;--r2:#c9304a;--g:#2f9e6b;--y:#ffd86b;--ink:#4a3b3b;--mut:#8a6b6b;--line:#ffe3df;--soft:#fff3f0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:linear-gradient(#fff3f0,#fff9e8) fixed;color:var(--ink);line-height:1.7;font-size:16px}
+.w{max-width:780px;margin:0 auto;padding:16px 14px 80px}
+h1{text-align:center;color:var(--r);font-size:28px;margin:6px 0 2px;text-wrap:balance}
+.sub{text-align:center;color:var(--mut);margin-bottom:12px}
+.hero{width:100%;border-radius:20px;display:block;box-shadow:0 4px 0 #f3d4d0}
+nav{position:sticky;top:0;z-index:5;background:#fff3f0ee;backdrop-filter:blur(6px);display:flex;gap:6px;overflow-x:auto;padding:8px 2px;margin:10px -2px}
+nav.sub2{position:static;background:none;flex-wrap:wrap;overflow:visible;margin:6px 0}
+nav a{flex:0 0 auto;background:#fff;border:1.5px solid #ffd0cc;border-radius:999px;padding:4px 12px;text-decoration:none;color:var(--r);font-size:14px;font-weight:700}
+section{scroll-margin-top:60px}
+.card{background:#fff;border-radius:20px;padding:16px 18px;margin:16px 0;box-shadow:0 4px 0 #f3d4d0;border:2px solid var(--line)}
+h2{margin:0 0 4px;font-size:20px;color:var(--g);display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+h3{margin:16px 0 4px;font-size:16px;color:var(--r2)}
+.rw{background:var(--r);color:#fff;border-radius:999px;padding:1px 12px;font-size:13px;font-weight:700}
+.hint{color:var(--mut);font-size:14px;margin:2px 0 8px}
+.tpl{background:var(--soft);border-radius:14px;padding:10px 12px;margin:10px 0}
+.tpl b{color:var(--r2)}
+pre{white-space:pre-wrap;word-break:break-word;font-family:inherit;margin:6px 0 8px;font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{flex:1 1 150px;display:inline-block;text-align:center;background:var(--r);color:#fff;border:0;border-radius:999px;padding:11px 14px;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer;font-family:inherit}
+.btn.y{background:var(--y);color:var(--ink)}.btn.g{background:var(--g)}.btn.w{background:#fff;color:var(--r);border:2px solid var(--r)}
+.btn.big{display:block;width:100%;font-size:18px;padding:14px;margin:10px 0}
+.btn:focus-visible,nav a:focus-visible,input:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}th{color:var(--r2);white-space:nowrap}td.n{font-weight:700;color:var(--r);white-space:nowrap;text-align:right}
+.note{background:var(--y);border-radius:14px;padding:10px 14px;margin:12px 0}
+label{display:block;font-weight:700;margin-top:8px;font-size:14px}
+input{width:100%;border:2px solid #ffd0cc;border-radius:12px;padding:10px;font-size:16px;font-family:inherit}
+ol,ul{padding-left:22px;margin:6px 0}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:8px}
+.im{background:var(--soft);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:4px}
+.im img{width:100%;border-radius:10px;display:block;background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/16px 16px}
+.im .nm{font-weight:700;font-size:14px}.im .ds{font-size:13px;color:var(--mut);flex:1}
+.im a{font-size:14px;font-weight:700;color:var(--r);text-align:center;border:1.5px solid var(--r);border-radius:999px;padding:4px;text-decoration:none;background:#fff}
+.gal.tall{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.im img{max-height:320px;object-fit:contain}.cnt{font-size:13px;color:var(--mut);font-weight:400}
+details{background:var(--soft);border-radius:12px;padding:8px 12px;margin:8px 0}summary{font-weight:700;cursor:pointer}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:15px}.kv b{color:var(--r2);white-space:nowrap}
+.tabs{position:sticky;top:0;z-index:6;background:#fff3f0f2;backdrop-filter:blur(6px);display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px 0;margin:8px 0}
+.tabs button{border:2px solid #ffc7c1;background:#fff;color:var(--r);border-radius:14px;padding:8px 4px;font-weight:700;font-size:15px;line-height:1.3;font-family:inherit;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--r);color:#fff;border-color:var(--r)}
+.tabs button:focus-visible,.seg button:focus-visible,.bgb:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.panel[hidden]{display:none}
+nav.in{position:static;background:none;margin:4px 0 0;padding:4px 0}
+.vh{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.up{display:block;text-align:center;background:var(--g);color:#fff;border-radius:999px;padding:13px;font-size:17px;cursor:pointer;margin:6px 0}
+.bgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.bgb{border:3px solid transparent;background:var(--soft);border-radius:12px;padding:4px;cursor:pointer;font-weight:700;font-size:13px;font-family:inherit;color:var(--ink)}
+.bgb img{width:100%;border-radius:8px;display:block}.bgb.on{border-color:var(--r)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.seg button{flex:1 1 140px;border:2px solid #ffc7c1;background:#fff;border-radius:999px;padding:9px;font-weight:700;font-size:15px;font-family:inherit;color:var(--r);cursor:pointer}.seg button.on{background:var(--r);color:#fff;border-color:var(--r)}
+.sl{display:grid;grid-template-columns:48px 1fr;align-items:center;gap:8px}.sl label{margin:0}.sl input{padding:0;border:0;accent-color:var(--r)}
+#gcv{width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 4px 0 #f3d4d0;background:#eee}
+
+.wz-top{position:sticky;top:58px;z-index:4;padding:10px 14px}
+.wz-coin{text-align:center;font-weight:700;color:var(--r2);font-size:17px}.wz-coin b{font-size:28px;color:var(--r);margin:0 4px;display:inline-block}
+.wz-coin b.pop{animation:pop .6s}@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.6)}100%{transform:scale(1)}}
+#wzTitle{display:inline-block;margin-left:8px;background:var(--y);color:var(--ink);border-radius:999px;padding:0 10px;font-size:13px}#wzTitle:empty{display:none}
+.wz-bar{height:10px;background:#ffe3df;border-radius:999px;overflow:hidden;margin:6px 0}.wz-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff8fa3,var(--r));transition:width .4s}
+.wz-dots{list-style:none;display:flex;justify-content:space-between;gap:4px;padding:0;margin:4px 0 0}
+.wz-dots button{width:100%;border:2px solid #ffc7c1;background:#fff;color:var(--r);border-radius:12px;padding:3px 0;font-weight:700;font-size:13px;line-height:1.2;cursor:pointer;font-family:inherit}
+.wz-dots li{flex:1}.wz-dots button.cur{outline:3px solid var(--g);outline-offset:1px}.wz-dots button.done{background:var(--g);border-color:var(--g);color:#fff}.wz-dots button.skip{background:#eee;border-color:#ddd;color:#999}
+.wz-dots small{display:block;font-weight:400;font-size:11px}
+.wz-tip{margin:6px 0 0;text-align:center}
+.step[hidden]{display:none}
+.st-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}.st-n{background:var(--g);color:#fff;border-radius:999px;padding:1px 12px;font-weight:700;font-size:14px}
+.st-state{font-size:14px;font-weight:700;color:var(--g)}
+.st-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;border-top:2px dashed var(--line);padding-top:12px}
+.st-foot .btn{flex:2 1 200px}.st-foot .btn.w{flex:1 1 120px}
+.wz-err{color:var(--r2);font-weight:700;margin:6px 0 0;min-height:0}
+.wz-sum{background:var(--soft);border-radius:14px;padding:10px 14px}.wz-sum li{margin:2px 0}.wz-sum .tot{font-size:20px;font-weight:700;color:var(--r)}
+.lnk{background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;font-family:inherit;font-size:14px}
+.toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.6);background:#fff;border:4px solid var(--r);color:var(--r);border-radius:24px;padding:16px 28px;font-size:28px;font-weight:900;box-shadow:0 8px 0 #f3d4d0;opacity:0;pointer-events:none;z-index:50;transition:all .25s;text-align:center;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}.toast small{display:block;font-size:15px;color:var(--ink);font-weight:700}
+@media (max-width:480px){.wz-dots small{display:none}.wz-top{top:54px}}
+@media (prefers-reduced-motion:reduce){.toast,.wz-bar i{transition:none}.wz-coin b.pop{animation:none}}
+.who{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:14px;color:var(--mut);margin:4px 0}.who b{color:var(--r2)}
+.who[hidden]{display:none}#sync{font-weight:700;color:var(--g)}#sync.err{color:var(--r2)}
+</style><script>window.RB_API='';</script>
+</head><body><div class="w">
+<h1>飯糰聖誕嘉年華　一鍵造勢包</h1>
+<div class="tabs" role="tablist" aria-label="分頁">
+<button role="tab" id="t-promo" aria-controls="promo" aria-selected="true">造勢任務</button>
+<button role="tab" id="t-assets" aria-controls="assets" aria-selected="false">素材包</button>
+<button role="tab" id="t-faq" aria-controls="faq-p" aria-selected="false">常見問題</button>
+</div>
+<div class="panel" id="promo" role="tabpanel" aria-labelledby="t-promo">
+<section class="card" id="login" hidden>
+<h2>登入造勢任務</h2>
+<p class="hint">用報名表填的 Minecraft ID 登入。第一次登入時自己設一組 4 位數密碼，之後換手機也能接著做。</p>
+<label for="lgMc">Minecraft ID</label>
+<input id="lgMc" type="text" maxlength="16" placeholder="例如：ALittleRiceBall" autocomplete="username" autocapitalize="off" spellcheck="false">
+<label for="lgPin">4 位數密碼</label>
+<input id="lgPin" type="password" inputmode="numeric" maxlength="4" placeholder="例如：1225" autocomplete="current-password">
+<p class="wz-err" id="lgErr" role="alert"></p>
+<button type="button" class="btn big" id="lgGo">登入</button>
+<p class="hint">忘記密碼請在 Discord 找主辦重設。</p>
+</section>
+<div class="who" id="who" hidden><span id="whoTxt"></span><span id="sync"></span><button type="button" class="lnk" id="lgOut">登出</button></div>
+<div class="card wz-top">
+<div class="wz-coin" aria-live="polite">目前可領 <b id="wzCoin">0</b> 飯糰幣<span id="wzTitle"></span></div>
+<div class="wz-bar" aria-hidden="true"><i id="wzBar"></i></div>
+<ol class="wz-dots" id="wzDots" aria-label="步驟"></ol>
+<p class="hint wz-tip">每完成一步加飯糰幣，都可以跳過。</p>
+</div>
+
+<section class="step card" id="s-me" data-rw="20" data-name="報到">
+<h2>登記名字和 Minecraft ID</h2>
+<p class="hint">後面的推文、封面、登記都會自動帶入。</p>
+<label for="wzName">你的名字（直播用的名字）</label>
+<input id="wzName" type="text" maxlength="20" placeholder="例如：飯糰泉" autocomplete="off">
+<div id="mcWrap"><label for="wzMc">Minecraft ID（遊戲裡的名字）</label>
+<input id="wzMc" type="text" maxlength="16" placeholder="例如：ALittleRiceBall" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<label for="lk">（選填）你的頻道或待機室連結</label>
+<input id="lk" type="url" inputmode="url" placeholder="https://youtube.com/live/… 或 https://twitch.tv/…" autocomplete="off">
+<p class="wz-err" id="meErr" role="alert"></p>
+<details><summary>全部步驟和獎勵一覽</summary>
+<table>
+<tr><th>步驟</th><th>獎勵</th></tr>
+<tr><td>1. 登記名字和 Minecraft ID</td><td class="n">+20</td></tr>
+<tr><td>2. 轉推主辦的活動貼文</td><td class="n">+50</td></tr>
+<tr><td>3. 發自己的「我要參加」貼文</td><td class="n">+100</td></tr>
+<tr><td>4. 做好自己的直播封面</td><td class="n">+80</td></tr>
+<tr><td>5. 建好 12/25 的 YouTube 待機室或 Twitch 時間表</td><td class="n">+300 和稱號「聖誕先鋒」</td></tr>
+<tr><td>6. 邀朋友報名</td><td class="n">每人 +80，最多 3 人</td></tr>
+<tr><td>7. 送出登記訊息</td><td class="n">領取全部獎勵</td></tr>
+</table>
+<p class="hint">每人造勢獎勵上限 500 飯糰幣，登記到 12/24（四）23:59。飯糰幣可以在聖誕大街買聖誕衣服、坐騎、寵物和稱號。</p>
+</details>
+</section>
+
+<section class="step card" id="s-rt" data-rw="50" data-name="轉推">
+<h2>轉推主辦的活動貼文</h2>
+<p class="hint">把主辦置頂的活動推文按「轉推」，回來按完成。</p>
+<a class="btn big w" id="rt" href="https://x.com/ALittleRiceBall" target="_blank" rel="noopener">前往主辦 X 轉推</a>
+</section>
+
+<section class="step card" id="s-post" data-rw="100" data-name="參加貼文">
+<h2>發一則參加推文</h2>
+<p class="hint">不喜歡就按「換一篇」，滿意就按「一鍵發推」。</p>
+<label for="pName">你的名字</label>
+<input id="pName" class="nm-in" type="text" maxlength="20" placeholder="例如：飯糰泉" autocomplete="off">
+<div class="tpl"><pre id="pTxt"></pre><div class="row"><button type="button" class="btn y" id="pNext">換一篇</button><a class="btn" id="pGo" target="_blank" rel="noopener">一鍵發推</a></div></div>
+<label for="postLink">（選填）貼上你的推文連結</label>
+<input id="postLink" type="url" inputmode="url" placeholder="https://x.com/…" autocomplete="off">
+</section>
+
+<section class="step card" id="s-cover" data-rw="80" data-name="直播封面">
+<h2>做你的直播封面</h2>
+<p class="hint">上傳角色圖，封面自動排好（圖片不會上傳）。</p>
+<div id="gen">
+<h3>1. 上傳角色圖</h3>
+<label class="up" for="gfile">選擇圖片（去背 PNG 最好看）</label>
+<input id="gfile" type="file" accept="image/*" class="vh">
+<p class="hint" id="gfinfo">還沒選圖片。沒有去背的圖會自動加上糖果相框。</p>
+<canvas id="gcv" width="1920" height="1080" aria-label="封面預覽"></canvas>
+<p class="hint">上面是即時預覽，下面每改一項都會馬上更新。</p>
+<h3>2. 選背景</h3>
+<div class="bgs" id="gbgs"></div>
+<h3>3. 版型</h3>
+<div class="seg" id="gside"><button type="button" data-v="R" class="on">角色在右邊</button><button type="button" data-v="L">角色在左邊</button></div>
+<div class="seg" id="gvar"><button type="button" data-v="A" class="on">12.25＋今晚 21:00</button><button type="button" data-v="B">我也參加＋日期時間</button></div>
+<h3>4. 名字（會自動帶入第 1 步填的名字）</h3>
+<input id="gname" type="text" maxlength="16" placeholder="例如：飯糰泉" autocomplete="off">
+<h3>5. 微調角色</h3>
+<div class="sl"><label for="gsc">大小</label><input id="gsc" type="range" min="40" max="170" value="100"></div>
+<div class="sl"><label for="gx">左右</label><input id="gx" type="range" min="-400" max="400" value="0"></div>
+<div class="sl"><label for="gy">上下</label><input id="gy" type="range" min="-400" max="400" value="0"></div>
+<div class="seg" id="gframe"><button type="button" data-v="auto" class="on">相框：自動</button><button type="button" data-v="on">一定加</button><button type="button" data-v="off">不加</button></div>
+<button type="button" class="btn big" id="gmake">產生封面圖</button>
+<div id="gout" hidden>
+<p class="note">完成！按「下載這張封面」，或長按／右鍵圖片另存。尺寸 1920×1080，可以直接當 YouTube 待機室封面。</p>
+<a class="btn big g" id="gdl" download="飯糰聖誕嘉年華_我的封面.jpg" hidden>下載這張封面</a>
+<img id="gimg" alt="產生好的直播封面" class="hero">
+</div>
+</div>
+</section>
+
+<section class="step card" id="s-room" data-rw="300" data-name="待機室" data-title="聖誕先鋒">
+<h2>建好 12/25 的待機室</h2>
+<div class="seg" id="roomPick"><button type="button" data-v="yt" class="on">YouTube</button><button type="button" data-v="tw">Twitch</button></div>
+<label for="rName">你的名字</label>
+<input id="rName" class="nm-in" type="text" maxlength="20" placeholder="例如：飯糰泉" autocomplete="off">
+<div class="tpl"><b>標題</b><pre id="rTitle"></pre><div class="row"><button type="button" class="btn y" id="rNext">換一個</button><button type="button" class="btn" id="rCopyT">複製標題</button></div></div>
+<div id="room-yt">
+<div class="tpl"><b>說明欄</b><pre id="rDesc"></pre><div class="row"><button type="button" class="btn" id="rCopyD">複製說明欄</button></div></div>
+<div class="tpl"><b>標籤</b><pre id="rTags"></pre><div class="row"><button type="button" class="btn" id="rCopyG">複製標籤</button></div></div>
+<p class="hint">時間設 12/25（五）21:00，類別「遊戲」填 Minecraft，封面用第 4 步做的。</p>
+<a class="btn big w" href="https://www.youtube.com/livestreaming" target="_blank" rel="noopener">開啟 YouTube 直播排程</a>
+</div>
+<div id="room-tw" hidden>
+<p class="hint">儀表板「設定 → 實況 → 時間表」新增 12/25（五）21:00，分類 Minecraft，貼上標題。</p>
+<a class="btn big w" href="https://dashboard.twitch.tv/" target="_blank" rel="noopener">開啟 Twitch 儀表板</a>
+</div>
+<label for="roomLink">貼上待機室或 Twitch 頻道連結（領獎需要）</label>
+<input id="roomLink" type="url" inputmode="url" placeholder="https://youtube.com/live/…" autocomplete="off">
+<p class="wz-err" id="roomErr" role="alert"></p>
+</section>
+
+<section class="step card" id="s-inv" data-rw="80" data-name="邀朋友">
+<h2>邀朋友一起來</h2>
+<p class="hint">傳訊息給朋友，請對方報名時在「想對主辦說的話」填你的名字。每位 +80，最多 3 位。</p>
+<div id="invite-box"></div>
+<label for="f1">朋友的名字（有幾位填幾位）</label>
+<input id="f1" class="fr" type="text" maxlength="24" placeholder="朋友 1" autocomplete="off">
+<input id="f2" class="fr" type="text" maxlength="24" placeholder="朋友 2" autocomplete="off" style="margin-top:6px">
+<input id="f3" class="fr" type="text" maxlength="24" placeholder="朋友 3" autocomplete="off" style="margin-top:6px">
+<p class="wz-err" id="invErr" role="alert"></p>
+</section>
+
+<section class="step card" id="s-done" data-final="1">
+<h2>送出登記，領取獎勵</h2>
+<div class="wz-sum" id="wzSum"></div>
+<p class="note" id="autoReg" hidden>已自動登記到主辦的名單，不用再做任何事。12/25 第一次進樂園，飯糰幣和稱號會自動入帳。</p>
+<div id="manReg"><p class="hint">按下面的按鈕會打開已經填好的登記表，用 Google（YouTube）帳號登入後按「提交」就完成。之後有新進度，回來再按一次就會更新。</p>
+<a class="btn big" id="wzForm" target="_blank" rel="noopener">送出登記（Google 表單）</a>
+<p class="hint" id="wzSent" hidden>已打開登記表，記得按「提交」。12/25 第一次進樂園，飯糰幣和稱號會自動入帳。</p></div>
+<details id="manBox"><summary>表單打不開？改用複製訊息</summary><div class="tpl"><b>登記訊息</b><pre id="wzReport"></pre>
+<div class="row"><button type="button" class="btn" id="wzCopy">複製登記訊息</button><a class="btn g" href="https://discord.gg/XGTR7sC2Hn" target="_blank" rel="noopener">開啟活動 Discord</a></div></div></details>
+<details><summary>開台當天會用到的（口播、置頂、感謝文、加日曆）</summary><div id="live-box"></div>
+<a class="btn big g" id="cal" href="#" target="_blank" rel="noopener">把 12/25 21:00 加進 Google 日曆</a></details>
+<p style="text-align:center"><button type="button" class="lnk" id="wzReset">清除進度，重新開始</button></p>
+</section>
+</div>
+<div class="panel" id="assets" role="tabpanel" aria-labelledby="t-assets" hidden>
+<section id="covers" class="card">
+<h2>素材包（64 張，直接拿去用）</h2>
+<p class="hint">想放自己的角色？到「造勢任務」第 4 步上傳圖片就好。按「下載原圖」存全尺寸，或長按／右鍵圖片另存。全部可以自由修改、疊字、合成。</p>
+<nav class="sub2" aria-label="素材分類" id="libnav"></nav>
+<div id="lib"></div>
+</section>
+</div>
+<div class="panel" id="faq-p" role="tabpanel" aria-labelledby="t-faq" hidden>
+<section id="faq" class="card">
+<h2>常見問題</h2>
+<p class="hint">這裡只回答造勢包怎麼用。</p>
+<details><summary>一定要做嗎？</summary>不用，完全自由。當天來玩就很開心了。</details>
+<details><summary>一定要照順序做嗎？</summary>不用。每一步都可以按「跳過」，上面的數字圓點可以直接跳到任何一步，跳過的之後也能回來補做。</details>
+<details><summary>飯糰幣什麼時候算數？</summary>頁面上的數字是「預計可領」。做到第 7 步按「送出登記」，在 Google 表單按提交，主辦核對後就會入帳。每人造勢獎勵上限 500。</details>
+<details><summary>換手機或換瀏覽器，進度會不見嗎？</summary>頁面上的進度只存在這個瀏覽器，換裝置會從頭開始；已經送出的登記表不受影響。重送一次會以最新的為準。</details>
+<details><summary>送出登記為什麼要登入 Google？</summary>確認是本人送的，避免別人冒用你的 ID。YouTube 帳號就是 Google 帳號。主辦只會看到你的 Email，不會公開。</details>
+<details><summary>為什麼要填 Minecraft ID？</summary>飯糰幣和稱號是照 Minecraft ID 發的，填錯會領不到。是遊戲裡顯示的英文名字，不是 Email。</details>
+<details><summary>文字和封面可以自己改嗎？</summary>可以，隨意改。只要保留 #飯糰聖誕嘉年華 這個標籤，大家才找得到彼此的貼文和直播。</details>
+<details><summary>按「一鍵發推」沒有反應？</summary>有些瀏覽器會擋新分頁，請允許彈出視窗，或按「複製文字」再自己貼到 X。手機上沒裝 X App 時會開網頁版，要先登入。</details>
+<details><summary>第 1 步的頻道連結有什麼用？</summary>填了之後，推文和說明欄會自動帶入你的網址，不用自己貼。只會存在你自己的瀏覽器。</details>
+<details><summary>圖片存不下來？</summary>按圖片下方的「開啟原圖」，在新分頁長按或右鍵另存。還是不行的話到 Discord 說一聲，主辦會直接傳檔案給你。</details>
+<details><summary>封面上的「鑽石託管」是什麼？</summary>這次活動的伺服器由鑽石託管贊助（<a href="https://diamondhost.tw/" target="_blank" rel="noopener">diamondhost.tw</a>）。封面、生成器和文案都已經帶上贊助標示，使用時請保留。</details>
+<details><summary>第 4 步的封面生成器會把我的角色圖上傳嗎？</summary>不會。圖片只在你自己的瀏覽器裡排版，關掉頁面就沒了。</details>
+<details><summary>角色圖沒有去背可以用嗎？</summary>可以，會自動加上糖果相框。想要角色直接站在畫面上，請用去背的 PNG。</details>
+<details><summary>名字有些字顯示得不太一樣？</summary>少見的字或特殊符號會換成系統字型，看起來會稍微不同，不影響使用。</details>
+<details><summary>實拍照片是真的遊戲畫面嗎？</summary>是，素材包的「遊戲實拍照片」和實拍封面都是活動地圖的真實畫面。12/18 前會再補更多張。</details>
+<details><summary>封面是什麼尺寸？</summary>都是 1920×1080，YouTube 待機室、Twitch 離線畫面、推文配圖都能直接用。</details>
+<details><summary>我當天不開台，還能領獎勵嗎？</summary>可以。轉推、發貼文、邀朋友都不需要開台。</details>
+<details><summary>我用 Twitch，沒有待機室怎麼辦？</summary>第 5 步選「我用 Twitch」，在 Twitch 時間表排好 12/25 那一場，貼上你的 Twitch 頻道連結，一樣算完成。</details>
+<details><summary>飯糰幣什麼時候拿到？</summary>12/25 當天第一次進入樂園時自動發放。登記到 12/24（四）23:59 為止。</details>
+<div class="kv" style="margin-top:12px"><b>活動</b><span>飯糰聖誕嘉年華</span><b>時間</b><span>12/25（五）21:00 到 24:00 左右（台灣時間）</span><b>報名截止</b><span>12/20（日）23:59</span><b>主辦</b><span>飯糰泉（小泉）　X：@ALittleRiceBall</span><b>贊助</b><span>鑽石託管 <a href="https://diamondhost.tw/" target="_blank" rel="noopener">diamondhost.tw</a></span><b>標籤</b><span>#飯糰聖誕嘉年華</span></div>
+</section>
+</div>
+</div>
+
+<script>
+var FORM='https://forms.gle/FLQpAjnUeA4Dz8Be8', TAG='#飯糰聖誕嘉年華';
+var SPON='贊助：鑽石託管', SPON_URL='https://diamondhost.tw/', SPONL=SPON+' '+SPON_URL;
+var HOST_YT='https://youtube.com/@alittlericeball', HOST_X='https://x.com/ALittleRiceBall', DC='https://discord.gg/XGTR7sC2Hn';
+function daysLeft(){var now=Date.now()+8*3600e3;var t=Date.UTC(2026,11,25);return Math.max(0,Math.ceil((t-now)/864e5-0.0001)+0)}
+function link(){var v=document.getElementById('lk').value.trim();return /^https:\/\//.test(v)?v:''}
+function L(prefix){var l=link();return l?('\n'+prefix+l):''}
+var D=daysLeft();
+var countdown=D>1?('倒數 '+D+' 天！'):(D===1?'就是明天！':'就是今天！');
+
+var TWEETS=[
+ {t:'參戰宣言',f:function(){return '我 12/25（五）21:00 會參加「飯糰聖誕嘉年華」！\n糖果聖誕樂園、摩天輪、雲霄飛車、煙火秀，Minecraft 和大家一起玩～'+L('我的直播：')+'\n主辦：@ALittleRiceBall\n'+TAG}},
+ {t:'待機室開好了',f:function(){return '12/25（五）21:00「飯糰聖誕嘉年華」的待機室開好了！\n先按提醒，聖誕夜一起逛 Minecraft 聖誕樂園～'+(L('')||'\n（在上面填連結，這裡會自動帶入）')+'\n'+SPON+'\n'+TAG}},
+ {t:'倒數（天數會自動更新）',f:function(){return '「飯糰聖誕嘉年華」'+countdown+'\n12/25（五）21:00，幾十位 VTuber 一起進 Minecraft 聖誕樂園，我也會在裡面！'+L('')+'\n'+SPON+'\n'+TAG}},
+ {t:'幫忙招募（附報名連結）',f:function(){return '《飯糰聖誕嘉年華》12/25（五）21:00 Minecraft 開幕！\n糖果聖誕樂園、摩天輪、雲霄飛車、郵輪、煙火秀、16 款小遊戲。\nVTuber 夥伴報名到 12/20：'+FORM+'\n主辦：@ALittleRiceBall\n'+TAG}},
+ {t:'當天開台',f:function(){return '開台了！「飯糰聖誕嘉年華」現在開幕，Minecraft 聖誕樂園逛起來～'+L('')+'\n'+SPON+'\n'+TAG+' #Minecraft'}}
+];
+var YT_TITLES=['【Minecraft】飯糰聖誕嘉年華！和大家一起逛糖果聖誕樂園【鑽石託管贊助】','【聖誕聯動】Minecraft 聖誕樂園開幕！摩天輪、雲霄飛車、煙火秀通通玩（鑽石託管贊助）#飯糰聖誕嘉年華','【#飯糰聖誕嘉年華】聖誕夜 VTuber 大聯動！Minecraft 遊樂園玩到半夜｜鑽石託管贊助'];
+var YT_DESC='12/25（五）21:00，Minecraft 聖誕樂園《飯糰聖誕嘉年華》開幕！\n幾十位 VTuber 一起逛糖果聖誕小鎮、搭摩天輪和雲霄飛車、玩小遊戲賺飯糰幣，最後還有煙火秀。\n\n本場為「飯糰聖誕嘉年華」聯動活動\n主辦：飯糰泉（小泉）\n伺服器贊助：鑽石託管 '+SPON_URL+'\n主辦頻道：'+HOST_YT+'\n主辦 X：'+HOST_X+'\n活動 Discord：'+DC+'\n\n#飯糰聖誕嘉年華 #Minecraft #VTuber';
+var YT_TAGS='飯糰聖誕嘉年華,Minecraft,麥塊,當個創世神,VTuber,台V,聖誕節,聖誕聯動,聯動,飯糰泉,鑽石託管,遊樂園,聖誕夜';
+var TW_TITLE='【飯糰聖誕嘉年華】Minecraft 聖誕樂園 VTuber 大聯動！摩天輪、雲霄飛車、煙火秀（鑽石託管贊助）';
+var TW_TAGS='中文、VTuber、Minecraft、聖誕節、聯動、飯糰聖誕嘉年華';
+function socialText(){return '我 12/25（五）21:00 會參加「飯糰聖誕嘉年華」！\nMinecraft 聖誕樂園，摩天輪、雲霄飛車、煙火秀，和大家一起玩～'+L('我的直播：')+'\n'+SPONL+'\n'+TAG}
+var SOCIAL=[
+ {t:'Threads',f:socialText,intent:function(s){return 'https://www.threads.net/intent/post?text='+encodeURIComponent(s)},bl:'一鍵發 Threads'},
+ {t:'噗浪',f:socialText,intent:function(s){return 'https://www.plurk.com/?qualifier=shares&status='+encodeURIComponent(s)},bl:'一鍵發噗'},
+ {t:'YouTube 社群貼文',f:function(){return '12/25（五）21:00 我會參加「飯糰聖誕嘉年華」！\n這是一場在 Minecraft 聖誕樂園裡的 VTuber 大聯動，有摩天輪、雲霄飛車、小遊戲和煙火秀。\n當天我會開台，記得來看～'+L('待機室：')+'\n'+SPONL+'\n'+TAG}},
+ {t:'自己 Discord 群的公告',f:function(){return '【聯動預告】12/25（五）21:00「飯糰聖誕嘉年華」\n我會和幾十位 VTuber 一起進 Minecraft 聖誕樂園玩，逛街、搭設施、玩小遊戲、看煙火。\n當天會開台，歡迎來聊天室陪我！'+L('待機室：')+'\n'+SPONL}},
+ {t:'IG 或限動文字',f:function(){return '12/25 21:00\n飯糰聖誕嘉年華\nMinecraft 聖誕樂園見！\n'+SPON+'\n'+TAG}},
+ {t:'直播預定表用字',f:function(){return '12/25（五）21:00　飯糰聖誕嘉年華（Minecraft 聯動，鑽石託管贊助）'}}
+];
+var LIVE=[
+ {t:'開場口播（照念就好）',f:function(){return '大家聖誕快樂！今天是「飯糰聖誕嘉年華」，由飯糰泉主辦、鑽石託管贊助伺服器的 Minecraft 聖誕樂園聯動，幾十位 VTuber 都在同一座樂園裡。等一下會逛街、搭設施、玩小遊戲，最後還有煙火秀。標籤是「飯糰聖誕嘉年華」，歡迎一起發文！'}},
+ {t:'聊天室置頂或指令（!活動）',f:function(){return '今天是「飯糰聖誕嘉年華」Minecraft 聖誕聯動！主辦飯糰泉：'+HOST_YT+'　'+SPONL+'　標籤 '+TAG}},
+ {t:'活動後感謝貼文',f:function(){return '「飯糰聖誕嘉年華」玩得超開心！謝謝主辦 @ALittleRiceBall、贊助鑽石託管和一起玩的大家，聖誕快樂～\n'+TAG}}
+];
+var INVITE=[
+ {t:'傳給朋友的訊息',f:function(){return '12/25（五）21:00 有一場 Minecraft 聖誕樂園的 VTuber 聯動「飯糰聖誕嘉年華」，我會去，要不要一起？\n有摩天輪、雲霄飛車、小遊戲和煙火秀，開不開台都可以。\n報名表（12/20 截止）：'+FORM+'\n表單最後「想對主辦說的話」幫我填我的名字，謝謝！'}},
+ {t:'報名連結',f:function(){return FORM}}
+];
+var REPORT=[{t:'登記訊息（把底線換掉）',f:function(){return '【造勢任務】\n完成項目：＿＿＿（轉推／發貼文／待機室／開台包／邀朋友）\n連結：＿＿＿\n邀請的朋友（沒有免填）：＿＿＿'}}];
+var LIB=[{"id": "lib-cover", "t": "直播封面（字都排好了）", "h": "1920×1080，直接上傳當 YouTube 待機室封面、Twitch 離線畫面或推文配圖。最前面 6 張是遊戲實拍畫面做的封面。每個場景有兩款：A 款寫 12.25 和今晚 21:00，B 款是主題標籤加開園時間。右上角都有鑽石託管的贊助標示，使用時請保留。", "tall": false, "i": [["cover_photo_plaza_A.jpg", "實拍・中央廣場", "遊戲實拍＋12.25＋今晚 21:00"], ["cover_photo_plaza_B.jpg", "實拍・中央廣場（直播中）", "遊戲實拍＋12/25（五）21:00 開園"], ["cover_photo_ferris_A.jpg", "實拍・嘉年華摩天輪", "遊戲實拍＋12.25＋今晚 21:00"], ["cover_photo_ferris_B.jpg", "實拍・嘉年華摩天輪（直播中）", "遊戲實拍＋12/25（五）21:00 開園"], ["cover_photo_wreath_A.jpg", "實拍・花圈與樹屋", "遊戲實拍＋12.25＋今晚 21:00"], ["cover_photo_wreath_B.jpg", "實拍・花圈與樹屋（直播中）", "遊戲實拍＋12/25（五）21:00 開園"], ["cover_castle_A.jpg", "糖果城堡煙火", "12.25＋今晚 21:00"], ["cover_castle_B.jpg", "糖果城堡煙火（主題版）", "主題標籤＋12/25（五）21:00 開園"], ["cover_street_A.jpg", "聖誕大街", "12.25＋今晚 21:00"], ["cover_street_B.jpg", "聖誕大街（主題版）", "主題標籤＋12/25（五）21:00 開園"], ["cover_snowball_A.jpg", "雪球大戰", "12.25＋今晚 21:00"], ["cover_snowball_B.jpg", "雪球大戰（主題版）", "主題標籤＋12/25（五）21:00 開園"], ["cover_party_A.jpg", "聖誕派對", "12.25＋今晚 21:00"], ["cover_party_B.jpg", "聖誕派對（主題版）", "主題標籤＋12/25（五）21:00 開園"], ["cover_train_A.jpg", "聖誕小火車", "12.25＋今晚 21:00"], ["cover_train_B.jpg", "聖誕小火車（主題版）", "主題標籤＋12/25（五）21:00 開園"], ["cover_sleigh_A.jpg", "聖誕老人雪橇", "12.25＋今晚 21:00"], ["cover_sleigh_B.jpg", "聖誕老人雪橇（主題版）", "主題標籤＋12/25（五）21:00 開園"], ["cover_carnival_A.jpg", "糖果遊樂園", "12.25＋今晚 21:00"], ["cover_carnival_B.jpg", "糖果遊樂園（主題版）", "主題標籤＋12/25（五）21:00 開園"], ["cover_stage_A.jpg", "聖誕晚會舞台", "12.25＋今晚 21:00"], ["cover_stage_B.jpg", "聖誕晚會舞台（主題版）", "主題標籤＋12/25（五）21:00 開園"]]}, {"id": "lib-photo", "t": "遊戲實拍照片（樂園真實畫面）", "h": "活動地圖的真實畫面，沒有加字，可以當推文配圖、直播背景，或自己疊字。更多實拍照片 12/18 前會補上。", "tall": false, "i": [["photo_plaza.jpg", "中央廣場", "1920×1080 遊戲實拍"], ["photo_ferris.jpg", "嘉年華摩天輪", "1920×1080 遊戲實拍"], ["photo_wreath.jpg", "花圈與樹屋", "1920×1080 遊戲實拍"]]}, {"id": "lib-bg", "t": "乾淨封面背景（沒有字）", "h": "想自己排封面就用這些，上方中間都留好了放 Logo 的空間。", "tall": false, "i": [["bg_castle.jpg", "糖果城堡煙火", ""], ["bg_street.jpg", "聖誕大街", ""], ["bg_snowball.jpg", "雪球大戰", ""], ["bg_party.jpg", "聖誕派對", ""], ["bg_train.jpg", "聖誕小火車", ""], ["bg_sleigh.jpg", "聖誕老人雪橇", ""], ["bg_carnival.jpg", "糖果遊樂園", ""], ["bg_stage.jpg", "聖誕晚會舞台", ""]]}, {"id": "lib-logo", "t": "去背 Logo", "h": "透明背景 PNG，疊在任何封面上。", "tall": false, "i": [["logo_main.png", "活動 Logo", "標準版"], ["logo_outline.png", "Logo 粗白邊", "背景很花時用"], ["logo_with_date.png", "Logo 加日期時間", "兩側是 12.25 和今晚 21:00"], ["logo_with_time.png", "Logo 加開園時間", "下方 12/25（五）21:00 開園"], ["logo_with_tag.png", "Logo 加標籤", "下方 #飯糰聖誕嘉年華"], ["logo_with_mascot.png", "Logo 加飯糰", "右下有揮手飯糰"], ["logo_with_sponsor.png", "Logo 加贊助", "下方有鑽石託管贊助"]]}, {"id": "lib-label", "t": "去背標籤", "h": "透明背景 PNG，貼在封面上就有活動感。", "tall": false, "i": [["sponsor_badge.png", "贊助｜鑽石託管", "建議放在封面角落"], ["sponsor_circle.png", "鑽石託管圓形 Logo", ""], ["label_1225.png", "12.25", ""], ["label_tonight.png", "今晚 21:00", ""], ["label_live.png", "直播中", ""], ["label_join.png", "我也參加！", ""], ["label_playtogether.png", "一起來玩", ""], ["label_minecraft.png", "Minecraft 聯動", ""], ["label_snowball.png", "雪球大戰", ""], ["label_treasure.png", "尋寶大冒險", ""], ["label_build.png", "建築大賽", ""], ["label_xmas_party.png", "聖誕晚會", ""], ["label_datetime.png", "12/25（五）21:00", ""], ["label_hashtag.png", "#飯糰聖誕嘉年華", ""], ["label_host.png", "主辦 飯糰泉", ""]]}, {"id": "lib-sticker", "t": "去背飯糰貼紙", "h": "透明背景 PNG，放在封面角落或當 Discord 表符。", "tall": false, "i": [["mascot_main.png", "聖誕飯糰", "主角"], ["mascot_wave.png", "揮手", ""], ["mascot_sing.png", "唱歌", ""], ["mascot_gift.png", "抱禮物", ""], ["mascot_snowball.png", "丟雪球", ""], ["mascot_sparkler.png", "仙女棒", ""], ["mascot_thumb.png", "比讚", ""], ["mascot_coin.png", "飯糰幣", ""], ["mascot_search.png", "尋寶", ""]]}];
+var CAN_DL=(function(){try{return window.self===window.top}catch(e){return false}})();
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function copy(text,b){var old=b.textContent;function done(m){b.textContent=m;setTimeout(function(){b.textContent=old},1800)}
+ try{navigator.clipboard.writeText(text).then(function(){done('已複製')}).catch(function(){done('請長按文字手動複製')})}catch(e){done('請長按文字手動複製')}}
+var refreshers=[];
+function tpl(box,item,opt){opt=opt||{};var d=el('div','tpl');d.appendChild(el('b',null,item.t));var p=el('pre');d.appendChild(p);var row=el('div','row');
+ var a=null;if(opt.intent||item.intent){a=el('a','btn',opt.label||item.bl||'一鍵發推');a.target='_blank';a.rel='noopener';row.appendChild(a)}
+ var c=el('button','btn y','複製文字');c.type='button';c.addEventListener('click',function(){copy(p.textContent,c)});row.appendChild(c);d.appendChild(row);box.appendChild(d);
+ function r(){var s=typeof item.f==='function'?item.f():item.f;p.textContent=s;if(a)a.href=(item.intent||opt.intent)(s)}
+ refreshers.push(r);r()}
+function list(id,items,opt){var b=document.getElementById(id);items.forEach(function(i){tpl(b,i,opt)})}
+function gal(id,items){var b=document.getElementById(id);items.forEach(function(i){var d=el('div','im');var img=el('img');img.src='t/'+i[0];img.alt=i[1];img.loading='lazy';d.appendChild(img);d.appendChild(el('div','nm',i[1]));d.appendChild(el('div','ds',i[2]));var a=el('a',null,CAN_DL?'下載原圖':'開啟原圖');a.href=i[0];if(CAN_DL){a.setAttribute('download',i[0])}else{a.target='_blank';a.rel='noopener'}d.appendChild(a);b.appendChild(d)})}
+var X=function(s){return 'https://twitter.com/intent/tweet?text='+encodeURIComponent(s)};
+list('live-box',LIVE);list('invite-box',INVITE);
+(function(){var lib=document.getElementById('lib'),nv=document.getElementById('libnav');LIB.forEach(function(c){var a=el('a',null,c.t.split('（')[0].split('：').pop()+' '+c.i.length);a.href='#'+c.id;nv.appendChild(a);
+ var h=el('h3',null,c.t+' ');h.id=c.id;h.style.scrollMarginTop='60px';h.appendChild(el('span','cnt',c.i.length+' 張'));lib.appendChild(h);if(c.h&&c.h.trim())lib.appendChild(el('p','hint',c.h.trim()));
+ var g=el('div','gal'+(c.tall?' tall':''));g.id='g-'+c.id;lib.appendChild(g);gal(g.id,c.i)})})();
+document.getElementById('cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('飯糰聖誕嘉年華（Minecraft 聖誕聯動）')+'&dates=20261225T130000Z/20261225T160000Z&details='+encodeURIComponent('Minecraft 聖誕樂園 VTuber 聯動。建議 20:30 先進伺服器。標籤 '+TAG);
+var HT='#飯糰聖誕嘉年華 #Minecraft #VTuber #台V #麥塊 #聖誕節 #聖誕聯動';
+var POSTS=[
+function(n,l){return '🎄 '+n+' 12/25（五）21:00 要參加「飯糰聖誕嘉年華」！\n幾十位 VTuber 一起逛 Minecraft 糖果聖誕樂園🍭'+l+'\n主辦 @ALittleRiceBall｜鑽石託管贊助\n'+HT},
+function(n,l){return '聖誕夜不無聊！'+n+' 會在 Minecraft 聖誕樂園裡等你🎅\n摩天輪、雲霄飛車、煙火秀通通有✨\n12/25（五）21:00 見'+l+'\n主辦 @ALittleRiceBall｜鑽石託管贊助\n'+HT},
+function(n,l){return '📣 參戰宣言！\n'+n+' 報名了「飯糰聖誕嘉年華」🍙\n12/25（五）21:00 Minecraft 大聯動，一起玩到半夜！'+l+'\n主辦 @ALittleRiceBall｜鑽石託管贊助\n'+HT},
+function(n,l){return '🎡 12/25 的行程排好了！\n'+n+' 要去 Minecraft 糖果樂園搭摩天輪、打雪仗、看煙火🎆\n21:00 開園，來直播陪我～'+l+'\n主辦 @ALittleRiceBall｜鑽石託管贊助\n'+HT},
+function(n,l){return '叮叮噹🔔 '+n+' 的聖誕夜決定了！\n「飯糰聖誕嘉年華」12/25（五）21:00\n幾十位 VTuber 同一座聖誕樂園，從不同視角一起看🎄'+l+'\n主辦 @ALittleRiceBall｜鑽石託管贊助\n'+HT},
+function(n,l){return '🍭 甜點城堡、聖誕大街、小火車…\n'+n+' 12/25（五）21:00 要在 Minecraft 聖誕樂園玩一整晚！\n記得來看✨'+l+'\n主辦 @ALittleRiceBall｜鑽石託管贊助\n'+HT},
+function(n,l){return '🎁 聖誕節要做什麼？\n'+n+'：去「飯糰聖誕嘉年華」！\n12/25（五）21:00 Minecraft VTuber 大聯動，小遊戲賺飯糰幣換裝扮🛷'+l+'\n主辦 @ALittleRiceBall｜鑽石託管贊助\n'+HT},
+function(n,l){return '⛄ 倒數開始！\n'+n+' 12/25（五）晚上 9 點進 Minecraft 聖誕樂園\n雪球大戰、尋寶、建築大賽，誰會贏呢？'+l+'\n主辦 @ALittleRiceBall｜鑽石託管贊助\n'+HT},
+function(n,l){return '✨ '+n+' 收到聖誕樂園的門票了！\n「飯糰聖誕嘉年華」12/25（五）21:00 開園\n一起來 Minecraft 過聖誕吧🎄'+l+'\n主辦 @ALittleRiceBall｜鑽石託管贊助\n'+HT},
+function(n,l){return '🎅 平安夜的隔天，就是 Minecraft 聖誕夜！\n'+n+' 參加「飯糰聖誕嘉年華」，12/25（五）21:00 直播見～'+l+'\n主辦 @ALittleRiceBall｜鑽石託管贊助\n'+HT}
+];
+var YTT=[
+function(n){return '【Minecraft】'+n+'的聖誕夜！糖果樂園大聯動🎄 #飯糰聖誕嘉年華【鑽石託管贊助】'},
+function(n){return '【#飯糰聖誕嘉年華】幾十位 VTuber 一起逛 Minecraft 聖誕樂園！｜'+n+'（鑽石託管贊助）'},
+function(n){return '【聖誕聯動】摩天輪、雲霄飛車、煙火秀🎡 Minecraft 聖誕樂園開園！｜'+n+'｜鑽石託管贊助'},
+function(n){return '【Minecraft】聖誕夜玩到半夜🎅 飯糰聖誕嘉年華｜'+n+'【鑽石託管贊助】'},
+function(n){return '🎄聖誕夜 VTuber 大聯動！'+n+'闖進 Minecraft 糖果樂園【#飯糰聖誕嘉年華｜鑽石託管贊助】'},
+function(n){return '【#飯糰聖誕嘉年華】雪球大戰、尋寶、建築大賽！'+n+'的 Minecraft 聖誕夜（鑽石託管贊助）'}
+];
+
+(function(){var $=function(id){return document.getElementById(id)};var pi=Math.floor(Math.random()*POSTS.length),ti=Math.floor(Math.random()*YTT.length);
+function nm(){var w=window.rbWizState;return (w&&w.name.trim())||'我'}
+function lk2(){var w=window.rbWizState,v=link()||(w&&/^https:\/\//.test(w.room.trim())?w.room.trim():'');return v?'\n🔔 '+v:''}
+function rp(){var t=POSTS[pi](nm(),lk2());$('pTxt').textContent=t;$('pGo').href=X(t)}
+function rr(){var n=nm()==='我'?'':nm();var t=YTT[ti](n||'VTuber 聯動').replace('｜｜','｜');$('rTitle').textContent=t;
+ $('rDesc').textContent='12/25（五）21:00，'+(n?n+'參加':'一起參加')+' Minecraft 聖誕樂園「飯糰聖誕嘉年華」！\n幾十位 VTuber 一起逛糖果聖誕小鎮、搭摩天輪、玩小遊戲，最後還有煙火秀🎆\n\n主辦：飯糰泉（小泉）'+HOST_YT+'\n伺服器贊助：鑽石託管 '+SPON_URL+'\n活動 Discord：'+DC+'\n\n#飯糰聖誕嘉年華 #Minecraft #VTuber #台V #麥塊 #聖誕節 #聖誕聯動';
+ $('rTags').textContent=YT_TAGS}
+window.rbTextRefresh=function(){rp();rr()};
+$('pNext').addEventListener('click',function(){pi=(pi+1+Math.floor(Math.random()*(POSTS.length-1)))%POSTS.length;rp()});
+$('rNext').addEventListener('click',function(){ti=(ti+1+Math.floor(Math.random()*(YTT.length-1)))%YTT.length;rr()});
+$('rCopyT').addEventListener('click',function(){copy($('rTitle').textContent,this)});$('rCopyD').addEventListener('click',function(){copy($('rDesc').textContent,this)});$('rCopyG').addEventListener('click',function(){copy($('rTags').textContent,this)});
+rp();rr()})();
+var lk=document.getElementById('lk');
+try{var sv=localStorage.getItem('rb_kit_link');if(sv){lk.value=sv}}catch(e){}
+function refresh(){refreshers.forEach(function(r){r()})}
+lk.addEventListener('input',function(){try{localStorage.setItem('rb_kit_link',lk.value.trim())}catch(e){}refresh();if(window.rbTextRefresh)window.rbTextRefresh()});refresh();
+(function(){
+var BG=[['castle','糖果城堡'],['street','聖誕大街'],['snowball','雪球大戰'],['party','聖誕派對'],['train','小火車'],['sleigh','雪橇'],['carnival','遊樂園'],['stage','舞台'],['photo_plaza','實拍：中央廣場'],['photo_ferris','實拍：摩天輪'],['photo_wreath','實拍：花圈樹屋']];
+function bgf(k,t){return (t?'t/':'')+(k.indexOf('photo_')===0?k:'bg_'+k)+'.jpg'}
+var S={bg:'street',side:'R',v:'A',frame:'auto',name:'',sc:100,x:0,y:0,img:null,trans:true};
+var cv=document.getElementById('gcv'),ctx=cv.getContext('2d'),cache={},fontOK=false,started=false;
+function load(src){if(cache[src])return cache[src];cache[src]=new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i)};i.onerror=no;i.src=src});return cache[src]}
+function start(){if(started)return;started=true;
+ try{var f=new FontFace('RBH','url(rbfont.woff2)');f.load().then(function(ff){document.fonts.add(ff);fontOK=true;draw()}).catch(function(){})}catch(e){}
+ var box=document.getElementById('gbgs');BG.forEach(function(b){var d=el('button','bgb'+(b[0]===S.bg?' on':''));d.type='button';var im=el('img');im.src=bgf(b[0],1);im.alt='';d.appendChild(im);d.appendChild(el('span',null,b[1]));d.addEventListener('click',function(){S.bg=b[0];[].forEach.call(box.children,function(c){c.classList.remove('on')});d.classList.add('on');draw()});box.appendChild(d)});
+ draw()}
+window.rbGenStart=start;
+function seg(id,key){var g=document.getElementById(id);g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S[key]=b.dataset.v;[].forEach.call(g.children,function(c){c.classList.toggle('on',c===b)});draw()})}
+seg('gside','side');seg('gvar','v');seg('gframe','frame');
+['gsc','gx','gy'].forEach(function(id){document.getElementById(id).addEventListener('input',function(e){S[{gsc:'sc',gx:'x',gy:'y'}[id]]=+e.target.value;draw()})});
+document.getElementById('gname').addEventListener('input',function(e){S.name=e.target.value.trim();draw()});
+document.getElementById('gfile').addEventListener('change',function(e){var f=e.target.files&&e.target.files[0];if(!f)return;var u=URL.createObjectURL(f);var i=new Image();i.onload=function(){S.img=i;S.trans=hasAlpha(i);document.getElementById('gfinfo').textContent='已選：'+f.name+(S.trans?'（偵測到去背）':'（沒有去背，會加相框）');document.getElementById('gout').hidden=true;draw()};i.onerror=function(){document.getElementById('gfinfo').textContent='這張圖讀不到，換一張 PNG 或 JPG 試試。'};i.src=u});
+function hasAlpha(i){var c=document.createElement('canvas');c.width=64;c.height=64;var x=c.getContext('2d');x.drawImage(i,0,0,64,64);var d=x.getImageData(0,0,64,64).data,n=0,t=0;for(var k=0;k<64;k++){[[k,0],[k,63],[0,k],[63,k]].forEach(function(p){t++;if(d[(p[1]*64+p[0])*4+3]<200)n++})}return n/t>0.15}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function drawChar(){var i=S.img;if(!i)return;var cx=(S.side==='R'?1440:480)+S.x,k=S.sc/100;var framed=S.frame==='on'||(S.frame==='auto'&&!S.trans);
+ if(!framed){var h=1000*k,w=i.width*h/i.height;if(w>1100*k){w=1100*k;h=i.height*w/i.width}var x=cx-w/2,y=1080-h+S.y;ctx.save();ctx.shadowColor='rgba(80,20,40,.45)';ctx.shadowBlur=30;ctx.shadowOffsetY=10;ctx.drawImage(i,x,y,w,h);ctx.restore();return}
+ var mw=760*k,mh=680*k,s=Math.min(mw/i.width,mh/i.height),w2=i.width*s,h2=i.height*s,cy=560+S.y;ctx.save();ctx.translate(cx,cy);ctx.rotate((S.side==='R'?3:-3)*Math.PI/180);
+ ctx.shadowColor='rgba(80,20,40,.45)';ctx.shadowBlur=30;ctx.shadowOffsetY=12;rr(-w2/2-26,-h2/2-26,w2+52,h2+52,40);ctx.fillStyle='#fff';ctx.fill();ctx.shadowColor='transparent';
+ ctx.lineWidth=8;ctx.strokeStyle='#7a1c28';ctx.stroke();rr(-w2/2-12,-h2/2-12,w2+24,h2+24,30);ctx.lineWidth=10;ctx.strokeStyle='#e8475f';ctx.setLineDash([26,18]);ctx.stroke();ctx.setLineDash([]);
+ ctx.save();rr(-w2/2,-h2/2,w2,h2,22);ctx.clip();ctx.drawImage(i,-w2/2,-h2/2,w2,h2);ctx.restore();ctx.restore()}
+function bubbleText(t,cx,cy,maxW){var fam=(fontOK?'RBH,':'')+'"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif';var sz=130;ctx.font='900 '+sz+'px '+fam;while(ctx.measureText(t).width>maxW&&sz>40){sz-=4;ctx.font='900 '+sz+'px '+fam}
+ ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.miterLimit=2;
+ ctx.save();ctx.shadowColor='rgba(80,20,40,.45)';ctx.shadowBlur=18;ctx.shadowOffsetY=8;ctx.lineWidth=sz*0.42;ctx.strokeStyle='#fff';ctx.strokeText(t,cx,cy);ctx.restore();
+ ctx.lineWidth=sz*0.2;ctx.strokeStyle='#7a1c28';ctx.strokeText(t,cx,cy);
+ var o=document.createElement('canvas');o.width=1920;o.height=sz*2;var x=o.getContext('2d');x.font=ctx.font;x.textAlign='center';x.textBaseline='middle';
+ var g=x.createLinearGradient(0,sz*0.45,0,sz*1.55);g.addColorStop(0,'#ffd3e2');g.addColorStop(1,'#ee5a8a');x.fillStyle=g;x.fillText(t,cx,sz);
+ x.globalCompositeOperation='source-atop';var h=x.createLinearGradient(0,sz*0.4,0,sz);h.addColorStop(0,'rgba(255,255,255,.75)');h.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=h;x.fillRect(0,0,1920,sz);
+ ctx.drawImage(o,0,cy-sz)}
+var busy=0;
+function draw(){if(!started)return;var my=++busy;Promise.all([load(bgf(S.bg)),load('gen_'+(S.side==='R'?'L':'R')+S.v+'.png'),load('sponsor_badge.png')]).then(function(r){if(my!==busy)return;
+ ctx.clearRect(0,0,1920,1080);ctx.drawImage(r[0],0,0,1920,1080);drawChar();ctx.drawImage(r[1],0,0,1920,1080);var sp=r[2],sw=520,sh=sp.height*sw/sp.width;ctx.save();ctx.shadowColor='rgba(80,20,40,.4)';ctx.shadowBlur=14;ctx.shadowOffsetY=5;ctx.drawImage(sp,S.side==='R'?1920-sw-26:26,22,sw,sh);ctx.restore();
+ if(S.name){var nx=S.side==='R'?480:1440;bubbleText(S.name,nx,960,860)}
+ if(!S.img){ctx.save();ctx.fillStyle='rgba(255,255,255,.82)';var px=S.side==='R'?1060:100;rr(px,300,760,300,40);ctx.fill();ctx.fillStyle='#c9304a';ctx.font='700 56px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('角色會放在這裡',px+380,420);ctx.font='400 36px sans-serif';ctx.fillText('先在上面選一張圖片',px+380,500);ctx.restore()}
+}).catch(function(){})}
+document.getElementById('gmake').addEventListener('click',function(){var b=this;if(!S.img){b.textContent='請先選一張角色圖';setTimeout(function(){b.textContent='產生封面圖'},1800);return}
+ var u=cv.toDataURL('image/jpeg',0.9);var im=document.getElementById('gimg');im.src=u;var dl=document.getElementById('gdl');if(CAN_DL&&dl){dl.href=u;dl.hidden=false}var o=document.getElementById('gout');o.hidden=false;o.scrollIntoView({behavior:'smooth',block:'start'})});
+})();
+
+(function(){
+var KEY='rb_wiz_v1',ST={cur:0,st:{},name:'',mc:'',post:'',room:'',fr:['','',''],roomPick:'yt'};
+try{var o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&typeof o==='object'){for(var k in ST){if(o[k]!=null)ST[k]=o[k]}}}catch(e){}
+var API=window.RB_API||'',AUTH=null;try{AUTH=JSON.parse(sessionStorage.getItem('rb_auth')||localStorage.getItem('rb_auth')||'null')}catch(e){}
+function syncTxt(t,bad){var e=document.getElementById('sync');if(e){e.textContent=t;e.className=bad?'err':''}}
+function call(body){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json()})}
+var sTimer=0,sBusy=false,sAgain=false;
+function push(){if(!API||!AUTH)return;if(sBusy){sAgain=true;return}sBusy=true;syncTxt('儲存中…');call({action:'save',mc:AUTH.mc,pin:AUTH.pin,state:ST}).then(function(r){sBusy=false;if(r&&r.ok){syncTxt('已同步 ✓')}else{syncTxt((r&&r.err)||'沒有存到，稍後重試',true)}if(sAgain){sAgain=false;push()}}).catch(function(){sBusy=false;syncTxt('沒有連上，稍後自動重試',true);clearTimeout(sTimer);sTimer=setTimeout(push,8000)})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}if(API&&AUTH){clearTimeout(sTimer);sTimer=setTimeout(push,900)}}
+var steps=[].slice.call(document.querySelectorAll('#promo .step'));var CAP=500;
+var $=function(id){return document.getElementById(id)};
+function friends(){return ST.fr.map(function(x){return (x||'').trim()}).filter(Boolean)}
+function rwOf(i){var s=steps[i];if(s.dataset.final)return 0;var r=+s.dataset.rw;return s.id==='s-inv'?r*Math.min(3,friends().length||0):r}
+function rwLabel(s){if(s.id==='s-inv')return '每位朋友 +'+s.dataset.rw;return '+'+s.dataset.rw+(s.dataset.title?' 和稱號「'+s.dataset.title+'」':'')}
+function total(){var t=0;steps.forEach(function(s,i){if(ST.st[s.id]==='done')t+=rwOf(i)});return Math.min(CAP,t)}
+function hasTitle(){return ST.st['s-room']==='done'}
+// build step chrome
+steps.forEach(function(s,i){var h=s.querySelector('h2');var hd=el('div','st-h');hd.appendChild(el('span','st-n','第 '+(i+1)+' 步'));if(!s.dataset.final)hd.appendChild(el('span','rw',rwLabel(s)));var stt=el('span','st-state');stt.id='stt-'+s.id;hd.appendChild(stt);s.insertBefore(hd,h);
+ if(s.dataset.final){var bk=el('div','st-foot');var b0=el('button','btn w','上一步');b0.type='button';b0.addEventListener('click',function(){go(i-1)});bk.appendChild(b0);s.appendChild(bk);return}
+ var f=el('div','st-foot');var ok=el('button','btn','');ok.type='button';ok.id='ok-'+s.id;var sk=el('button','btn w','跳過');sk.type='button';
+ ok.addEventListener('click',function(){finish(i)});sk.addEventListener('click',function(){if(ST.st[s.id]!=='done')ST.st[s.id]='skip';save();go(i+1)});
+ if(i>0){var bk2=el('button','btn w','上一步');bk2.type='button';bk2.addEventListener('click',function(){go(i-1)});f.appendChild(bk2)}
+ f.appendChild(sk);f.appendChild(ok);s.appendChild(f)});
+var dots=$('wzDots');steps.forEach(function(s,i){var li=el('li');var b=el('button',null,String(i+1));b.type='button';b.setAttribute('aria-label','第 '+(i+1)+' 步：'+(s.dataset.name||'送出登記'));b.appendChild(el('small',null,s.dataset.name||'登記'));b.addEventListener('click',function(){go(i)});li.appendChild(b);dots.appendChild(li)});
+function err(id,m){var e=$(id);if(e)e.textContent=m||''}
+function okLabel(i){var s=steps[i];var r=rwOf(i);if(ST.st[s.id]==='done')return '已完成，下一步';if(s.id==='s-inv')return r?'完成，領 +'+r+' 飯糰幣':'填好朋友名字再領獎';return '完成，領 +'+s.dataset.rw+' 飯糰幣'}
+function validate(i){var s=steps[i];
+ if(s.id==='s-me'){var n=ST.name.trim(),m=ST.mc.trim();if(!n){err('meErr','請填你的名字');return false}if(!(API&&AUTH)&&!/^[A-Za-z0-9_]{3,16}$/.test(m)){err('meErr','Minecraft ID 是 3 到 16 個英文字母、數字或底線，請再檢查一下');return false}err('meErr','');return true}
+ if(s.id==='s-room'){if(!/^https:\/\/\S+\.\S+/.test(ST.room.trim())){err('roomErr','請貼上待機室或 Twitch 頻道連結（https:// 開頭）');return false}err('roomErr','');return true}
+ if(s.id==='s-inv'){if(!friends().length){err('invErr','至少填一位朋友的名字，或按「跳過」');return false}err('invErr','');return true}
+ return true}
+var toastEl=el('div','toast');toastEl.setAttribute('role','status');document.body.appendChild(toastEl);var tt=0;
+function toast(a,b){toastEl.textContent=a;if(b)toastEl.appendChild(el('small',null,b));toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toastEl.classList.remove('on')},1400)}
+function finish(i){var s=steps[i];if(ST.st[s.id]==='done'){go(i+1);return}if(!validate(i))return;var before=total();ST.st[s.id]='done';save();
+ var r=total()-before;var ttl=s.dataset.title?'還拿到稱號「'+s.dataset.title+'」':'';toast(r>0?'+'+r+' 飯糰幣！':'完成！',ttl||(total()>=CAP?'造勢獎勵已達上限 '+CAP:'')); var cb=$('wzCoin');cb.classList.remove('pop');void cb.offsetWidth;cb.classList.add('pop');setTimeout(function(){go(i+1)},700);render()}
+function go(i){i=Math.max(0,Math.min(steps.length-1,i));ST.cur=i;save();render();if(i===1||true){if(i===3&&window.rbGenStart)window.rbGenStart()}var top=$('promo').getBoundingClientRect().top+window.scrollY-60;window.scrollTo(0,Math.max(0,top))}
+function render(){var done=0,gate=!!(API&&!AUTH);steps.forEach(function(s,i){s.hidden=gate||i!==ST.cur;var st=ST.st[s.id];if(st==='done'||st==='skip')done++;var b=dots.children[i].firstChild;b.className=(st==='done'?'done':st==='skip'?'skip':'')+(i===ST.cur?' cur':'');if(i===ST.cur)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
+ var e=$('stt-'+s.id);if(e)e.textContent=st==='done'?'已完成 ✓':st==='skip'?'已跳過':'';var ok=$('ok-'+s.id);if(ok)ok.textContent=okLabel(i)});
+ $('wzCoin').textContent=total();$('wzTitle').textContent=hasTitle()?'稱號：聖誕先鋒':'';$('wzBar').style.width=Math.round(done/(steps.length-1)*100)+'%';
+ if(steps[ST.cur].dataset.final)summary()}
+var NAMES={'s-me':'報到','s-rt':'轉推主辦貼文','s-post':'發參加貼文','s-cover':'做直播封面','s-room':'建待機室','s-inv':'邀朋友'};
+function report(){var d=[],sk=[];steps.forEach(function(s,i){if(s.dataset.final)return;if(ST.st[s.id]==='done')d.push(NAMES[s.id]+(s.id==='s-inv'?' '+friends().length+' 位':''));});
+ var t='【造勢任務登記】\n名字：'+(ST.name.trim()||'＿＿')+'\nMinecraft ID：'+(ST.mc.trim()||'＿＿')+'\n完成：'+(d.join('、')||'（還沒有）');
+ if(ST.post.trim())t+='\n貼文連結：'+ST.post.trim();if(ST.st['s-room']==='done'&&ST.room.trim())t+='\n待機室：'+ST.room.trim();if(ST.st['s-inv']==='done'&&friends().length)t+='\n邀請的朋友：'+friends().join('、');
+ t+='\n預計獎勵：'+total()+' 飯糰幣'+(hasTitle()?'＋稱號「聖誕先鋒」':'');return t}
+function summary(){var box=$('wzSum');box.textContent='';var ul=el('ul');steps.forEach(function(s,i){if(s.dataset.final)return;var st=ST.st[s.id];var li=el('li',null,(st==='done'?'✓ ':st==='skip'?'－ ':'○ ')+NAMES[s.id]+(st==='done'?'　+'+rwOf(i):st==='skip'?'　（跳過）':'　（還沒做）'));if(st!=='done'){var a=el('button','lnk','去做');a.type='button';a.addEventListener('click',function(){go(i)});li.appendChild(a)}ul.appendChild(li)});box.appendChild(ul);
+ var tot=el('div','tot','合計 '+total()+' 飯糰幣'+(hasTitle()?'＋稱號「聖誕先鋒」':''));box.appendChild(tot);var raw=0;steps.forEach(function(s,i){if(ST.st[s.id]==='done')raw+=rwOf(i)});if(raw>CAP)box.appendChild(el('p','hint','（原本 '+raw+'，每人上限 '+CAP+'）'));$('wzReport').textContent=report();var fu=$('wzForm');if(fu)fu.href=formUrl()}
+function formUrl(){var d=[];steps.forEach(function(s){if(!s.dataset.final&&ST.st[s.id]==='done')d.push(NAMES[s.id]+(s.id==='s-inv'?' '+friends().length+' 位':''))});var q={'921011937':ST.name.trim(),'1374915061':ST.mc.trim(),'74357860':d.join('、'),'1875851203':ST.post.trim(),'445237894':ST.st['s-room']==='done'?ST.room.trim():'','766737835':ST.st['s-inv']==='done'?friends().join('、'):'','2085434448':total()+(hasTitle()?'＋稱號「聖誕先鋒」':'')};var u='https://docs.google.com/forms/d/e/1FAIpQLSfZs2KbKF0k4Ykc8d-N72orjcgn39Iezx4j4YfBRr2NtsTYEg/viewform?usp=pp_url';for(var k in q){if(q[k])u+='&entry.'+k+'='+encodeURIComponent(q[k])}return u}
+$('wzCopy').addEventListener('click',function(){copy($('wzReport').textContent,this)});$('wzForm').addEventListener('click',function(){$('wzSent').hidden=false;ST.sent=Date.now();save()});
+$('wzReset').addEventListener('click',function(){var b=this;if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='再按一次確認清除';setTimeout(function(){b.dataset.c='';b.textContent='清除進度，重新開始'},3000);return}ST={cur:0,st:{},name:'',mc:'',post:'',room:'',fr:['','',''],roomPick:'yt'};window.rbWizState=ST;save();['wzName','wzMc','postLink','roomLink','f1','f2','f3','pName','rName'].forEach(function(id){$(id).value=''});go(0)});
+// inputs
+function bind(id,key,idx,after){var e=$(id);e.value=idx==null?ST[key]:ST[key][idx];e.addEventListener('input',function(){if(idx==null)ST[key]=e.value;else ST[key][idx]=e.value;save();if(after)after();render()})}
+bind('wzName','name',null,function(){syncName($('wzName'))});
+bind('wzMc','mc');
+[].forEach.call(document.querySelectorAll('.nm-in'),function(e){e.value=ST.name;e.addEventListener('input',function(){ST.name=e.value;save();syncName(e);render()})});
+function syncName(src){['wzName'].concat([].map.call(document.querySelectorAll('.nm-in'),function(x){return x.id})).forEach(function(id){var x=$(id);if(x!==src)x.value=ST.name});var g=$('gname');if(g&&!g.dataset.touched){g.value=ST.name.trim().slice(0,16);g.dispatchEvent(new Event('input'))}if(window.rbTextRefresh)window.rbTextRefresh()}bind('postLink','post');bind('roomLink','room',null,function(){if(window.rbTextRefresh)window.rbTextRefresh()});bind('f1','fr',0);bind('f2','fr',1);bind('f3','fr',2);
+var gn=$('gname');if(gn){gn.addEventListener('keydown',function(){gn.dataset.touched='1'});if(!gn.value&&ST.name){gn.value=ST.name.trim().slice(0,16);gn.dispatchEvent(new Event('input'))}}
+var rp=$('roomPick');function pick(v){ST.roomPick=v;save();[].forEach.call(rp.children,function(c){c.classList.toggle('on',c.dataset.v===v)});$('room-yt').hidden=v!=='yt';$('room-tw').hidden=v!=='tw'}
+rp.addEventListener('click',function(e){var b=e.target.closest('button');if(b)pick(b.dataset.v)});pick(ST.roomPick);
+function applyAuth(){var on=!!(API&&AUTH);$('login').hidden=!API||on;var show=!API||on;document.querySelector('.wz-top').hidden=!show;steps.forEach(function(x,i){if(!show)x.hidden=true});$('who').hidden=!on;if(on){$('whoTxt').textContent='';$('whoTxt').appendChild(document.createTextNode('已登入：'));$('whoTxt').appendChild(el('b',null,AUTH.mc));ST.mc=AUTH.mc;$('wzMc').value=AUTH.mc}$('mcWrap').hidden=on;$('autoReg').hidden=!on;$('manReg').hidden=on;$('manBox').hidden=on;if(show)render()}
+if(API){$('lgMc').value=(AUTH&&AUTH.mc)||ST.mc||'';
+ $('lgGo').addEventListener('click',function(){var b=this,mc=$('lgMc').value.trim(),pin=$('lgPin').value.trim();if(!/^[A-Za-z0-9_]{3,16}$/.test(mc)){err('lgErr','Minecraft ID 是 3 到 16 個英文字母、數字或底線');return}if(!/^\d{4}$/.test(pin)){err('lgErr','密碼是 4 位數字');return}
+  err('lgErr','');b.disabled=true;b.textContent='登入中…';call({action:'login',mc:mc,pin:pin}).then(function(r){b.disabled=false;b.textContent='登入';if(!r||!r.ok){err('lgErr',(r&&r.err)||'登入失敗');return}
+   AUTH={mc:mc,pin:pin};try{localStorage.setItem('rb_auth',JSON.stringify(AUTH))}catch(e){}
+   if(r.state&&r.state.st){for(var k in ST){if(r.state[k]!=null)ST[k]=r.state[k]}}else if(r.isNew||String(ST.mc).toLowerCase()!==mc.toLowerCase()){ST={cur:0,st:{},name:'',mc:mc,post:'',room:'',fr:['','',''],roomPick:'yt'};window.rbWizState=ST}
+   ST.mc=mc;['wzName','postLink','roomLink','f1','f2','f3','pName','rName'].forEach(function(id){var x=$(id);if(!x)return;var m={wzName:'name',pName:'name',rName:'name',postLink:'post',roomLink:'room'};x.value=m[id]?ST[m[id]]:ST.fr[+id.slice(1)-1]||''});
+   applyAuth();save();go(ST.cur||0);if(window.rbTextRefresh)window.rbTextRefresh()}).catch(function(){b.disabled=false;b.textContent='登入';err('lgErr','連不上伺服器，請稍後再試')})});
+ $('lgPin').addEventListener('keydown',function(e){if(e.key==='Enter')$('lgGo').click()});
+ $('lgOut').addEventListener('click',function(){AUTH=null;try{localStorage.removeItem('rb_auth')}catch(e){}$('lgPin').value='';applyAuth()});
+ if(AUTH){call({action:'login',mc:AUTH.mc,pin:AUTH.pin}).then(function(r){if(r&&r.ok&&r.state&&r.state.st){for(var k in ST){if(r.state[k]!=null)ST[k]=r.state[k]}render()}syncTxt('已同步 ✓')}).catch(function(){syncTxt('離線中',true)})}}
+applyAuth();
+window.rbWizGo=go;window.rbWizState=ST;if(window.rbTextRefresh)window.rbTextRefresh();
+// tabs
+var map={promo:'promo',assets:'assets',faq:'faq-p'};var stepIdx={};steps.forEach(function(s,i){stepIdx[s.id]=i});stepIdx.gen=3;
+function show(k,noscroll){Object.keys(map).forEach(function(n){var on=n===k;$(map[n]).hidden=!on;$('t-'+n).setAttribute('aria-selected',on)});if(k==='promo'&&ST.cur===3&&window.rbGenStart)window.rbGenStart();if(!noscroll)window.scrollTo(0,0)}
+Object.keys(map).forEach(function(n){$('t-'+n).addEventListener('click',function(){show(n);try{history.replaceState(null,'','#'+n)}catch(e){}})});
+function route(){var h=(location.hash||'').slice(1);if(map[h])show(h,true);else if(stepIdx[h]!=null){show('promo',true);go(stepIdx[h])}else if(h==='covers'||/^lib-/.test(h)){show('assets',true);var e=$(h);if(e)setTimeout(function(){e.scrollIntoView()},50)}}
+document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var h=a.getAttribute('href').slice(1);if(h==='covers'||/^lib-/.test(h)){e.preventDefault();show('assets',true);var t=$(h);if(t)t.scrollIntoView({behavior:'smooth'})}});
+window.addEventListener('hashchange',route);render();route();if(ST.cur===3&&window.rbGenStart)window.rbGenStart()})();
+</script></body></html>
