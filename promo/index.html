@@ -5,7 +5,7 @@
 <meta property="og:image" content="https://alittlericeball.github.io/riceball-carnival/promo/cover_castle_A.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
-<meta name="claude:search" content="給活動參加者的一鍵造勢包，一步一步完成造勢任務領飯糰幣：登記 Minecraft ID、轉推、發參加貼文、做直播封面、建待機室、邀朋友，最後複製登記訊息。按一下就開啟寫好的推文、一鍵複製 YouTube 待機室與 Twitch 的標題、說明欄和標籤，並附可直接使用的直播封面、去背 Logo、標籤與飯糰貼紙。可愛的聖誕糖果風單頁，手機也好按。">
+<meta name="claude:search" content="給活動參加者的一鍵造勢包，一步一步完成造勢任務領飯糰幣：登記 Minecraft ID、引用轉推、做直播封面、帶封面發參加貼文、建待機室、邀朋友，最後複製登記訊息。按一下就開啟寫好的推文、一鍵複製 YouTube 待機室與 Twitch 的標題、說明欄和標籤，並附可直接使用的直播封面、去背 Logo、標籤與飯糰貼紙。可愛的聖誕糖果風單頁，手機也好按。">
 <style>
 :root{--r:#e8475f;--r2:#c9304a;--g:#2f9e6b;--y:#ffd86b;--ink:#4a3b3b;--mut:#8a6b6b;--line:#ffe3df;--soft:#fff3f0}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -125,9 +125,9 @@ nav.in{position:static;background:none;margin:4px 0 0;padding:4px 0}
 <table>
 <tr><th>步驟</th><th>獎勵</th></tr>
 <tr><td>1. 登記名字和 Minecraft ID</td><td class="n">+20</td></tr>
-<tr><td>2. 轉推主辦的活動貼文</td><td class="n">+50</td></tr>
-<tr><td>3. 發自己的「我要參加」貼文</td><td class="n">+100</td></tr>
-<tr><td>4. 做好自己的直播封面</td><td class="n">+80</td></tr>
+<tr><td>2. 引用轉推主辦的活動貼文</td><td class="n">+50</td></tr>
+<tr><td>3. 做好自己的直播封面</td><td class="n">+80</td></tr>
+<tr><td>4. 帶著封面發「我要參加」貼文</td><td class="n">+100</td></tr>
 <tr><td>5. 建好 12/25 的 YouTube 待機室或 Twitch 時間表</td><td class="n">+300 和稱號「聖誕先鋒」</td></tr>
 <tr><td>6. 邀朋友報名</td><td class="n">每人 +80，最多 3 人</td></tr>
 <tr><td>7. 送出登記訊息</td><td class="n">領取全部獎勵</td></tr>
@@ -136,20 +136,12 @@ nav.in{position:static;background:none;margin:4px 0 0;padding:4px 0}
 </details>
 </section>
 
-<section class="step card" id="s-rt" data-rw="50" data-name="轉推">
-<h2>轉推主辦的活動貼文</h2>
-<p class="hint">把主辦置頂的活動推文按「轉推」，回來按完成。</p>
-<a class="btn big w" id="rt" href="https://x.com/ALittleRiceBall" target="_blank" rel="noopener">前往主辦 X 轉推</a>
-</section>
-
-<section class="step card" id="s-post" data-rw="100" data-name="參加貼文">
-<h2>發一則參加推文</h2>
-<p class="hint">不喜歡就按「換一篇」，滿意就按「一鍵發推」。</p>
-<label for="pName">你的名字</label>
-<input id="pName" class="nm-in" type="text" maxlength="20" placeholder="例如：飯糰泉" autocomplete="off">
-<div class="tpl"><pre id="pTxt"></pre><div class="row"><button type="button" class="btn y" id="pNext">換一篇</button><a class="btn" id="pGo" target="_blank" rel="noopener">一鍵發推</a></div></div>
-<label for="postLink">（選填）貼上你的推文連結</label>
-<input id="postLink" type="url" inputmode="url" placeholder="https://x.com/…" autocomplete="off">
+<section class="step card" id="s-rt" data-rw="50" data-name="引用轉推">
+<h2>引用轉推主辦的活動貼文</h2>
+<p class="hint">會自動附上主辦的活動推文。不喜歡就按「換一篇」，滿意就按「一鍵引用轉推」。</p>
+<label for="qName">你的名字</label>
+<input id="qName" class="nm-in" type="text" maxlength="20" placeholder="例如：飯糰泉" autocomplete="off">
+<div class="tpl"><pre id="qTxt"></pre><div class="row"><button type="button" class="btn y" id="qNext">換一篇</button><a class="btn" id="qGo" target="_blank" rel="noopener">一鍵引用轉推</a></div></div>
 </section>
 
 <section class="step card" id="s-cover" data-rw="80" data-name="直播封面">
@@ -183,6 +175,21 @@ nav.in{position:static;background:none;margin:4px 0 0;padding:4px 0}
 </div>
 </section>
 
+<section class="step card" id="s-post" data-rw="100" data-name="參加貼文">
+<h2>帶著封面發一則參加推文</h2>
+<p class="hint">不喜歡就按「換一篇」，滿意就按「一鍵發推（附封面）」。</p>
+<img id="pCover" alt="你的直播封面" class="hero" hidden>
+<p class="hint" id="pCoverHint">還沒做封面？回到上一步做好，這裡會自動帶入。</p>
+<label for="pName">你的名字</label>
+<input id="pName" class="nm-in" type="text" maxlength="20" placeholder="例如：飯糰泉" autocomplete="off">
+<div class="tpl"><pre id="pTxt"></pre><div class="row"><button type="button" class="btn y" id="pNext">換一篇</button><a class="btn" id="pGo" target="_blank" rel="noopener">一鍵發推（附封面）</a></div></div>
+<p class="note" id="pPaste" hidden>封面已複製！在推文框按 <b>Ctrl+V</b>（Mac 是 ⌘+V）貼上封面，再按「發佈」。</p>
+<label for="postLink">（選填）貼上你的推文連結</label>
+<input id="postLink" type="url" inputmode="url" placeholder="https://x.com/…" autocomplete="off">
+</section>
+
+
+
 <section class="step card" id="s-room" data-rw="300" data-name="待機室" data-title="聖誕先鋒">
 <h2>建好 12/25 的待機室</h2>
 <div class="seg" id="roomPick"><button type="button" data-v="yt" class="on">YouTube</button><button type="button" data-v="tw">Twitch</button></div>
@@ -192,12 +199,15 @@ nav.in{position:static;background:none;margin:4px 0 0;padding:4px 0}
 <div id="room-yt">
 <div class="tpl"><b>說明欄</b><pre id="rDesc"></pre><div class="row"><button type="button" class="btn" id="rCopyD">複製說明欄</button></div></div>
 <div class="tpl"><b>標籤</b><pre id="rTags"></pre><div class="row"><button type="button" class="btn" id="rCopyG">複製標籤</button></div></div>
-<p class="hint">時間設 12/25（五）21:00，類別「遊戲」填 Minecraft，封面用第 4 步做的。</p>
+<p class="hint">時間設 12/25（五）21:00，類別「遊戲」填 Minecraft，封面用第 3 步做的。</p>
 <a class="btn big w" href="https://www.youtube.com/livestreaming" target="_blank" rel="noopener">開啟 YouTube 直播排程</a>
 </div>
 <div id="room-tw" hidden>
-<p class="hint">儀表板「設定 → 實況 → 時間表」新增 12/25（五）21:00，分類 Minecraft，貼上標題。</p>
-<a class="btn big w" href="https://dashboard.twitch.tv/" target="_blank" rel="noopener">開啟 Twitch 儀表板</a>
+<label for="twId">你的 Twitch 帳號 ID</label>
+<input id="twId" type="text" maxlength="25" placeholder="例如：alittlericeball" autocomplete="off">
+<p class="hint">在實況管理員貼上標題、分類選 Minecraft、封面用第 3 步做的；12/25（五）21:00 開台。</p>
+<a class="btn big w" id="twGo" href="#" target="_blank" rel="noopener">開啟 Twitch 實況管理員</a>
+<p class="wz-err" id="twErr" role="alert"></p>
 </div>
 <label for="roomLink">貼上待機室或 Twitch 頻道連結（領獎需要）</label>
 <input id="roomLink" type="url" inputmode="url" placeholder="https://youtube.com/live/…" autocomplete="off">
@@ -232,7 +242,7 @@ nav.in{position:static;background:none;margin:4px 0 0;padding:4px 0}
 <div class="panel" id="assets" role="tabpanel" aria-labelledby="t-assets" hidden>
 <section id="covers" class="card">
 <h2>素材包（64 張，直接拿去用）</h2>
-<p class="hint">想放自己的角色？到「造勢任務」第 4 步上傳圖片就好。按「下載原圖」存全尺寸，或長按／右鍵圖片另存。全部可以自由修改、疊字、合成。</p>
+<p class="hint">想放自己的角色？到「造勢任務」第 3 步上傳圖片就好。按「下載原圖」存全尺寸，或長按／右鍵圖片另存。全部可以自由修改、疊字、合成。</p>
 <nav class="sub2" aria-label="素材分類" id="libnav"></nav>
 <div id="lib"></div>
 </section>
@@ -252,13 +262,13 @@ nav.in{position:static;background:none;margin:4px 0 0;padding:4px 0}
 <details><summary>第 1 步的頻道連結有什麼用？</summary>填了之後，推文和說明欄會自動帶入你的網址，不用自己貼。只會存在你自己的瀏覽器。</details>
 <details><summary>圖片存不下來？</summary>按圖片下方的「開啟原圖」，在新分頁長按或右鍵另存。還是不行的話到 Discord 說一聲，主辦會直接傳檔案給你。</details>
 <details><summary>封面上的「鑽石託管」是什麼？</summary>這次活動的伺服器由鑽石託管贊助（<a href="https://diamondhost.tw/" target="_blank" rel="noopener">diamondhost.tw</a>）。封面、生成器和文案都已經帶上贊助標示，使用時請保留。</details>
-<details><summary>第 4 步的封面生成器會把我的角色圖上傳嗎？</summary>不會。圖片只在你自己的瀏覽器裡排版，關掉頁面就沒了。</details>
+<details><summary>第 3 步的封面生成器會把我的角色圖上傳嗎？</summary>不會。圖片只在你自己的瀏覽器裡排版，關掉頁面就沒了。</details>
 <details><summary>角色圖沒有去背可以用嗎？</summary>可以，會自動加上糖果相框。想要角色直接站在畫面上，請用去背的 PNG。</details>
 <details><summary>名字有些字顯示得不太一樣？</summary>少見的字或特殊符號會換成系統字型，看起來會稍微不同，不影響使用。</details>
 <details><summary>實拍照片是真的遊戲畫面嗎？</summary>是，素材包的「遊戲實拍照片」和實拍封面都是活動地圖的真實畫面。12/18 前會再補更多張。</details>
 <details><summary>封面是什麼尺寸？</summary>都是 1920×1080，YouTube 待機室、Twitch 離線畫面、推文配圖都能直接用。</details>
 <details><summary>我當天不開台，還能領獎勵嗎？</summary>可以。轉推、發貼文、邀朋友都不需要開台。</details>
-<details><summary>我用 Twitch，沒有待機室怎麼辦？</summary>第 5 步選「我用 Twitch」，在 Twitch 時間表排好 12/25 那一場，貼上你的 Twitch 頻道連結，一樣算完成。</details>
+<details><summary>我用 Twitch，沒有待機室怎麼辦？</summary>第 5 步選「Twitch」，填你的 Twitch 帳號 ID，按鈕會打開實況管理員，排好 12/25 那一場，貼上你的 Twitch 頻道連結，一樣算完成。</details>
 <details><summary>飯糰幣什麼時候拿到？</summary>12/25 當天第一次進入樂園時自動發放。登記到 12/24（四）23:59 為止。</details>
 <div class="kv" style="margin-top:12px"><b>活動</b><span>飯糰聖誕嘉年華</span><b>時間</b><span>12/25（五）21:00 到 24:00 左右（台灣時間）</span><b>報名截止</b><span>12/20（日）23:59</span><b>主辦</b><span>飯糰泉（小泉）　X：@ALittleRiceBall</span><b>贊助</b><span>鑽石託管 <a href="https://diamondhost.tw/" target="_blank" rel="noopener">diamondhost.tw</a></span><b>標籤</b><span>#飯糰聖誕嘉年華</span></div>
 </section>
@@ -326,17 +336,28 @@ list('live-box',LIVE);list('invite-box',INVITE);
  var g=el('div','gal'+(c.tall?' tall':''));g.id='g-'+c.id;lib.appendChild(g);gal(g.id,c.i)})})();
 document.getElementById('cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('飯糰聖誕嘉年華（Minecraft 聖誕聯動）')+'&dates=20261225T130000Z/20261225T160000Z&details='+encodeURIComponent('Minecraft 聖誕樂園 VTuber 聯動。建議 20:30 先進伺服器。標籤 '+TAG);
 var HT='#飯糰聖誕嘉年華 #Minecraft #VTuber #台V #麥塊 #聖誕節 #聖誕聯動';
+var HOST_TWEET='';
+var SIG='主辦 @ALittleRiceBall｜鑽石託管贊助';
+function T(){return [].slice.call(arguments).filter(function(x){return x}).join('\n\n')}
+var QUOTES=[
+function(n){return T('🎄 '+n+' 也要參加！','12/25（五）21:00「飯糰聖誕嘉年華」\n幾十位 VTuber 一起逛 Minecraft 聖誕樂園🍭',SIG,HT)},
+function(n){return T('📣 '+n+' 報名了！','聖誕夜就在 Minecraft 糖果樂園見🎅\n摩天輪、雲霄飛車、煙火秀通通有✨',SIG,HT)},
+function(n){return T('🍙 '+n+' 幫忙宣傳一下～','「飯糰聖誕嘉年華」12/25（五）21:00 開園\n大家一起來 Minecraft 過聖誕🎁',SIG,HT)},
+function(n){return T('✨ 這個我會去！——'+n,'12/25（五）晚上 9 點\nVTuber 聖誕大聯動，從不同視角一起看🎄',SIG,HT)},
+function(n){return T('🎅 '+n+' 的聖誕夜行程決定了','飯糰聖誕嘉年華 12/25（五）21:00\n雪球大戰、尋寶、建築大賽，一起玩到半夜！',SIG,HT)},
+function(n){return T('🔔 叮叮噹～'+n+' 參戰！','Minecraft 聖誕樂園 VTuber 大聯動\n12/25（五）21:00，記得來看直播⛄',SIG,HT)}
+];
 var POSTS=[
-function(n,l){return '🎄 '+n+' 12/25（五）21:00 要參加「飯糰聖誕嘉年華」！\n幾十位 VTuber 一起逛 Minecraft 糖果聖誕樂園🍭'+l+'\n主辦 @ALittleRiceBall｜鑽石託管贊助\n'+HT},
-function(n,l){return '聖誕夜不無聊！'+n+' 會在 Minecraft 聖誕樂園裡等你🎅\n摩天輪、雲霄飛車、煙火秀通通有✨\n12/25（五）21:00 見'+l+'\n主辦 @ALittleRiceBall｜鑽石託管贊助\n'+HT},
-function(n,l){return '📣 參戰宣言！\n'+n+' 報名了「飯糰聖誕嘉年華」🍙\n12/25（五）21:00 Minecraft 大聯動，一起玩到半夜！'+l+'\n主辦 @ALittleRiceBall｜鑽石託管贊助\n'+HT},
-function(n,l){return '🎡 12/25 的行程排好了！\n'+n+' 要去 Minecraft 糖果樂園搭摩天輪、打雪仗、看煙火🎆\n21:00 開園，來直播陪我～'+l+'\n主辦 @ALittleRiceBall｜鑽石託管贊助\n'+HT},
-function(n,l){return '叮叮噹🔔 '+n+' 的聖誕夜決定了！\n「飯糰聖誕嘉年華」12/25（五）21:00\n幾十位 VTuber 同一座聖誕樂園，從不同視角一起看🎄'+l+'\n主辦 @ALittleRiceBall｜鑽石託管贊助\n'+HT},
-function(n,l){return '🍭 甜點城堡、聖誕大街、小火車…\n'+n+' 12/25（五）21:00 要在 Minecraft 聖誕樂園玩一整晚！\n記得來看✨'+l+'\n主辦 @ALittleRiceBall｜鑽石託管贊助\n'+HT},
-function(n,l){return '🎁 聖誕節要做什麼？\n'+n+'：去「飯糰聖誕嘉年華」！\n12/25（五）21:00 Minecraft VTuber 大聯動，小遊戲賺飯糰幣換裝扮🛷'+l+'\n主辦 @ALittleRiceBall｜鑽石託管贊助\n'+HT},
-function(n,l){return '⛄ 倒數開始！\n'+n+' 12/25（五）晚上 9 點進 Minecraft 聖誕樂園\n雪球大戰、尋寶、建築大賽，誰會贏呢？'+l+'\n主辦 @ALittleRiceBall｜鑽石託管贊助\n'+HT},
-function(n,l){return '✨ '+n+' 收到聖誕樂園的門票了！\n「飯糰聖誕嘉年華」12/25（五）21:00 開園\n一起來 Minecraft 過聖誕吧🎄'+l+'\n主辦 @ALittleRiceBall｜鑽石託管贊助\n'+HT},
-function(n,l){return '🎅 平安夜的隔天，就是 Minecraft 聖誕夜！\n'+n+' 參加「飯糰聖誕嘉年華」，12/25（五）21:00 直播見～'+l+'\n主辦 @ALittleRiceBall｜鑽石託管贊助\n'+HT}
+function(n,l){return T('🎄 '+n+' 12/25（五）21:00 要參加「飯糰聖誕嘉年華」！','幾十位 VTuber 一起逛 Minecraft 糖果聖誕樂園🍭\n來直播陪我過聖誕～',l,SIG,HT)},
+function(n,l){return T('聖誕夜不無聊！'+n+' 會在 Minecraft 聖誕樂園裡等你🎅','摩天輪、雲霄飛車、煙火秀通通有✨\n12/25（五）21:00 見',l,SIG,HT)},
+function(n,l){return T('📣 參戰宣言！',n+' 報名了「飯糰聖誕嘉年華」🍙\n12/25（五）21:00 Minecraft 大聯動，一起玩到半夜！',l,SIG,HT)},
+function(n,l){return T('🎡 12/25 的行程排好了！',n+' 要去 Minecraft 糖果樂園搭摩天輪、打雪仗、看煙火🎆\n21:00 開園，來直播陪我～',l,SIG,HT)},
+function(n,l){return T('叮叮噹🔔 '+n+' 的聖誕夜決定了！','「飯糰聖誕嘉年華」12/25（五）21:00\n幾十位 VTuber 同一座聖誕樂園🎄',l,SIG,HT)},
+function(n,l){return T('🍭 甜點城堡、聖誕大街、小火車…',n+' 12/25（五）21:00 要在 Minecraft 聖誕樂園玩一整晚！\n封面做好了，記得來看✨',l,SIG,HT)},
+function(n,l){return T('🎁 聖誕節要做什麼？',n+'：去「飯糰聖誕嘉年華」！\n12/25（五）21:00 Minecraft VTuber 大聯動🛷',l,SIG,HT)},
+function(n,l){return T('⛄ 倒數開始！',n+' 12/25（五）晚上 9 點進 Minecraft 聖誕樂園\n雪球大戰、尋寶、建築大賽，誰會贏呢？',l,SIG,HT)},
+function(n,l){return T('✨ '+n+' 收到聖誕樂園的門票了！','「飯糰聖誕嘉年華」12/25（五）21:00 開園\n一起來 Minecraft 過聖誕吧🎄',l,SIG,HT)},
+function(n,l){return T('🎅 平安夜的隔天，就是 Minecraft 聖誕夜！',n+' 參加「飯糰聖誕嘉年華」\n12/25（五）21:00 直播見～',l,SIG,HT)}
 ];
 var YTT=[
 function(n){return '【Minecraft】'+n+'的聖誕夜！糖果樂園大聯動🎄 #飯糰聖誕嘉年華【鑽石託管贊助】'},
@@ -347,18 +368,22 @@ function(n){return '🎄聖誕夜 VTuber 大聯動！'+n+'闖進 Minecraft 糖�
 function(n){return '【#飯糰聖誕嘉年華】雪球大戰、尋寶、建築大賽！'+n+'的 Minecraft 聖誕夜（鑽石託管贊助）'}
 ];
 
-(function(){var $=function(id){return document.getElementById(id)};var pi=Math.floor(Math.random()*POSTS.length),ti=Math.floor(Math.random()*YTT.length);
+(function(){var $=function(id){return document.getElementById(id)};var qi=Math.floor(Math.random()*QUOTES.length),pi=Math.floor(Math.random()*POSTS.length),ti=Math.floor(Math.random()*YTT.length);
 function nm(){var w=window.rbWizState;return (w&&w.name.trim())||'我'}
-function lk2(){var w=window.rbWizState,v=link()||(w&&/^https:\/\//.test(w.room.trim())?w.room.trim():'');return v?'\n🔔 '+v:''}
+function lk2(){var w=window.rbWizState,v=link()||(w&&/^https:\/\//.test(w.room.trim())?w.room.trim():'');return v?'🔔 直播在這裡 '+v:''}
+function rq(){var t=QUOTES[qi](nm());$('qTxt').textContent=t+(HOST_TWEET?'\n\n（下面會附上主辦的活動推文）':'');$('qGo').href=X(t)+(HOST_TWEET?'&url='+encodeURIComponent(HOST_TWEET):'')}
 function rp(){var t=POSTS[pi](nm(),lk2());$('pTxt').textContent=t;$('pGo').href=X(t)}
 function rr(){var n=nm()==='我'?'':nm();var t=YTT[ti](n||'VTuber 聯動').replace('｜｜','｜');$('rTitle').textContent=t;
  $('rDesc').textContent='12/25（五）21:00，'+(n?n+'參加':'一起參加')+' Minecraft 聖誕樂園「飯糰聖誕嘉年華」！\n幾十位 VTuber 一起逛糖果聖誕小鎮、搭摩天輪、玩小遊戲，最後還有煙火秀🎆\n\n主辦：飯糰泉（小泉）'+HOST_YT+'\n伺服器贊助：鑽石託管 '+SPON_URL+'\n活動 Discord：'+DC+'\n\n#飯糰聖誕嘉年華 #Minecraft #VTuber #台V #麥塊 #聖誕節 #聖誕聯動';
  $('rTags').textContent=YT_TAGS}
-window.rbTextRefresh=function(){rp();rr()};
+window.rbTextRefresh=function(){rq();rp();rr()};
+$('qNext').addEventListener('click',function(){qi=(qi+1+Math.floor(Math.random()*(QUOTES.length-1)))%QUOTES.length;rq()});
+$('pGo').addEventListener('click',function(e){var b=window.rbCoverBlob,url=this.href;if(!b)return;var f=new File([b],'飯糰聖誕嘉年華_封面.png',{type:'image/png'});if(navigator.canShare&&/Android|iPhone|iPad/i.test(navigator.userAgent)&&navigator.canShare({files:[f]})){e.preventDefault();navigator.share({files:[f],text:$('pTxt').textContent}).catch(function(){window.open(url,'_blank')});return}if(navigator.clipboard&&window.ClipboardItem){e.preventDefault();navigator.clipboard.write([new ClipboardItem({'image/png':b})]).then(function(){$('pPaste').hidden=false}).catch(function(){$('pPaste').hidden=true}).then(function(){window.open(url,'_blank')})}});
 $('pNext').addEventListener('click',function(){pi=(pi+1+Math.floor(Math.random()*(POSTS.length-1)))%POSTS.length;rp()});
 $('rNext').addEventListener('click',function(){ti=(ti+1+Math.floor(Math.random()*(YTT.length-1)))%YTT.length;rr()});
 $('rCopyT').addEventListener('click',function(){copy($('rTitle').textContent,this)});$('rCopyD').addEventListener('click',function(){copy($('rDesc').textContent,this)});$('rCopyG').addEventListener('click',function(){copy($('rTags').textContent,this)});
-rp();rr()})();
+rq();rp();rr()})();
+(function(){var i=document.getElementById('twId'),g=document.getElementById('twGo'),er=document.getElementById('twErr');function guess(){var v=[document.getElementById('lk').value,document.getElementById('roomLink').value].join(' ');var m=v.match(/twitch\.tv\/([A-Za-z0-9_]{3,25})/i);return m?m[1]:''}function id(){return (i.value.trim().replace(/^@/,'').match(/[A-Za-z0-9_]{3,25}/)||[''])[0]}function upd(){if(!i.value.trim()){var gg=guess();if(gg)i.value=gg}var v=id();g.href=v?'https://dashboard.twitch.tv/u/'+v.toLowerCase()+'/stream-manager':'#'}i.addEventListener('input',upd);i.addEventListener('focus',upd);g.addEventListener('click',function(e){upd();if(!id()){e.preventDefault();er.textContent='請先填你的 Twitch 帳號 ID';i.focus()}else er.textContent=''});document.querySelectorAll('#roomPick button').forEach(function(b){b.addEventListener('click',upd)});upd()})();
 var lk=document.getElementById('lk');
 try{var sv=localStorage.getItem('rb_kit_link');if(sv){lk.value=sv}}catch(e){}
 function refresh(){refreshers.forEach(function(r){r()})}
@@ -402,7 +427,7 @@ function draw(){if(!started)return;var my=++busy;Promise.all([load(bgf(S.bg)),lo
  if(!S.img){ctx.save();ctx.fillStyle='rgba(255,255,255,.82)';var px=S.side==='R'?1060:100;rr(px,300,760,300,40);ctx.fill();ctx.fillStyle='#c9304a';ctx.font='700 56px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('角色會放在這裡',px+380,420);ctx.font='400 36px sans-serif';ctx.fillText('先在上面選一張圖片',px+380,500);ctx.restore()}
 }).catch(function(){})}
 document.getElementById('gmake').addEventListener('click',function(){var b=this;if(!S.img){b.textContent='請先選一張角色圖';setTimeout(function(){b.textContent='產生封面圖'},1800);return}
- var u=cv.toDataURL('image/jpeg',0.9);var im=document.getElementById('gimg');im.src=u;var dl=document.getElementById('gdl');if(CAN_DL&&dl){dl.href=u;dl.hidden=false}var o=document.getElementById('gout');o.hidden=false;o.scrollIntoView({behavior:'smooth',block:'start'})});
+ var u=cv.toDataURL('image/jpeg',0.9);var im=document.getElementById('gimg');im.src=u;var dl=document.getElementById('gdl');if(CAN_DL&&dl){dl.href=u;dl.hidden=false}cv.toBlob(function(bl){window.rbCoverBlob=bl},'image/png');var pc=document.getElementById('pCover');pc.src=u;pc.hidden=false;document.getElementById('pCoverHint').textContent='這張封面會跟著推文一起發。';var o=document.getElementById('gout');o.hidden=false;o.scrollIntoView({behavior:'smooth',block:'start'})});
 })();
 
 (function(){
@@ -445,7 +470,7 @@ function render(){var done=0,gate=!!(API&&!AUTH);steps.forEach(function(s,i){s.h
  var e=$('stt-'+s.id);if(e)e.textContent=st==='done'?'已完成 ✓':st==='skip'?'已跳過':'';var ok=$('ok-'+s.id);if(ok)ok.textContent=okLabel(i)});
  $('wzCoin').textContent=total();$('wzTitle').textContent=hasTitle()?'稱號：聖誕先鋒':'';$('wzBar').style.width=Math.round(done/(steps.length-1)*100)+'%';
  if(steps[ST.cur].dataset.final)summary()}
-var NAMES={'s-me':'報到','s-rt':'轉推主辦貼文','s-post':'發參加貼文','s-cover':'做直播封面','s-room':'建待機室','s-inv':'邀朋友'};
+var NAMES={'s-me':'報到','s-rt':'引用轉推主辦貼文','s-post':'發參加貼文','s-cover':'做直播封面','s-room':'建待機室','s-inv':'邀朋友'};
 function report(){var d=[],sk=[];steps.forEach(function(s,i){if(s.dataset.final)return;if(ST.st[s.id]==='done')d.push(NAMES[s.id]+(s.id==='s-inv'?' '+friends().length+' 位':''));});
  var t='【造勢任務登記】\n名字：'+(ST.name.trim()||'＿＿')+'\nMinecraft ID：'+(ST.mc.trim()||'＿＿')+'\n完成：'+(d.join('、')||'（還沒有）');
  if(ST.post.trim())t+='\n貼文連結：'+ST.post.trim();if(ST.st['s-room']==='done'&&ST.room.trim())t+='\n待機室：'+ST.room.trim();if(ST.st['s-inv']==='done'&&friends().length)t+='\n邀請的朋友：'+friends().join('、');
