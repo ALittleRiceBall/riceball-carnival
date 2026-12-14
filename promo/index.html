@@ -219,9 +219,9 @@ nav.in{position:static;background:none;margin:4px 0 0;padding:4px 0}
 <h2>送出登記，領取獎勵</h2>
 <div class="wz-sum" id="wzSum"></div>
 <p class="note" id="autoReg" hidden>已自動登記到主辦的名單，不用再做任何事。12/25 第一次進樂園，飯糰幣和稱號會自動入帳。</p>
-<div id="manReg"><p class="hint">按下面的按鈕會打開已經填好的登記表，用 Google（YouTube）帳號登入後按「提交」就完成。之後有新進度，回來再按一次就會更新。</p>
-<a class="btn big" id="wzForm" target="_blank" rel="noopener">送出登記（Google 表單）</a>
-<p class="hint" id="wzSent" hidden>已打開登記表，記得按「提交」。12/25 第一次進樂園，飯糰幣和稱號會自動入帳。</p></div>
+<div id="manReg"><p class="hint" id="regHint">按一下就送出登記，不用再開別的頁面。之後有新進度，回來再按一次就會更新（以最新一次為準）。</p>
+<a class="btn big" id="wzForm" href="#" rel="noopener">送出登記</a>
+<p class="hint" id="wzSent" hidden></p></div>
 <details id="manBox"><summary>表單打不開？改用複製訊息</summary><div class="tpl"><b>登記訊息</b><pre id="wzReport"></pre>
 <div class="row"><button type="button" class="btn" id="wzCopy">複製登記訊息</button><a class="btn g" href="https://discord.gg/XGTR7sC2Hn" target="_blank" rel="noopener">開啟活動 Discord</a></div></div></details>
 <details><summary>開台當天會用到的（口播、置頂、感謝文、加日曆）</summary><div id="live-box"></div>
@@ -243,9 +243,9 @@ nav.in{position:static;background:none;margin:4px 0 0;padding:4px 0}
 <p class="hint">這裡只回答造勢包怎麼用。</p>
 <details><summary>一定要做嗎？</summary>不用，完全自由。當天來玩就很開心了。</details>
 <details><summary>一定要照順序做嗎？</summary>不用。每一步都可以按「跳過」，上面的數字圓點可以直接跳到任何一步，跳過的之後也能回來補做。</details>
-<details><summary>飯糰幣什麼時候算數？</summary>頁面上的數字是「預計可領」。做到第 7 步按「送出登記」，在 Google 表單按提交，主辦核對後就會入帳。每人造勢獎勵上限 500。</details>
+<details><summary>飯糰幣什麼時候算數？</summary>頁面上的數字是「預計可領」。做到第 7 步按「送出登記」就送到主辦的名單，主辦核對後就會入帳。每人造勢獎勵上限 500。</details>
 <details><summary>換手機或換瀏覽器，進度會不見嗎？</summary>頁面上的進度只存在這個瀏覽器，換裝置會從頭開始；已經送出的登記表不受影響。重送一次會以最新的為準。</details>
-<details><summary>送出登記為什麼要登入 Google？</summary>確認是本人送的，避免別人冒用你的 ID。YouTube 帳號就是 Google 帳號。主辦只會看到你的 Email，不會公開。</details>
+<details><summary>送出登記需要登入嗎？</summary>不用。按一下就直接送出，不用 Google 帳號。主辦會用你的 Minecraft ID 對報名表核對，同一個 ID 以最新一次登記為準。</details>
 <details><summary>為什麼要填 Minecraft ID？</summary>飯糰幣和稱號是照 Minecraft ID 發的，填錯會領不到。是遊戲裡顯示的英文名字，不是 Email。</details>
 <details><summary>文字和封面可以自己改嗎？</summary>可以，隨意改。只要保留 #飯糰聖誕嘉年華 這個標籤，大家才找得到彼此的貼文和直播。</details>
 <details><summary>按「一鍵發推」沒有反應？</summary>有些瀏覽器會擋新分頁，請允許彈出視窗，或按「複製文字」再自己貼到 X。手機上沒裝 X App 時會開網頁版，要先登入。</details>
@@ -453,7 +453,9 @@ function report(){var d=[],sk=[];steps.forEach(function(s,i){if(s.dataset.final)
 function summary(){var box=$('wzSum');box.textContent='';var ul=el('ul');steps.forEach(function(s,i){if(s.dataset.final)return;var st=ST.st[s.id];var li=el('li',null,(st==='done'?'✓ ':st==='skip'?'－ ':'○ ')+NAMES[s.id]+(st==='done'?'　+'+rwOf(i):st==='skip'?'　（跳過）':'　（還沒做）'));if(st!=='done'){var a=el('button','lnk','去做');a.type='button';a.addEventListener('click',function(){go(i)});li.appendChild(a)}ul.appendChild(li)});box.appendChild(ul);
  var tot=el('div','tot','合計 '+total()+' 飯糰幣'+(hasTitle()?'＋稱號「聖誕先鋒」':''));box.appendChild(tot);var raw=0;steps.forEach(function(s,i){if(ST.st[s.id]==='done')raw+=rwOf(i)});if(raw>CAP)box.appendChild(el('p','hint','（原本 '+raw+'，每人上限 '+CAP+'）'));$('wzReport').textContent=report();var fu=$('wzForm');if(fu)fu.href=formUrl()}
 function formUrl(){var d=[];steps.forEach(function(s){if(!s.dataset.final&&ST.st[s.id]==='done')d.push(NAMES[s.id]+(s.id==='s-inv'?' '+friends().length+' 位':''))});var q={'921011937':ST.name.trim(),'1374915061':ST.mc.trim(),'74357860':d.join('、'),'1875851203':ST.post.trim(),'445237894':ST.st['s-room']==='done'?ST.room.trim():'','766737835':ST.st['s-inv']==='done'?friends().join('、'):'','2085434448':total()+(hasTitle()?'＋稱號「聖誕先鋒」':'')};var u='https://docs.google.com/forms/d/e/1FAIpQLSfZs2KbKF0k4Ykc8d-N72orjcgn39Iezx4j4YfBRr2NtsTYEg/viewform?usp=pp_url';for(var k in q){if(q[k])u+='&entry.'+k+'='+encodeURIComponent(q[k])}return u}
-$('wzCopy').addEventListener('click',function(){copy($('wzReport').textContent,this)});$('wzForm').addEventListener('click',function(){$('wzSent').hidden=false;ST.sent=Date.now();save()});
+$('wzCopy').addEventListener('click',function(){copy($('wzReport').textContent,this)});var DIRECT=window.self===window.top;if(!DIRECT){$('regHint').textContent='按下面的按鈕會打開已經填好的登記表，再按「提交」就完成。之後有新進度，回來再按一次就會更新。';$('wzForm').textContent='送出登記（Google 表單）';$('wzForm').target='_blank'}
+function regData(){var u=new URL(formUrl());var b=new URLSearchParams();u.searchParams.forEach(function(v,k){if(k.indexOf('entry.')===0)b.append(k,v)});return b}
+$('wzForm').addEventListener('click',function(e){var m=$('wzSent');if(!DIRECT){m.textContent='已打開登記表，記得按「提交」。12/25 第一次進樂園，飯糰幣和稱號會自動入帳。';m.hidden=false;ST.sent=Date.now();save();return}e.preventDefault();if(!ST.name.trim()||!ST.mc.trim()){m.textContent='請先回到第 1 步填名字和 Minecraft ID。';m.hidden=false;return}var btn=this;if(btn.dataset.busy)return;btn.dataset.busy=1;btn.textContent='送出中…';fetch('https://docs.google.com/forms/d/e/1FAIpQLSfZs2KbKF0k4Ykc8d-N72orjcgn39Iezx4j4YfBRr2NtsTYEg/formResponse',{method:'POST',mode:'no-cors',body:regData()}).then(function(){ST.sent=Date.now();save();m.textContent='✅ 已送出登記！12/25 第一次進樂園，飯糰幣和稱號會自動入帳。之後有新進度可以再按一次。';m.hidden=false;btn.textContent='再送一次（更新進度）'}).catch(function(){m.textContent='送出失敗，請檢查網路後再按一次。';m.hidden=false;btn.textContent='送出登記'}).finally(function(){delete btn.dataset.busy})});
 $('wzReset').addEventListener('click',function(){var b=this;if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='再按一次確認清除';setTimeout(function(){b.dataset.c='';b.textContent='清除進度，重新開始'},3000);return}ST={cur:0,st:{},name:'',mc:'',post:'',room:'',fr:['','',''],roomPick:'yt'};window.rbWizState=ST;save();['wzName','wzMc','postLink','roomLink','f1','f2','f3','pName','rName'].forEach(function(id){$(id).value=''});go(0)});
 // inputs
 function bind(id,key,idx,after){var e=$(id);e.value=idx==null?ST[key]:ST[key][idx];e.addEventListener('input',function(){if(idx==null)ST[key]=e.value;else ST[key][idx]=e.value;save();if(after)after();render()})}
