@@ -13,7 +13,8 @@ body{margin:0;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans
 .w{max-width:780px;margin:0 auto;padding:16px 14px 80px}
 h1{text-align:center;color:var(--r);font-size:28px;margin:6px 0 2px;text-wrap:balance}
 .sub{text-align:center;color:var(--mut);margin-bottom:12px}
-.hero{width:100%;border-radius:20px;display:block;box-shadow:0 4px 0 #f3d4d0}
+.hero{width:100%;border-radius:20px;display:block;box-shadow:0 4px 0 #f3d4d0}.hero[hidden],img[hidden]{display:none}
+.seg.cols button{display:inline-flex;align-items:center;gap:6px}.seg.cols i{display:inline-block;width:18px;height:18px;border-radius:50%;border:3px solid;box-sizing:border-box}
 nav{position:sticky;top:0;z-index:5;background:#fff3f0ee;backdrop-filter:blur(6px);display:flex;gap:6px;overflow-x:auto;padding:8px 2px;margin:10px -2px}
 nav.sub2{position:static;background:none;flex-wrap:wrap;overflow:visible;margin:6px 0}
 nav a{flex:0 0 auto;background:#fff;border:1.5px solid #ffd0cc;border-radius:999px;padding:4px 12px;text-decoration:none;color:var(--r);font-size:14px;font-weight:700}
@@ -161,10 +162,12 @@ nav.in{position:static;background:none;margin:4px 0 0;padding:4px 0}
 <div class="seg" id="gvar"><button type="button" data-v="A" class="on">12.25＋今晚 21:00</button><button type="button" data-v="B">我也參加＋日期時間</button></div>
 <h3>4. 名字（會自動帶入第 1 步填的名字）</h3>
 <input id="gname" type="text" maxlength="16" placeholder="例如：飯糰泉" autocomplete="off">
+<p class="hint">名字顏色</p>
+<div class="seg cols" id="gcol"><button type="button" data-v="gold" class="on"><i style="background:linear-gradient(#fff6b0,#ffb400);border-color:#6b3200"></i>金黃</button><button type="button" data-v="red"><i style="background:linear-gradient(#ffd6d6,#e3263b);border-color:#4d0610"></i>聖誕紅</button><button type="button" data-v="green"><i style="background:linear-gradient(#e3ffd6,#2fa84f);border-color:#0b3518"></i>冬青綠</button><button type="button" data-v="blue"><i style="background:linear-gradient(#e8f7ff,#3a9cff);border-color:#0a2a5e"></i>冰雪藍</button><button type="button" data-v="white"><i style="background:linear-gradient(#ffffff,#e6ecf5);border-color:#b3122e"></i>雪白</button></div>
 <h3>5. 微調角色</h3>
-<div class="sl"><label for="gsc">大小</label><input id="gsc" type="range" min="40" max="170" value="100"></div>
-<div class="sl"><label for="gx">左右</label><input id="gx" type="range" min="-400" max="400" value="0"></div>
-<div class="sl"><label for="gy">上下</label><input id="gy" type="range" min="-400" max="400" value="0"></div>
+<div class="sl"><label for="gsc">大小</label><input id="gsc" type="range" min="15" max="300" value="100"></div>
+<div class="sl"><label for="gx">左右</label><input id="gx" type="range" min="-1200" max="1200" value="0"></div>
+<div class="sl"><label for="gy">上下</label><input id="gy" type="range" min="-1000" max="1000" value="0"></div>
 <div class="seg" id="gframe"><button type="button" data-v="auto" class="on">相框：自動</button><button type="button" data-v="on">一定加</button><button type="button" data-v="off">不加</button></div>
 <button type="button" class="btn big" id="gmake">產生封面圖</button>
 <div id="gout" hidden>
@@ -398,7 +401,7 @@ lk.addEventListener('input',function(){try{localStorage.setItem('rb_kit_link',lk
 (function(){
 var BG=[['castle','糖果城堡'],['street','聖誕大街'],['snowball','雪球大戰'],['party','聖誕派對'],['train','小火車'],['sleigh','雪橇'],['carnival','遊樂園'],['stage','舞台'],['photo_plaza','實拍：中央廣場'],['photo_ferris','實拍：摩天輪'],['photo_wreath','實拍：花圈樹屋']];
 function bgf(k,t){return (t?'t/':'')+(k.indexOf('photo_')===0?k:'bg_'+k)+'.jpg'}
-var S={bg:'street',side:'R',v:'A',frame:'auto',name:'',sc:100,x:0,y:0,img:null,trans:true};
+var S={bg:'street',side:'R',v:'A',frame:'auto',col:'gold',name:'',sc:100,x:0,y:0,img:null,trans:true};
 var cv=document.getElementById('gcv'),ctx=cv.getContext('2d'),cache={},fontOK=false,started=false;
 function load(src){if(cache[src])return cache[src];cache[src]=new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i)};i.onerror=no;i.src=src});return cache[src]}
 function start(){if(started)return;started=true;
@@ -407,7 +410,7 @@ function start(){if(started)return;started=true;
  draw()}
 window.rbGenStart=start;
 function seg(id,key){var g=document.getElementById(id);g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S[key]=b.dataset.v;[].forEach.call(g.children,function(c){c.classList.toggle('on',c===b)});draw()})}
-seg('gside','side');seg('gvar','v');seg('gframe','frame');
+seg('gside','side');seg('gcol','col');seg('gvar','v');seg('gframe','frame');
 ['gsc','gx','gy'].forEach(function(id){document.getElementById(id).addEventListener('input',function(e){S[{gsc:'sc',gx:'x',gy:'y'}[id]]=+e.target.value;draw()})});
 document.getElementById('gname').addEventListener('input',function(e){S.name=e.target.value.trim();draw()});
 document.getElementById('gfile').addEventListener('change',function(e){var f=e.target.files&&e.target.files[0];if(!f)return;var u=URL.createObjectURL(f);var i=new Image();i.onload=function(){S.img=i;S.trans=hasAlpha(i);document.getElementById('gfinfo').textContent='已選：'+f.name+(S.trans?'（偵測到去背）':'（沒有去背，會加相框）');document.getElementById('gout').hidden=true;draw()};i.onerror=function(){document.getElementById('gfinfo').textContent='這張圖讀不到，換一張 PNG 或 JPG 試試。'};i.src=u});
@@ -419,12 +422,13 @@ function drawChar(){var i=S.img;if(!i)return;var cx=(S.side==='R'?1440:480)+S.x,
  ctx.shadowColor='rgba(80,20,40,.45)';ctx.shadowBlur=30;ctx.shadowOffsetY=12;rr(-w2/2-26,-h2/2-26,w2+52,h2+52,40);ctx.fillStyle='#fff';ctx.fill();ctx.shadowColor='transparent';
  ctx.lineWidth=8;ctx.strokeStyle='#7a1c28';ctx.stroke();rr(-w2/2-12,-h2/2-12,w2+24,h2+24,30);ctx.lineWidth=10;ctx.strokeStyle='#e8475f';ctx.setLineDash([26,18]);ctx.stroke();ctx.setLineDash([]);
  ctx.save();rr(-w2/2,-h2/2,w2,h2,22);ctx.clip();ctx.drawImage(i,-w2/2,-h2/2,w2,h2);ctx.restore();ctx.restore()}
+var NPAL={gold:['#fff6b0','#ffb400','#6b3200'],red:['#ffd6d6','#e3263b','#4d0610'],green:['#e3ffd6','#2fa84f','#0b3518'],blue:['#e8f7ff','#3a9cff','#0a2a5e'],white:['#ffffff','#e6ecf5','#b3122e']};
 function bubbleText(t,cx,cy,maxW){var fam=(fontOK?'RBH,':'')+'"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif';var sz=130;ctx.font='900 '+sz+'px '+fam;while(ctx.measureText(t).width>maxW&&sz>40){sz-=4;ctx.font='900 '+sz+'px '+fam}
  ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.miterLimit=2;
- ctx.save();ctx.shadowColor='rgba(80,20,40,.45)';ctx.shadowBlur=18;ctx.shadowOffsetY=8;ctx.lineWidth=sz*0.42;ctx.strokeStyle='#fff';ctx.strokeText(t,cx,cy);ctx.restore();
- ctx.lineWidth=sz*0.2;ctx.strokeStyle='#7a1c28';ctx.strokeText(t,cx,cy);
+ var P=NPAL[S.col]||NPAL.gold;ctx.save();ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=22;ctx.shadowOffsetY=8;ctx.lineWidth=sz*0.62;ctx.strokeStyle=P[2];ctx.strokeText(t,cx,cy);ctx.restore();
+ ctx.lineWidth=sz*0.42;ctx.strokeStyle='#fff';ctx.strokeText(t,cx,cy);ctx.lineWidth=sz*0.16;ctx.strokeStyle=P[2];ctx.strokeText(t,cx,cy);
  var o=document.createElement('canvas');o.width=1920;o.height=sz*2;var x=o.getContext('2d');x.font=ctx.font;x.textAlign='center';x.textBaseline='middle';
- var g=x.createLinearGradient(0,sz*0.45,0,sz*1.55);g.addColorStop(0,'#ffd3e2');g.addColorStop(1,'#ee5a8a');x.fillStyle=g;x.fillText(t,cx,sz);
+ var g=x.createLinearGradient(0,sz*0.45,0,sz*1.55);g.addColorStop(0,P[0]);g.addColorStop(1,P[1]);x.fillStyle=g;x.fillText(t,cx,sz);
  x.globalCompositeOperation='source-atop';var h=x.createLinearGradient(0,sz*0.4,0,sz);h.addColorStop(0,'rgba(255,255,255,.75)');h.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=h;x.fillRect(0,0,1920,sz);
  ctx.drawImage(o,0,cy-sz)}
 var busy=0;
@@ -472,7 +476,7 @@ var toastEl=el('div','toast');toastEl.setAttribute('role','status');document.bod
 function toast(a,b){toastEl.textContent=a;if(b)toastEl.appendChild(el('small',null,b));toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toastEl.classList.remove('on')},1400)}
 function finish(i){var s=steps[i];if(ST.st[s.id]==='done'){go(i+1);return}if(!validate(i))return;var before=total();ST.st[s.id]='done';save();
  var r=total()-before;var ttl=s.dataset.title?'還拿到稱號「'+s.dataset.title+'」':'';toast(r>0?'+'+r+' 飯糰幣！':'完成！',ttl||(total()>=CAP?'造勢獎勵已達上限 '+CAP:'')); var cb=$('wzCoin');cb.classList.remove('pop');void cb.offsetWidth;cb.classList.add('pop');setTimeout(function(){go(i+1)},700);render()}
-function go(i){i=Math.max(0,Math.min(steps.length-1,i));ST.cur=i;save();render();if(i===1||true){if(i===3&&window.rbGenStart)window.rbGenStart()}var top=$('promo').getBoundingClientRect().top+window.scrollY-60;window.scrollTo(0,Math.max(0,top))}
+function go(i){i=Math.max(0,Math.min(steps.length-1,i));ST.cur=i;save();render();if(steps[i]&&steps[i].id==='s-cover'&&window.rbGenStart)window.rbGenStart();var top=$('promo').getBoundingClientRect().top+window.scrollY-60;window.scrollTo(0,Math.max(0,top))}
 function render(){var done=0,gate=!!(API&&!AUTH);steps.forEach(function(s,i){s.hidden=gate||i!==ST.cur;var st=ST.st[s.id];if(st==='done'||st==='skip')done++;var b=dots.children[i].firstChild;b.className=(st==='done'?'done':st==='skip'?'skip':'')+(i===ST.cur?' cur':'');if(i===ST.cur)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
  var e=$('stt-'+s.id);if(e)e.textContent=st==='done'?'已完成 ✓':st==='skip'?'已跳過':'';var ok=$('ok-'+s.id);if(ok)ok.textContent=okLabel(i)});
  $('wzCoin').textContent=total();$('wzTitle').textContent=hasTitle()?'稱號：聖誕先鋒':'';$('wzBar').style.width=Math.round(done/(steps.length-1)*100)+'%';
@@ -512,10 +516,10 @@ if(API){$('lgMc').value=(AUTH&&AUTH.mc)||ST.mc||'';
 applyAuth();
 window.rbWizGo=go;window.rbWizState=ST;if(window.rbTextRefresh)window.rbTextRefresh();
 // tabs
-var map={promo:'promo',assets:'assets',faq:'faq-p'};var stepIdx={};steps.forEach(function(s,i){stepIdx[s.id]=i});stepIdx.gen=3;
-function show(k,noscroll){Object.keys(map).forEach(function(n){var on=n===k;$(map[n]).hidden=!on;$('t-'+n).setAttribute('aria-selected',on)});if(k==='promo'&&ST.cur===3&&window.rbGenStart)window.rbGenStart();if(!noscroll)window.scrollTo(0,0)}
+var map={promo:'promo',assets:'assets',faq:'faq-p'};var stepIdx={};steps.forEach(function(s,i){stepIdx[s.id]=i});stepIdx.gen=stepIdx['s-cover'];
+function show(k,noscroll){Object.keys(map).forEach(function(n){var on=n===k;$(map[n]).hidden=!on;$('t-'+n).setAttribute('aria-selected',on)});if(k==='promo'&&steps[ST.cur]&&steps[ST.cur].id==='s-cover'&&window.rbGenStart)window.rbGenStart();if(!noscroll)window.scrollTo(0,0)}
 Object.keys(map).forEach(function(n){$('t-'+n).addEventListener('click',function(){show(n);try{history.replaceState(null,'','#'+n)}catch(e){}})});
 function route(){var h=(location.hash||'').slice(1);if(map[h])show(h,true);else if(stepIdx[h]!=null){show('promo',true);go(stepIdx[h])}else if(h==='covers'||/^lib-/.test(h)){show('assets',true);var e=$(h);if(e)setTimeout(function(){e.scrollIntoView()},50)}}
 document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var h=a.getAttribute('href').slice(1);if(h==='covers'||/^lib-/.test(h)){e.preventDefault();show('assets',true);var t=$(h);if(t)t.scrollIntoView({behavior:'smooth'})}});
-window.addEventListener('hashchange',route);render();route();if(ST.cur===3&&window.rbGenStart)window.rbGenStart()})();
+window.addEventListener('hashchange',route);render();route();if(steps[ST.cur]&&steps[ST.cur].id==='s-cover'&&window.rbGenStart)window.rbGenStart()})();
 </script></body></html>
