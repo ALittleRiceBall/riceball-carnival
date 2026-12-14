@@ -177,7 +177,7 @@ nav.in{position:static;background:none;margin:4px 0 0;padding:4px 0}
 
 <section class="step card" id="s-post" data-rw="100" data-name="參加貼文">
 <h2>帶著封面發一則參加推文</h2>
-<p class="hint">不喜歡就按「換一篇」，滿意就按「一鍵發推（附封面）」。手機會直接帶圖分享；電腦會先把封面複製好，打開 X 後在推文框按 <b>Ctrl+V</b> 貼上封面。</p>
+<p class="hint">不喜歡就按「換一篇」，滿意就按「一鍵發推（附封面）」。手機會直接帶圖分享；電腦會先把封面複製好，打開 X 後在推文框按 <b>Ctrl+V</b> 貼上你的封面。就算沒貼，推文也會自動顯示活動大圖（第 1 步填了直播連結的話，會顯示你直播的縮圖）。</p>
 <img id="pCover" alt="你的直播封面" class="hero" hidden>
 <p class="hint" id="pCoverHint">還沒做封面？回到上一步做好，這裡會自動帶入。</p>
 <label for="pName">你的名字</label>
@@ -370,7 +370,7 @@ function(n){return '【#飯糰聖誕嘉年華】雪球大戰、尋寶、建築�
 
 (function(){var $=function(id){return document.getElementById(id)};var qi=Math.floor(Math.random()*QUOTES.length),pi=Math.floor(Math.random()*POSTS.length),ti=Math.floor(Math.random()*YTT.length);
 function nm(){var w=window.rbWizState;return (w&&w.name.trim())||'我'}
-function lk2(){var w=window.rbWizState,v=link()||(w&&/^https:\/\//.test(w.room.trim())?w.room.trim():'');return v?'🔔 直播在這裡 '+v:''}
+function lk2(){var w=window.rbWizState,v=link()||(w&&/^https:\/\//.test(w.room.trim())?w.room.trim():'');return v?'🔔 直播在這裡 '+v:'🎄 活動資訊 https://alittlericeball.github.io/riceball-carnival/promo/event.html'}
 function rq(){var t=QUOTES[qi](nm());$('qTxt').textContent=t+(HOST_TWEET?'\n\n（下面會附上主辦的活動推文）':'');$('qGo').href=X(t)+(HOST_TWEET?'&url='+encodeURIComponent(HOST_TWEET):'')}
 function rp(){var t=POSTS[pi](nm(),lk2());$('pTxt').textContent=t;$('pGo').href=X(t)}
 function rr(){var n=nm()==='我'?'':nm();var t=YTT[ti](n||'VTuber 聯動').replace('｜｜','｜');$('rTitle').textContent=t;
