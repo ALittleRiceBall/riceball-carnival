@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>飯糰聖誕嘉年華 一鍵技術包</title>
+<style>
+:root{--red:#d6403f;--dark:#6b2a1f;--cream:#fff7ec;--mint:#3fae86;--gold:#f2b43a}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--cream);color:var(--dark);line-height:1.65}
+header{background:linear-gradient(135deg,#d6403f,#f08a5d);color:#fff;text-align:center;padding:28px 16px 22px}
+header h1{margin:0;font-size:1.7rem;letter-spacing:.05em}
+header p{margin:6px 0 0;opacity:.95}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:10px 12px;background:#fff;border-bottom:3px solid var(--red)}
+nav button{flex:0 0 auto;border:2px solid var(--red);background:#fff;color:var(--red);border-radius:999px;padding:8px 16px;font-size:1rem;font-weight:700;cursor:pointer}
+nav button.on{background:var(--red);color:#fff}
+main{max-width:760px;margin:0 auto;padding:18px 14px 60px}
+section{display:none}section.on{display:block}
+.card{background:#fff;border:2px solid #f0d9c4;border-radius:18px;padding:16px 18px;margin:14px 0;box-shadow:0 3px 0 #f0d9c4}
+.card h2{margin:0 0 8px;font-size:1.15rem}
+.big{display:block;text-align:center;text-decoration:none;background:var(--red);color:#fff;font-weight:800;font-size:1.25rem;border-radius:16px;padding:16px;box-shadow:0 5px 0 #9c2a2a;margin:10px 0}
+.big.mint{background:var(--mint);box-shadow:0 5px 0 #2b7e60}
+.ph{background:#fff3c4;border:1px dashed #c89200;border-radius:8px;padding:1px 6px;font-weight:700}
+.step{display:flex;gap:12px;align-items:flex-start;margin:12px 0}
+.num{flex:0 0 34px;height:34px;border-radius:50%;background:var(--gold);color:var(--dark);font-weight:800;display:grid;place-items:center}
+.shot{background:#f6efe6;border:1px dashed #cdb89f;border-radius:10px;text-align:center;color:#a08a74;padding:14px;margin:8px 0;font-size:.9rem}
+details{background:#fff;border:2px solid #f0d9c4;border-radius:14px;margin:10px 0;padding:2px 14px}
+summary{cursor:pointer;font-weight:700;padding:10px 0}
+details[open] summary{color:var(--red)}
+.copy{border:0;background:var(--gold);color:var(--dark);font-weight:700;border-radius:10px;padding:6px 12px;cursor:pointer;margin-left:6px}
+.warn{background:#ffe9e6;border-left:5px solid var(--red);padding:10px 12px;border-radius:8px;margin:10px 0}
+.ok{background:#e4f6ee;border-left:5px solid var(--mint);padding:10px 12px;border-radius:8px;margin:10px 0}
+.sel{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.sel button{border:2px solid var(--red);background:#fff;border-radius:14px;padding:14px;font-size:1rem;font-weight:700;color:var(--dark);cursor:pointer}
+.sel button:hover{background:#fff0ee}
+footer{text-align:center;font-size:.85rem;color:#a08a74;padding:16px}
+</style>
+</head>
+<body>
+<header>
+<h1>🎄 飯糰聖誕嘉年華・一鍵技術包</h1>
+<p>12/25（五）21:00 開場　從下載到進服，照著按就好</p>
+</header>
+<nav id="nav"></nav>
+<main>
+
+<section id="s-start">
+<div class="card"><h2>先確認這三件事</h2>
+<ul>
+<li>Windows 10 / 11 的電腦（Mac、手機、主機不支援）</li>
+<li>正版 Minecraft Java 版帳號（ID 要和報名表一致）</li>
+<li>記憶體 8GB 以上（建議 16GB），硬碟空 6GB</li></ul></div>
+<a class="big" href="#download" onclick="go('download');return false">① 我要下載安裝包</a>
+<div class="card"><h2>流程總覽</h2>
+<p>下載 → 解壓縮 → 雙擊安裝 → 登入帳號 → 啟動 → 加入伺服器。第一次約 15～25 分鐘，大部分時間只是等下載。</p></div>
+<div class="card"><h2>卡住了？</h2><p>直接按上方「卡住了」，選你遇到的狀況。</p></div>
+</section>
+
+<section id="s-download">
+<div class="card"><h2>下載一鍵安裝包</h2>
+<a class="big" id="dl" href="#" onclick="return dlclick()">⬇ 下載 RiceBall_Installer.zip</a>
+<div class="warn" id="dlwarn">下載連結尚未公布：目前是 <span class="ph">【安裝包下載連結】</span>，主辦人公布後這顆按鈕才能用。</div>
+<p>檔案資訊（公布時填入）：大小 <span class="ph">【大小】</span>　SHA256 <span class="ph">【驗證碼】</span></p>
+<div class="ok">只從主辦人公告的連結下載，不要用別人轉傳的檔案。</div></div>
+<div class="card"><h2>下載好之後</h2>
+<div class="step"><div class="num">1</div><div>對 zip 按右鍵 →「全部解壓縮」。<b>不要在壓縮檔裡直接執行。</b></div></div>
+<div class="shot">[截圖：右鍵解壓縮]</div>
+<a class="big mint" href="#install" onclick="go('install');return false">② 下一步：安裝</a></div>
+</section>
+
+<section id="s-install">
+<div class="card"><h2>雙擊「RiceBall_一鍵安裝.bat」</h2>
+<div class="step"><div class="num">1</div><div>藍色畫面「Windows 已保護你的電腦」：按「其他資訊」→「仍要執行」。</div></div>
+<div class="shot">[截圖：SmartScreen]</div>
+<div class="step"><div class="num">2</div><div>黑色視窗會自動安裝 Java、啟動器、Forge、全部模組，約 5～15 分鐘。可以去喝水。</div></div>
+<div class="step"><div class="num">3</div><div>看到「安裝完成」就關閉，桌面出現「飯糰聖誕嘉年華」捷徑。</div></div>
+<div class="shot">[截圖：安裝完成畫面]</div>
+<div class="ok">中途失敗或停住：關掉視窗再雙擊一次，會接著繼續，不會重來。</div>
+<a class="big mint" href="#join" onclick="go('join');return false">③ 下一步：登入並進服</a></div>
+</section>
+
+<section id="s-join">
+<div class="card"><h2>登入帳號（只做一次）</h2>
+<div class="step"><div class="num">1</div><div>雙擊桌面「飯糰聖誕嘉年華」。</div></div>
+<div class="step"><div class="num">2</div><div>右上角「帳號」→「管理帳號」→「新增 Microsoft」，照畫面用瀏覽器登入。</div></div>
+<div class="step"><div class="num">3</div><div>確認帳號 ID 和報名的一樣。</div></div>
+<div class="shot">[截圖：新增帳號]</div></div>
+<div class="card"><h2>啟動並加入伺服器</h2>
+<div class="step"><div class="num">4</div><div>選「RiceBall Carnival」→ 啟動。第一次載入 2～5 分鐘。</div></div>
+<div class="step"><div class="num">5</div><div>主選單 →「多人遊戲」→「飯糰聖誕嘉年華」→「加入伺服器」。</div></div>
+<div class="step"><div class="num">6</div><div>出現資源包提示請按「是」。進入後看遊戲內的「手冊」。</div></div>
+<p>伺服器位址：<span class="ph" id="addr">【伺服器位址】</span><button class="copy" onclick="cp('addr')">複製</button></p>
+<div class="shot">[截圖：伺服器清單]</div>
+<div class="warn">活動當天 20:30 就進服，在入口開幕會場集合。建議先在 12/19（六）彩排日或 12/24 試連一次。</div></div>
+</section>
+
+<section id="s-help">
+<div class="card"><h2>你遇到的是哪一種？</h2>
+<div class="sel">
+<button onclick="openq('q1')">安裝停住或失敗</button>
+<button onclick="openq('q2')">Windows 擋住</button>
+<button onclick="openq('q6')">閃退／記憶體不足</button>
+<button onclick="openq('q4')">進不了伺服器</button>
+<button onclick="openq('q7')">很卡</button>
+<button onclick="openq('q9')">沒聲音／沒影片</button>
+</div></div>
+<div id="faq">
+<details id="q1"><summary>安裝到一半停住或失敗</summary>關掉視窗，再雙擊一次安裝，會續傳。仍失敗：雙擊「RiceBall_收集診斷資訊.bat」，把產生的 zip 傳給工作人員。常見原因：網路不穩、防毒攔截（把安裝資料夾加入白名單）、磁碟空間不足。</details>
+<details id="q2"><summary>Windows 說「已保護你的電腦」</summary>按「其他資訊」→「仍要執行」。檔案只用主辦人公告的連結下載。</details>
+<details id="q3"><summary>一定要買正版嗎？</summary>是。伺服器是白名單加正版驗證，需要 Minecraft Java 版正版帳號。</details>
+<details id="q4"><summary>被拒絕進入／不在白名單</summary>確認登入的 ID 和報名表相同。不同的話告訴工作人員正確 ID，會幫你更新白名單。另外檢查伺服器位址有沒有打錯。</details>
+<details id="q5"><summary>Mac／手機／Switch／基岩版可以嗎？</summary>不支援，需要 Windows 電腦的 Java 版。</details>
+<details id="q6"><summary>啟動閃退或「記憶體不足」</summary>電腦 RAM 小於 8GB 會有問題。關掉瀏覽器等程式再試；仍不行請傳診斷檔。</details>
+<details id="q7"><summary>很卡怎麼辦</summary>選項→影片設定：彩現距離降到 8～10、粒子設「減少」。光影預設是關的，請不要自己開。</details>
+<details id="q8"><summary>一直轉圈或「正在載入地形」很久</summary>第一次進服要下載資源包與載入地圖，1～3 分鐘正常。超過 5 分鐘就離線重進。</details>
+<details id="q9"><summary>沒聽到音樂、螢幕沒影片</summary>要走近音樂盒或螢幕才會播放；確認「選項→音樂與音效」的主音量與音樂音量。</details>
+<details id="q10"><summary>語音沒聲音</summary>進服後第一次要選麥克風；確認 Windows 的麥克風權限與預設裝置。</details>
+<details id="q11"><summary>掉線或被踢出</summary>重新加入即可，飯糰幣與進度會保存。</details>
+<details id="q12"><summary>可以自己加模組或光影嗎？</summary>請不要加模組，會進不了伺服器。光影需要較強顯卡，活動時不建議。</details>
+<details id="q13"><summary>安裝包安全嗎？</summary>模組都來自 Modrinth／CurseForge 官方下載，安裝程式會驗證 SHA256，腳本是純文字可檢視。</details>
+<details id="q14"><summary>怎麼解除安裝</summary>雙擊「RiceBall_解除安裝.bat」，只會刪除安裝資料夾。</details>
+</div>
+<a class="big mint" href="#contact" onclick="go('contact');return false">都不是？聯絡工作人員</a>
+</section>
+
+<section id="s-contact">
+<div class="card"><h2>還是不行，這樣求助最快</h2>
+<div class="step"><div class="num">1</div><div>雙擊「RiceBall_收集診斷資訊.bat」，會產生一個 zip（不含帳號密碼）。</div></div>
+<div class="step"><div class="num">2</div><div>到 Discord 求助頻道：<span class="ph">【Discord 連結】</span>，貼上診斷 zip、說明卡在哪一步，並附上截圖。</div></div>
+<div class="step"><div class="num">3</div><div><b>12/19（六）、12/24（四）是一對一協助日</b>，工作人員會陪你處理，時段 <span class="ph">【協助時段】</span>。</div></div></div>
+<div class="card"><h2>日期提醒</h2>
+<ul><li>12/18 前：安裝包與教學公布</li><li>12/19（六）：彩排測試／協助日</li><li>12/24（四）：最後協助日</li><li>12/25（五）21:00：活動開始，建議 20:30 進服</li></ul></div>
+</section>
+
+</main>
+<footer>飯糰聖誕嘉年華｜主辦：飯糰泉（小泉）</footer>
+<script>
+var CFG={download:'RiceBall_Installer.zip', server:''}; // 公布後填入：download 下載網址、server 伺服器位址
+var tabs=[['start','開始'],['download','① 下載'],['install','② 安裝'],['join','③ 進服'],['help','卡住了'],['contact','聯絡']];
+var nav=document.getElementById('nav');
+tabs.forEach(function(t){var b=document.createElement('button');b.textContent=t[1];b.id='b-'+t[0];b.onclick=function(){go(t[0])};nav.appendChild(b)});
+function go(k){tabs.forEach(function(t){document.getElementById('s-'+t[0]).classList.toggle('on',t[0]===k);document.getElementById('b-'+t[0]).classList.toggle('on',t[0]===k)});try{history.replaceState(null,'','#'+k)}catch(e){}window.scrollTo(0,0)}
+function openq(id){document.getElementById(id).open=true;document.getElementById(id).scrollIntoView({block:'center'})}
+function cp(id){var t=document.getElementById(id).textContent;try{navigator.clipboard.writeText(t)}catch(e){}}
+function dlclick(){if(!CFG.download){return false}window.location.href=CFG.download;return false}
+if(CFG.download){document.getElementById('dl').href=CFG.download;document.getElementById('dlwarn').style.display='none'}
+if(CFG.server){document.getElementById('addr').textContent=CFG.server}
+var h=location.hash.replace('#','');go(tabs.some(function(t){return t[0]===h})?h:'start');
+</script>
+</body>
+</html>
