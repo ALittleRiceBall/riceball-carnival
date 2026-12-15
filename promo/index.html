@@ -374,7 +374,7 @@ list('live-box',LIVE);list('invite-box',INVITE);
  var g=el('div','gal'+(c.tall?' tall':''));g.id='g-'+c.id;lib.appendChild(g);gal(g.id,c.i)})})();
 document.getElementById('cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('飯糰聖誕嘉年華（Minecraft 聖誕聯動）')+'&dates=20261225T130000Z/20261225T160000Z&details='+encodeURIComponent('Minecraft 聖誕樂園 VTuber 聯動。建議 20:30 先進伺服器。標籤 '+TAG);
 var HT='#飯糰聖誕嘉年華 #Minecraft #VTuber #台V #麥塊 #聖誕節 #聖誕聯動';
-var HOST_TWEET='';
+var HOST_TWEET='https://x.com/ALittleRiceBall/status/2132905850826281009';
 var SIG='主辦 @ALittleRiceBall｜鑽石託管贊助';
 function T(){return [].slice.call(arguments).filter(function(x){return x}).join('\n\n')}
 var QUOTES=[
@@ -594,11 +594,11 @@ function(n,nm){return J('✨ '+cnt(n)+' 好期待！',nm+' 已經準備好去 Mi
 function(n,nm){return J('🔔 叮叮噹～'+cnt(n),nm+' 跟大家一起倒數「飯糰聖誕嘉年華」🎡\n12/25（五）21:00 開園',DSIG,DHT)},
 function(n,nm){return J('🍙 '+nm+' 幫忙倒數！'+cnt(n),'聖誕夜就在 Minecraft 聖誕樂園一起玩到半夜🎆\n12/25（五）21:00',DSIG,DHT)}
 ];
-var TODAY_N=Math.max(0,Math.min(10,n)),url=function(){return QT[today]||''};
+var TODAY_N=Math.max(0,Math.min(10,n)),url=function(){return QT[today]||(typeof HOST_TWEET!=='undefined'?HOST_TWEET:'')};
 di=Math.floor(Math.random()*DP.length);
 function nmx(){return ST.name.trim()||'我'}
 function text(){return DP[di](TODAY_N,nmx())}
-function draw(){var t=text();$('dTxt').textContent=t+(url()?'\n\n（下面會附上主辦今天的倒數推文）':'');$('dGo').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(t)+(url()?'&url='+encodeURIComponent(url()):'');
+function draw(){var t=text();$('dTxt').textContent=t+(url()?'\n\n（下面會附上主辦的活動推文）':'');$('dGo').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(t)+(url()?'&url='+encodeURIComponent(url()):'');
  $('dHead').textContent=open?'今天 '+today.slice(5).replace('-','/')+'｜'+cnt(n):(n>10?'每日倒數 12/15 開始':'倒數結束，12/25 見！');
  var c=$('dCal');c.textContent='';DAYS.forEach(function(d){var e=el('span',(ST.daily[d]?'on':'')+(d===today?' now':'')+(d>today?' fut':''),d.slice(5).replace('-','/'));c.appendChild(e)});
  var k=dDays();$('dStat').textContent='已完成 '+k+' 天，每日倒數獎勵 '+Math.min(100,k*10)+' 飯糰幣'+(k>=5?'＋稱號「倒數達人」':'（再 '+(5-k)+' 天拿稱號「倒數達人」）');
