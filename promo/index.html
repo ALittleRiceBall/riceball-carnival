@@ -545,7 +545,7 @@ function ttlStr(){var a=ttlList();return a.length?'＋稱號'+a.map(function(x){
 steps.forEach(function(s,i){var h=s.querySelector('h2');var hd=el('div','st-h');hd.appendChild(el('span','st-n','第 '+(i+1)+' 步'));if(!s.dataset.final)hd.appendChild(el('span','rw',rwLabel(s)));var stt=el('span','st-state');stt.id='stt-'+s.id;hd.appendChild(stt);s.insertBefore(hd,h);
  if(s.dataset.final){var bk=el('div','st-foot');var b0=el('button','btn w','上一步');b0.type='button';b0.addEventListener('click',function(){go(i-1)});bk.appendChild(b0);s.appendChild(bk);return}
  var f=el('div','st-foot');var ok=el('button','btn','');ok.type='button';ok.id='ok-'+s.id;var sk=el('button','btn w','跳過');sk.type='button';
- ok.addEventListener('click',function(){if(s.id==='s-cover'&&!window.rbCoverMade&&!ok.dataset.tried){ok.dataset.tried='1';var gm=$('gmake');if(gm)gm.click();return}delete ok.dataset.tried;finish(i)});sk.addEventListener('click',function(){if(ST.st[s.id]!=='done')ST.st[s.id]='skip';save();go(i+1)});
+ ok.addEventListener('click',function(){if(s.id==='s-cover'&&!window.rbCoverMade){var gm=$('gmake');if(gm)gm.click();return}finish(i)});sk.addEventListener('click',function(){if(ST.st[s.id]!=='done')ST.st[s.id]='skip';save();go(i+1)});
  if(i>0){var bk2=el('button','btn w','上一步');bk2.type='button';bk2.addEventListener('click',function(){go(i-1)});f.appendChild(bk2)}
  f.appendChild(sk);f.appendChild(ok);s.appendChild(f)});
 var dots=$('wzDots');steps.forEach(function(s,i){var li=el('li');var b=el('button',null,String(i+1));b.type='button';b.setAttribute('aria-label','第 '+(i+1)+' 步：'+(s.dataset.name||'送出登記'));b.appendChild(el('small',null,s.dataset.name||'登記'));b.addEventListener('click',function(){go(i)});li.appendChild(b);dots.appendChild(li)});
