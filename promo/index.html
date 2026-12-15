@@ -61,9 +61,10 @@ nav.in{position:static;background:none;margin:4px 0 0;padding:4px 0}
 .sl{display:grid;grid-template-columns:48px 1fr;align-items:center;gap:8px}.sl label{margin:0}.sl input{padding:0;border:0;accent-color:var(--r)}
 #gcv,#dCv{width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 4px 0 #f3d4d0;background:#eee}
 
-.tabs .tk{display:block;font-size:11px;font-weight:700;opacity:.75}.adj{background:#fff7f5;border:2px solid #ffd9d4;border-top:0;border-radius:0 0 16px 16px;padding:6px 12px 10px;margin:-6px 0 10px}.adj .hint{margin:4px 0}
+.tabs .tk{display:block;font-size:11px;font-weight:700;opacity:.75}.pv{position:sticky;top:0;z-index:5;background:#fff;padding-top:6px;margin:0 -4px;padding-left:4px;padding-right:4px}.pv .adj{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;align-items:center}.pv .adj .hint{grid-column:1/-1}.pv .adj .btn{padding:6px 12px;font-size:14px;justify-self:start}
+.adj{background:#fff7f5;border:2px solid #ffd9d4;border-top:0;border-radius:0 0 16px 16px;padding:6px 12px 10px;margin:-6px 0 10px}.adj .hint{margin:4px 0}
 .qtag{display:inline-block;background:var(--r);color:#fff;font-weight:700;font-size:13px;border-radius:999px;padding:3px 12px;margin-bottom:6px}
-.wz-top{position:sticky;top:0;z-index:4;padding:10px 14px}
+.wz-top{z-index:4;padding:10px 14px}
 .wz-coin{text-align:center;font-weight:700;color:var(--r2);font-size:17px}.wz-coin b{font-size:28px;color:var(--r);margin:0 4px;display:inline-block}
 .wz-coin b.pop{animation:pop .6s}@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.6)}100%{transform:scale(1)}}
 #wzTitle{display:inline-block;margin-left:8px;background:var(--y);color:var(--ink);border-radius:999px;padding:0 10px;font-size:13px}#wzTitle:empty{display:none}
@@ -83,7 +84,7 @@ nav.in{position:static;background:none;margin:4px 0 0;padding:4px 0}
 .lnk{background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;font-family:inherit;font-size:14px}
 .toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.6);background:#fff;border:4px solid var(--r);color:var(--r);border-radius:24px;padding:16px 28px;font-size:28px;font-weight:900;box-shadow:0 8px 0 #f3d4d0;opacity:0;pointer-events:none;z-index:50;transition:all .25s;text-align:center;white-space:nowrap}
 .toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}.toast small{display:block;font-size:15px;color:var(--ink);font-weight:700}
-@media (max-width:480px){.wz-dots small{display:none}.wz-top{top:0}}
+@media (max-width:480px){.wz-dots small{display:none}}
 @media (prefers-reduced-motion:reduce){.toast,.wz-bar i{transition:none}.wz-coin b.pop{animation:none}}
 .who{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:14px;color:var(--mut);margin:4px 0}.who b{color:var(--r2)}
 .who[hidden]{display:none}#sync{font-weight:700;color:var(--g)}#sync.err{color:var(--r2)}
@@ -158,15 +159,15 @@ nav.in{position:static;background:none;margin:4px 0 0;padding:4px 0}
 <label class="up" for="gfile">選擇圖片（去背 PNG 最好看）</label>
 <input id="gfile" type="file" accept="image/*" class="vh">
 <p class="hint" id="gfinfo">還沒選圖片。沒有去背的圖會自動加上糖果相框。</p>
-<canvas id="gcv" width="1920" height="1080" aria-label="封面預覽"></canvas>
+<div class="pv"><canvas id="gcv" width="1920" height="1080" aria-label="封面預覽"></canvas>
 <div class="adj"><p class="hint"><b>微調角色</b>（邊看上面預覽邊拉）</p>
 <div class="sl"><label for="gsc">大小</label><input id="gsc" type="range" min="15" max="300" value="100"></div>
 <div class="sl"><label for="gx">左右</label><input id="gx" type="range" min="-1200" max="1200" value="0"></div>
 <div class="sl"><label for="gy">上下</label><input id="gy" type="range" min="-1000" max="1000" value="0"></div>
 <div class="sl"><label for="grot">旋轉</label><input id="grot" type="range" min="-180" max="180" value="0"></div>
 <button type="button" class="btn y" id="greset">角色位置重設</button>
+</div></div>
 <div class="seg" id="gframe"><button type="button" data-v="auto" class="on">相框：自動</button><button type="button" data-v="on">一定加</button><button type="button" data-v="off">不加</button></div>
-</div>
 <p class="hint">下面每改一項，上面預覽都會馬上更新。</p>
 <h3>2. 選背景</h3>
 <div class="bgs" id="gbgs"></div>
@@ -193,7 +194,7 @@ nav.in{position:static;background:none;margin:4px 0 0;padding:4px 0}
 <p class="hint" id="pCoverHint">還沒做封面？回到上一步做好，這裡會自動帶入。</p>
 <label for="pName">你的名字</label>
 <input id="pName" class="nm-in" type="text" maxlength="20" placeholder="例如：飯糰泉" autocomplete="off">
-<div class="tpl"><pre id="pTxt"></pre><div class="row"><button type="button" class="btn y" id="pNext">換一篇</button><a class="btn" id="pGo" target="_blank" rel="noopener">一鍵發推（附封面）</a></div></div>
+<div class="tpl"><pre id="pTxt"></pre><div class="row"><button type="button" class="btn y" id="pNext">換一篇</button><a class="btn" id="pGo" target="_blank" rel="noopener">一鍵發推（附封面）</a></div><p class="note" id="pKeyHint"><b>電腦：</b>按了會自動複製封面，X 推文框打開後按 <b>Ctrl+V</b>（Mac 按 <b>⌘+V</b>）貼上封面。<br><b>手機：</b>會跳出分享選單，選 X 就會自動帶封面。</p></div>
 <p class="note" id="pPaste" hidden></p>
 <label for="postLink">（選填）貼上你的推文連結</label>
 <input id="postLink" type="url" inputmode="url" placeholder="https://x.com/…" autocomplete="off">
@@ -255,13 +256,13 @@ nav.in{position:static;background:none;margin:4px 0 0;padding:4px 0}
 <div class="qtag">每日任務｜12/15～12/25 每天都能做</div>
 <h2 id="dHead">每日倒數</h2>
 <p class="hint" id="dSub">12/15～12/25 每天一張倒數圖：放上你的角色和名字，一鍵發倒數推文。每天 +10 飯糰幣（另外算，不佔 500 上限），累計 5 天再送稱號「倒數達人」。</p>
-<canvas id="dCv" width="1600" height="900" aria-label="今天的倒數圖預覽"></canvas>
+<div class="pv"><canvas id="dCv" width="1600" height="900" aria-label="今天的倒數圖預覽"></canvas>
 <div class="adj"><p class="hint"><b>微調角色</b>（邊看上面預覽邊拉）</p>
 <div class="sl"><label for="dSc">大小</label><input id="dSc" type="range" min="15" max="300" value="100"></div>
 <div class="sl"><label for="dX">左右</label><input id="dX" type="range" min="-1000" max="1000" value="0"></div>
 <div class="sl"><label for="dY">上下</label><input id="dY" type="range" min="-900" max="900" value="0"></div>
 <button type="button" class="btn y" id="dReset">角色位置重設</button>
-</div>
+</div></div>
 <label class="up" for="dFile">上傳你的角色圖（去背 PNG 最好看）</label>
 <input id="dFile" type="file" accept="image/*" class="vh">
 <p class="hint" id="dFinfo">還沒選圖片。做過直播封面的話會自動用同一張。圖片只在你的瀏覽器裡合成，不會上傳。</p>
@@ -408,7 +409,7 @@ function(n){return '【#飯糰聖誕嘉年華】雪球大戰、尋寶、建築�
 function nm(){var w=window.rbWizState;return (w&&w.name.trim())||'我'}
 function lk2(){var w=window.rbWizState,v=link()||(w&&/^https:\/\//.test(w.room.trim())?w.room.trim():'');return v?'🔔 直播在這裡 '+v:'🎄 https://alittlericeball.github.io/riceball-carnival/promo/'}
 function rq(){var t=QUOTES[qi](nm());$('qTxt').textContent=t+(HOST_TWEET?'\n\n（下面會附上主辦的活動推文）':'');$('qGo').href=X(t)+(HOST_TWEET?'&url='+encodeURIComponent(HOST_TWEET):'')}
-function rp(){var t=POSTS[pi](nm(),lk2());$('pTxt').textContent=t;$('pGo').href=X(t)}
+function rp(){var t=POSTS[pi](nm(),lk2());$('pTxt').textContent=t;$('pGo').href=X(t);$('pGo').textContent=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)?'一鍵發推（自動附封面）':'一鍵發推＋複製封面（到 X 按 Ctrl+V 貼上）'}
 function rr(){var n=nm()==='我'?'':nm();var t=YTT[ti](n||'VTuber 聯動').replace('｜｜','｜');$('rTitle').textContent=t;
  $('rDesc').textContent='12/25（五）21:00，'+(n?n+'參加':'一起參加')+' Minecraft 聖誕樂園「飯糰聖誕嘉年華」！\n幾十位 VTuber 一起逛糖果聖誕小鎮、搭摩天輪、玩小遊戲，最後還有煙火秀🎆\n\n主辦：飯糰泉（小泉）'+HOST_YT+'\n伺服器贊助：鑽石託管 '+SPON_URL+'\n活動 Discord：'+DC+'\n\n#飯糰聖誕嘉年華 #Minecraft #VTuber #台V #麥塊 #聖誕節 #聖誕聯動';
  $('rTags').textContent=YT_TAGS}
@@ -484,7 +485,7 @@ function bubbleText(t,cx,cy,maxW,sz0){nameFont(t);var P=NPAL[S.col]||NPAL.gold;v
 var busy=0;
 function draw(){if(!started)return;var my=++busy;Promise.all([load(bgf(S.bg)),load('gen_'+(S.side==='R'?'L':'R')+S.v+'.png'),load('sponsor_badge.png')]).then(function(r){if(my!==busy)return;
  ctx.clearRect(0,0,1920,1080);ctx.drawImage(r[0],0,0,1920,1080);drawChar();ctx.drawImage(r[1],0,0,1920,1080);var sp=r[2],sw=520,sh=sp.height*sw/sp.width;ctx.save();ctx.shadowColor='rgba(80,20,40,.4)';ctx.shadowBlur=14;ctx.shadowOffsetY=5;ctx.drawImage(sp,S.side==='R'?1920-sw-26:26,22,sw,sh);ctx.restore();
- if(S.name){var nx=S.side==='R'?480:1440;bubbleText(S.name,nx,955,860)}
+ if(S.name){var nx=(S.side==='R'?1440:480)+S.x*0.5;nx=Math.max(380,Math.min(1540,nx));bubbleText(S.name,nx,975,760,120)}
  if(!S.img){ctx.save();ctx.fillStyle='rgba(255,255,255,.82)';var px=S.side==='R'?1060:100;rr(px,300,760,300,40);ctx.fill();ctx.fillStyle='#c9304a';ctx.font='700 56px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('角色會放在這裡',px+380,420);ctx.font='400 36px sans-serif';ctx.fillText('先在上面選一張圖片',px+380,500);ctx.restore()}
 }).catch(function(){})}
 document.getElementById('gmake').addEventListener('click',function(){var b=this;if(!S.img){b.textContent='請先選一張角色圖';setTimeout(function(){b.textContent='產生封面圖'},1800);return}
@@ -589,7 +590,7 @@ function draw(){var t=text();$('dTxt').textContent=t+(url()?'\n\n（下面會附
  $('dHead').textContent=open?'今天 '+today.slice(5).replace('-','/')+'｜'+cnt(n):(n>10?'每日倒數 12/15 開始':'倒數結束，12/25 見！');
  var c=$('dCal');c.textContent='';DAYS.forEach(function(d){var e=el('span',(ST.daily[d]?'on':'')+(d===today?' now':'')+(d>today?' fut':''),d.slice(5).replace('-','/'));c.appendChild(e)});
  var k=dDays();$('dStat').textContent='已完成 '+k+' 天，每日倒數獎勵 '+Math.min(100,k*10)+' 飯糰幣'+(k>=5?'＋稱號「倒數達人」':'（再 '+(5-k)+' 天拿稱號「倒數達人」）');
- $('dGo').textContent=ST.daily[today]?'今天已完成，再發一次':'一鍵發倒數推文 +10';paint();
+ var MOB=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);$('dGo').textContent=(ST.daily[today]?'今天已完成，再發一次':'一鍵發倒數推文 +10')+(MOB?'（自動附圖）':'（到 X 按 Ctrl+V 貼上圖）');paint();
  $('dMcHint').hidden=!!(ST.name.trim()&&ST.mc.trim())}
 window.rbDailyDraw=draw;
 $('dNext').addEventListener('click',function(){di=(di+1+Math.floor(Math.random()*(DP.length-1)))%DP.length;draw()});
