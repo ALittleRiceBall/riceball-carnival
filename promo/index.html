@@ -161,9 +161,9 @@ nav.in{position:static;background:none;margin:4px 0 0;padding:4px 0}
 <p class="hint" id="gfinfo">還沒選圖片。沒有去背的圖會自動加上糖果相框。</p>
 <div class="pv"><canvas id="gcv" width="1920" height="1080" aria-label="封面預覽"></canvas>
 <div class="adj"><p class="hint"><b>微調角色</b>（邊看上面預覽邊拉）</p>
-<div class="sl"><label for="gsc">大小</label><input id="gsc" type="range" min="15" max="1200" value="100"></div>
-<div class="sl"><label for="gx">左右</label><input id="gx" type="range" min="-9600" max="9600" value="0"></div>
-<div class="sl"><label for="gy">上下</label><input id="gy" type="range" min="-8000" max="8000" value="0"></div>
+<div class="sl"><label for="gsc">大小</label><input id="gsc" type="range" min="5" max="1000" value="100"></div>
+<div class="sl"><label for="gx">左右(%)</label><input id="gx" type="range" min="-300" max="300" value="0"></div>
+<div class="sl"><label for="gy">上下(%)</label><input id="gy" type="range" min="-300" max="300" value="0"></div>
 <div class="sl"><label for="grot">旋轉</label><input id="grot" type="range" min="-180" max="180" value="0"></div>
 <button type="button" class="btn y" id="greset">角色位置重設</button>
 </div></div>
@@ -259,9 +259,9 @@ nav.in{position:static;background:none;margin:4px 0 0;padding:4px 0}
 <p class="hint" id="dSub">12/15～12/25 每天一張倒數圖：放上你的角色和名字，一鍵發倒數推文。每天 +10 飯糰幣（另外算，不佔 500 上限），累計 5 天再送稱號「倒數達人」。</p>
 <div class="pv"><canvas id="dCv" width="1600" height="900" aria-label="今天的倒數圖預覽"></canvas>
 <div class="adj"><p class="hint"><b>微調角色</b>（邊看上面預覽邊拉）</p>
-<div class="sl"><label for="dSc">大小</label><input id="dSc" type="range" min="15" max="1200" value="100"></div>
-<div class="sl"><label for="dX">左右</label><input id="dX" type="range" min="-8000" max="8000" value="0"></div>
-<div class="sl"><label for="dY">上下</label><input id="dY" type="range" min="-7200" max="7200" value="0"></div>
+<div class="sl"><label for="dSc">大小</label><input id="dSc" type="range" min="5" max="1000" value="100"></div>
+<div class="sl"><label for="dX">左右(%)</label><input id="dX" type="range" min="-300" max="300" value="0"></div>
+<div class="sl"><label for="dY">上下(%)</label><input id="dY" type="range" min="-300" max="300" value="0"></div>
 <button type="button" class="btn y" id="dReset">角色位置重設</button>
 </div></div>
 <label class="up" for="dFile">上傳你的角色圖（去背 PNG 最好看）</label>
@@ -463,10 +463,10 @@ window.rbSprite=rbSprite;window.rbDrawSprite=rbDrawSprite;window.rbShrink=rbShri
 function rbRaf(fn){var q=false;return function(){if(q)return;q=true;requestAnimationFrame(function(){q=false;fn()})}}window.rbRaf=rbRaf;
 function hasAlpha(i){var c=document.createElement('canvas');c.width=64;c.height=64;var x=c.getContext('2d');x.drawImage(i,0,0,64,64);var d=x.getImageData(0,0,64,64).data,n=0,t=0;for(var k=0;k<64;k++){[[k,0],[k,63],[0,k],[63,k]].forEach(function(p){t++;if(d[(p[1]*64+p[0])*4+3]<200)n++})}return n/t>0.15}
 function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
-function drawChar(){var i=S.img;if(!i)return;var cx=(S.side==='R'?1440:480)+S.x,k=S.sc/100;var framed=S.frame==='on'||(S.frame==='auto'&&!S.trans);
+function drawChar(){var i=S.img;if(!i)return;var cx=(S.side==='R'?1440:480),k=S.sc/100;var framed=S.frame==='on'||(S.frame==='auto'&&!S.trans);
  var R=(S.rot||0)*Math.PI/180;
- if(!framed){var tall=i.height/i.width>1.35,h,w,y;var h1,cy1;if(tall){h1=1900;cy1=40+950}else{h1=1000;var w1=i.width*h1/i.height;if(w1>1100){h1=i.height*1100/i.width}cy1=1080-h1/2}if(tall){h=1900*k;w=i.width*h/i.height}else{h=1000*k;w=i.width*h/i.height;if(w>1100*k){w=1100*k;h=i.height*w/i.width}}y=cy1+S.y-h/2;var x=cx-w/2;ctx.save();ctx.translate(cx,y+h/2);ctx.rotate(R);rbDrawSprite(ctx,rbSprite(i,false),-w/2,-h/2,w,h);ctx.restore();return}
- var mw=760*k,mh=680*k,s=Math.min(mw/i.width,mh/i.height),w2=i.width*s,h2=i.height*s,cy=560+S.y;ctx.save();ctx.translate(cx,cy);ctx.rotate((S.side==='R'?3:-3)*Math.PI/180+R);
+ if(!framed){var tall=i.height/i.width>1.35,h,w,y;var h1,cy1;if(tall){h1=1900;cy1=40+950}else{h1=1000;var w1=i.width*h1/i.height;if(w1>1100){h1=i.height*1100/i.width}cy1=1080-h1/2}if(tall){h=1900*k;w=i.width*h/i.height}else{h=1000*k;w=i.width*h/i.height;if(w>1100*k){w=1100*k;h=i.height*w/i.width}}y=cy1+S.y/100*h-h/2;cx+=S.x/100*w;ctx.save();ctx.translate(cx,y+h/2);ctx.rotate(R);rbDrawSprite(ctx,rbSprite(i,false),-w/2,-h/2,w,h);ctx.restore();return}
+ var mw=760*k,mh=680*k,s=Math.min(mw/i.width,mh/i.height),w2=i.width*s,h2=i.height*s,cy=560+S.y/100*h2;cx+=S.x/100*w2;ctx.save();ctx.translate(cx,cy);ctx.rotate((S.side==='R'?3:-3)*Math.PI/180+R);
  ctx.shadowColor='rgba(80,20,40,.45)';ctx.shadowBlur=30;ctx.shadowOffsetY=12;rr(-w2/2-26,-h2/2-26,w2+52,h2+52,40);ctx.fillStyle='#fff';ctx.fill();ctx.shadowColor='transparent';
  ctx.lineWidth=8;ctx.strokeStyle='#7a1c28';ctx.stroke();rr(-w2/2-12,-h2/2-12,w2+24,h2+24,30);ctx.lineWidth=10;ctx.strokeStyle='#e8475f';ctx.setLineDash([26,18]);ctx.stroke();ctx.setLineDash([]);
  ctx.save();rr(-w2/2,-h2/2,w2,h2,22);ctx.clip();ctx.drawImage(i,-w2/2,-h2/2,w2,h2);ctx.restore();ctx.restore()}
@@ -610,10 +610,10 @@ function silentReg(){if(!(window.self===window.top)||!ST.name.trim()||!ST.mc.tri
 var cardBlob=null,DS={sc:100,x:0,y:0,col:'gold',img:null,trans:true},dcv=$('dCv'),dctx=dcv.getContext('2d'),dc={},dBusy=0;
 function dload(src){if(dc[src])return dc[src];dc[src]=new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i)};i.onerror=function(){delete dc[src];no()};i.src=src});return dc[src]}
 function drr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
-function dChar(c,ev){var i=DS.img||window.rbCharImg;if(!i)return false;var tr=DS.img?DS.trans:window.rbCharTrans!==false;var cx=(ev?300:1300)+DS.x,k=DS.sc/100;
- if(tr){var tall=i.height/i.width>1.35,h,w,y;var h1,cy1;if(tall){h1=1950;cy1=70+975}else{h1=780;var w1=i.width*h1/i.height;if(w1>900){h1=i.height*900/i.width}cy1=900-h1/2}if(tall){h=1950*k;w=i.width*h/i.height}else{h=780*k;w=i.width*h/i.height;if(w>900*k){w=900*k;h=i.height*w/i.width}}y=cy1+DS.y-h/2;
+function dChar(c,ev){var i=DS.img||window.rbCharImg;if(!i)return false;var tr=DS.img?DS.trans:window.rbCharTrans!==false;var cx=(ev?300:1300),k=DS.sc/100;
+ if(tr){var tall=i.height/i.width>1.35,h,w,y;var h1,cy1;if(tall){h1=1950;cy1=70+975}else{h1=780;var w1=i.width*h1/i.height;if(w1>900){h1=i.height*900/i.width}cy1=900-h1/2}if(tall){h=1950*k;w=i.width*h/i.height}else{h=780*k;w=i.width*h/i.height;if(w>900*k){w=900*k;h=i.height*w/i.width}}y=cy1+DS.y/100*h-h/2;cx+=DS.x/100*w;
   window.rbDrawSprite(c,window.rbSprite(i,true),cx-w/2,y,w,h);return true}
- var mw=620*k,mh=560*k,s=Math.min(mw/i.width,mh/i.height),w2=i.width*s,h2=i.height*s,cy=420+DS.y;c.save();c.translate(cx,cy);c.rotate((ev?-3:3)*Math.PI/180);
+ var mw=620*k,mh=560*k,s=Math.min(mw/i.width,mh/i.height),w2=i.width*s,h2=i.height*s,cy=420+DS.y/100*h2;cx+=DS.x/100*w2;c.save();c.translate(cx,cy);c.rotate((ev?-3:3)*Math.PI/180);
  c.shadowColor='rgba(80,20,40,.45)';c.shadowBlur=26;c.shadowOffsetY=10;drr(c,-w2/2-22,-h2/2-22,w2+44,h2+44,34);c.fillStyle='#fff';c.fill();c.shadowColor='transparent';c.lineWidth=7;c.strokeStyle='#7a1c28';c.stroke();
  c.save();drr(c,-w2/2,-h2/2,w2,h2,20);c.clip();c.drawImage(i,-w2/2,-h2/2,w2,h2);c.restore();c.restore();return true}
 var paint=(window.rbRaf||function(f){return f})(paintNow),blobT=0;function paintNow(){var N=TODAY_N,ev=N%2===0,p=('0'+N).slice(-2),my=++dBusy;Promise.all([dload('cd/bg_'+p+'.jpg'),dload('cd/fg_'+p+'.webp')]).then(function(r){if(my!==dBusy)return;var c=dctx;c.clearRect(0,0,1600,900);c.drawImage(r[0],0,0,1600,900);var has=dChar(c,ev);c.drawImage(r[1],0,0,1600,900);
