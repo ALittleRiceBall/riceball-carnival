@@ -61,7 +61,8 @@ nav.in{position:static;background:none;margin:4px 0 0;padding:4px 0}
 .sl{display:grid;grid-template-columns:48px 1fr;align-items:center;gap:8px}.sl label{margin:0}.sl input{padding:0;border:0;accent-color:var(--r)}
 #gcv,#dCv{width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 4px 0 #f3d4d0;background:#eee}
 
-.tabs .tk{display:block;font-size:11px;font-weight:700;opacity:.75}.qtag{display:inline-block;background:var(--r);color:#fff;font-weight:700;font-size:13px;border-radius:999px;padding:3px 12px;margin-bottom:6px}
+.tabs .tk{display:block;font-size:11px;font-weight:700;opacity:.75}.adj{background:#fff7f5;border:2px solid #ffd9d4;border-top:0;border-radius:0 0 16px 16px;padding:6px 12px 10px;margin:-6px 0 10px}.adj .hint{margin:4px 0}
+.qtag{display:inline-block;background:var(--r);color:#fff;font-weight:700;font-size:13px;border-radius:999px;padding:3px 12px;margin-bottom:6px}
 .wz-top{position:sticky;top:0;z-index:4;padding:10px 14px}
 .wz-coin{text-align:center;font-weight:700;color:var(--r2);font-size:17px}.wz-coin b{font-size:28px;color:var(--r);margin:0 4px;display:inline-block}
 .wz-coin b.pop{animation:pop .6s}@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.6)}100%{transform:scale(1)}}
@@ -158,7 +159,15 @@ nav.in{position:static;background:none;margin:4px 0 0;padding:4px 0}
 <input id="gfile" type="file" accept="image/*" class="vh">
 <p class="hint" id="gfinfo">還沒選圖片。沒有去背的圖會自動加上糖果相框。</p>
 <canvas id="gcv" width="1920" height="1080" aria-label="封面預覽"></canvas>
-<p class="hint">上面是即時預覽，下面每改一項都會馬上更新。</p>
+<div class="adj"><p class="hint"><b>微調角色</b>（邊看上面預覽邊拉）</p>
+<div class="sl"><label for="gsc">大小</label><input id="gsc" type="range" min="15" max="300" value="100"></div>
+<div class="sl"><label for="gx">左右</label><input id="gx" type="range" min="-1200" max="1200" value="0"></div>
+<div class="sl"><label for="gy">上下</label><input id="gy" type="range" min="-1000" max="1000" value="0"></div>
+<div class="sl"><label for="grot">旋轉</label><input id="grot" type="range" min="-180" max="180" value="0"></div>
+<button type="button" class="btn y" id="greset">角色位置重設</button>
+<div class="seg" id="gframe"><button type="button" data-v="auto" class="on">相框：自動</button><button type="button" data-v="on">一定加</button><button type="button" data-v="off">不加</button></div>
+</div>
+<p class="hint">下面每改一項，上面預覽都會馬上更新。</p>
 <h3>2. 選背景</h3>
 <div class="bgs" id="gbgs"></div>
 <h3>3. 版型</h3>
@@ -168,13 +177,6 @@ nav.in{position:static;background:none;margin:4px 0 0;padding:4px 0}
 <input id="gname" type="text" maxlength="16" placeholder="例如：飯糰泉" autocomplete="off">
 <p class="hint">名字顏色</p>
 <div class="seg cols" id="gcol"><button type="button" data-v="gold" class="on"><i style="background:linear-gradient(#fff6b0,#ffb400);border-color:#6b3200"></i>金黃</button><button type="button" data-v="red"><i style="background:linear-gradient(#ffd6d6,#e3263b);border-color:#4d0610"></i>聖誕紅</button><button type="button" data-v="green"><i style="background:linear-gradient(#e3ffd6,#2fa84f);border-color:#0b3518"></i>冬青綠</button><button type="button" data-v="blue"><i style="background:linear-gradient(#e8f7ff,#3a9cff);border-color:#0a2a5e"></i>冰雪藍</button><button type="button" data-v="white"><i style="background:linear-gradient(#ffffff,#e6ecf5);border-color:#b3122e"></i>雪白</button></div>
-<h3>5. 微調角色</h3>
-<div class="sl"><label for="gsc">大小</label><input id="gsc" type="range" min="15" max="300" value="100"></div>
-<div class="sl"><label for="gx">左右</label><input id="gx" type="range" min="-1200" max="1200" value="0"></div>
-<div class="sl"><label for="gy">上下</label><input id="gy" type="range" min="-1000" max="1000" value="0"></div>
-<div class="sl"><label for="grot">旋轉</label><input id="grot" type="range" min="-180" max="180" value="0"></div>
-<button type="button" class="btn y" id="greset">角色位置重設</button>
-<div class="seg" id="gframe"><button type="button" data-v="auto" class="on">相框：自動</button><button type="button" data-v="on">一定加</button><button type="button" data-v="off">不加</button></div>
 <button type="button" class="btn big" id="gmake">產生封面圖</button>
 <div id="gout" hidden>
 <p class="note">完成！按「下載這張封面」，或長按／右鍵圖片另存。尺寸 1920×1080，可以直接當 YouTube 待機室封面。</p>
@@ -254,16 +256,18 @@ nav.in{position:static;background:none;margin:4px 0 0;padding:4px 0}
 <h2 id="dHead">每日倒數</h2>
 <p class="hint" id="dSub">12/15～12/25 每天一張倒數圖：放上你的角色和名字，一鍵發倒數推文。每天 +10 飯糰幣（另外算，不佔 500 上限），累計 5 天再送稱號「倒數達人」。</p>
 <canvas id="dCv" width="1600" height="900" aria-label="今天的倒數圖預覽"></canvas>
+<div class="adj"><p class="hint"><b>微調角色</b>（邊看上面預覽邊拉）</p>
+<div class="sl"><label for="dSc">大小</label><input id="dSc" type="range" min="15" max="300" value="100"></div>
+<div class="sl"><label for="dX">左右</label><input id="dX" type="range" min="-1000" max="1000" value="0"></div>
+<div class="sl"><label for="dY">上下</label><input id="dY" type="range" min="-900" max="900" value="0"></div>
+<button type="button" class="btn y" id="dReset">角色位置重設</button>
+</div>
 <label class="up" for="dFile">上傳你的角色圖（去背 PNG 最好看）</label>
 <input id="dFile" type="file" accept="image/*" class="vh">
 <p class="hint" id="dFinfo">還沒選圖片。做過直播封面的話會自動用同一張。圖片只在你的瀏覽器裡合成，不會上傳。</p>
 <label for="dName">你的名字</label>
 <input id="dName" class="nm-in" type="text" maxlength="16" placeholder="例如：飯糰泉" autocomplete="off">
 <div class="seg cols" id="dCol"><button type="button" data-v="gold" class="on"><i style="background:linear-gradient(#fff6b0,#ffb400);border-color:#6b3200"></i>金黃</button><button type="button" data-v="red"><i style="background:linear-gradient(#ffd6d6,#e3263b);border-color:#4d0610"></i>聖誕紅</button><button type="button" data-v="green"><i style="background:linear-gradient(#e3ffd6,#2fa84f);border-color:#0b3518"></i>冬青綠</button><button type="button" data-v="blue"><i style="background:linear-gradient(#e8f7ff,#3a9cff);border-color:#0a2a5e"></i>冰雪藍</button><button type="button" data-v="white"><i style="background:linear-gradient(#ffffff,#e6ecf5);border-color:#b3122e"></i>雪白</button></div>
-<div class="sl"><label for="dSc">大小</label><input id="dSc" type="range" min="15" max="300" value="100"></div>
-<div class="sl"><label for="dX">左右</label><input id="dX" type="range" min="-1000" max="1000" value="0"></div>
-<div class="sl"><label for="dY">上下</label><input id="dY" type="range" min="-900" max="900" value="0"></div>
-<button type="button" class="btn y" id="dReset">角色位置重設</button>
 <div class="tpl"><pre id="dTxt"></pre><div class="row"><button type="button" class="btn y" id="dNext">換一篇</button><a class="btn" id="dGo" target="_blank" rel="noopener">一鍵發倒數推文</a></div></div>
 <p class="note" id="dMsg" hidden></p>
 <div class="dcal" id="dCal" aria-label="倒數紀錄"></div>
