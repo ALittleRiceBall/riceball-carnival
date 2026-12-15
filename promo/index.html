@@ -182,6 +182,7 @@ nav.in{position:static;background:none;margin:4px 0 0;padding:4px 0}
 <div id="gout" hidden>
 <p class="note">完成！按「下載這張封面」，或長按／右鍵圖片另存。尺寸 1920×1080，可以直接當 YouTube 待機室封面。</p>
 <a class="btn big g" id="gdl" download="飯糰聖誕嘉年華_我的封面.jpg" hidden>下載這張封面</a>
+<button type="button" class="btn big" id="gpsd">下載分圖層 PSD</button><p class="hint" id="gpsdMsg">PSD 分成：背景、角色、Logo 與貼紙、贊助標、名字，可以用 Photoshop 等軟體自己調整。</p>
 <img id="gimg" alt="產生好的直播封面" class="hero">
 </div>
 </div>
@@ -494,13 +495,28 @@ function bubbleText(t,cx,cy,maxW,sz0){nameFont(t);var P=NPAL[S.col]||NPAL.gold;v
   ctx.beginPath();ctx.arc(0,0,r*0.3,0,Math.PI*2);ctx.fillStyle=P[1];ctx.fill();ctx.lineWidth=r*0.14;ctx.strokeStyle=P[2];ctx.stroke();ctx.restore()})(px+ph*0.26,py-sz*0.02,sz*0.4);
  star(cx-pw/2+sz*0.1,cy+ph*0.42,sz*0.2,'#ffd23f');star(cx+pw/2-sz*0.05,cy+ph*0.38,sz*0.15,'#ffd23f');heart(cx+pw/2-sz*0.12,cy-ph*0.45,sz*0.22,'#ff6b8f')}
 var busy=0;
-var draw=rbRaf(drawNow);function drawNow(){if(!started)return;var my=++busy;Promise.all([load(bgf(S.bg)),load('gen_'+(S.side==='R'?'L':'R')+S.v+'.png'),load('sponsor_badge.png')]).then(function(r){if(my!==busy)return;
+var draw=rbRaf(drawNow);function drawNow(){if(!started)return;window.rbCoverMade=false;var my=++busy;Promise.all([load(bgf(S.bg)),load('gen_'+(S.side==='R'?'L':'R')+S.v+'.png'),load('sponsor_badge.png')]).then(function(r){if(my!==busy)return;
  ctx.clearRect(0,0,1920,1080);ctx.drawImage(r[0],0,0,1920,1080);drawChar();ctx.drawImage(r[1],0,0,1920,1080);var sp=r[2],sw=520,sh=sp.height*sw/sp.width;ctx.save();ctx.shadowColor='rgba(80,20,40,.4)';ctx.shadowBlur=14;ctx.shadowOffsetY=5;ctx.drawImage(sp,S.side==='R'?1920-sw-26:26,22,sw,sh);ctx.restore();
  if(S.name){var nx=(S.side==='R'?1440:480);window.rbBubble(ctx,S.name,nx,975,760,S.col,120)}
  if(!S.img){ctx.save();ctx.fillStyle='rgba(255,255,255,.82)';var px=S.side==='R'?1060:100;rr(px,300,760,300,40);ctx.fill();ctx.fillStyle='#c9304a';ctx.font='700 56px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('角色會放在這裡',px+380,420);ctx.font='400 36px sans-serif';ctx.fillText('先在上面選一張圖片',px+380,500);ctx.restore()}
 }).catch(function(){})}
 document.getElementById('gmake').addEventListener('click',function(){var b=this;if(!S.img){b.textContent='請先選一張角色圖';setTimeout(function(){b.textContent='產生封面圖'},1800);return}
- var u=cv.toDataURL('image/jpeg',0.9);var im=document.getElementById('gimg');im.src=u;var dl=document.getElementById('gdl');if(CAN_DL&&dl){dl.href=u;dl.hidden=false}cv.toBlob(function(bl){window.rbCoverBlob=bl},'image/png');try{localStorage.setItem('rb_cover_v1',cv.toDataURL('image/jpeg',0.85))}catch(e){try{localStorage.setItem('rb_cover_v1',cv.toDataURL('image/jpeg',0.6))}catch(e2){}}var pc=document.getElementById('pCover');pc.src=u;pc.hidden=false;document.getElementById('pCoverHint').textContent='這張封面會跟著推文一起發。';var o=document.getElementById('gout');o.hidden=false;o.scrollIntoView({behavior:'smooth',block:'start'})});
+ window.rbCoverMade=true;var u=cv.toDataURL('image/jpeg',0.9);var im=document.getElementById('gimg');im.src=u;var dl=document.getElementById('gdl');if(CAN_DL&&dl){dl.href=u;dl.hidden=false}cv.toBlob(function(bl){window.rbCoverBlob=bl},'image/png');try{localStorage.setItem('rb_cover_v1',cv.toDataURL('image/jpeg',0.85))}catch(e){try{localStorage.setItem('rb_cover_v1',cv.toDataURL('image/jpeg',0.6))}catch(e2){}}var pc=document.getElementById('pCover');pc.src=u;pc.hidden=false;document.getElementById('pCoverHint').textContent='這張封面會跟著推文一起發。';var o=document.getElementById('gout');o.hidden=false;o.scrollIntoView({behavior:'smooth',block:'start'})});
+function rbLayers(){return Promise.all([load(bgf(S.bg)),load('gen_'+(S.side==='R'?'L':'R')+S.v+'.png'),load('sponsor_badge.png')]).then(function(r){
+ function L(){var c=document.createElement('canvas');c.width=1920;c.height=1080;return c}
+ var bg=L();bg.getContext('2d').drawImage(r[0],0,0,1920,1080);
+ var ch=L(),o=ctx;ctx=ch.getContext('2d');try{drawChar()}finally{ctx=o}
+ var ov=L();ov.getContext('2d').drawImage(r[1],0,0,1920,1080);
+ var sp=L(),sx=sp.getContext('2d'),b=r[2],sw=520,sh=b.height*sw/b.width;sx.shadowColor='rgba(80,20,40,.4)';sx.shadowBlur=14;sx.shadowOffsetY=5;sx.drawImage(b,S.side==='R'?1920-sw-26:26,22,sw,sh);
+ var nm=L();if(S.name)window.rbBubble(nm.getContext('2d'),S.name,(S.side==='R'?1440:480),975,760,S.col,120);
+ return [['背景',bg],['角色',ch],['Logo與貼紙',ov],['贊助標',sp],['名字',nm]]})}
+function rbLoadPsd(){if(window.agPsd)return Promise.resolve();return new Promise(function(ok,no){var t=document.createElement('script');t.src='ag-psd.js';t.onload=ok;t.onerror=no;document.head.appendChild(t)})}
+document.getElementById('gpsd').addEventListener('click',function(){var b=this,m=document.getElementById('gpsdMsg');if(!S.img){m.textContent='請先選一張角色圖。';return}
+ b.disabled=true;b.textContent='PSD 製作中…';rbLoadPsd().then(rbLayers).then(function(ls){
+  var psd={width:1920,height:1080,canvas:cv,children:ls.map(function(l){return {name:l[0],canvas:l[1],left:0,top:0}})};
+  var buf=window.agPsd.writePsd(psd,{generateThumbnail:false});var url=URL.createObjectURL(new Blob([buf],{type:'image/vnd.adobe.photoshop'}));
+  var a=document.createElement('a');a.href=url;a.download='飯糰聖誕嘉年華_我的封面_分圖層.psd';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},60000);
+  m.textContent='已下載 PSD（背景、角色、Logo 與貼紙、贊助標、名字 五個圖層）。手機可能無法開 PSD，建議用電腦。'}).catch(function(e){m.textContent='PSD 製作失敗，請重新整理再試一次。'}).then(function(){b.disabled=false;b.textContent='下載分圖層 PSD'})});
 })();
 
 (function(){
@@ -526,7 +542,7 @@ function ttlStr(){var a=ttlList();return a.length?'＋稱號'+a.map(function(x){
 steps.forEach(function(s,i){var h=s.querySelector('h2');var hd=el('div','st-h');hd.appendChild(el('span','st-n','第 '+(i+1)+' 步'));if(!s.dataset.final)hd.appendChild(el('span','rw',rwLabel(s)));var stt=el('span','st-state');stt.id='stt-'+s.id;hd.appendChild(stt);s.insertBefore(hd,h);
  if(s.dataset.final){var bk=el('div','st-foot');var b0=el('button','btn w','上一步');b0.type='button';b0.addEventListener('click',function(){go(i-1)});bk.appendChild(b0);s.appendChild(bk);return}
  var f=el('div','st-foot');var ok=el('button','btn','');ok.type='button';ok.id='ok-'+s.id;var sk=el('button','btn w','跳過');sk.type='button';
- ok.addEventListener('click',function(){finish(i)});sk.addEventListener('click',function(){if(ST.st[s.id]!=='done')ST.st[s.id]='skip';save();go(i+1)});
+ ok.addEventListener('click',function(){if(s.id==='s-cover'&&!window.rbCoverMade&&!ok.dataset.tried){ok.dataset.tried='1';var gm=$('gmake');if(gm)gm.click();return}delete ok.dataset.tried;finish(i)});sk.addEventListener('click',function(){if(ST.st[s.id]!=='done')ST.st[s.id]='skip';save();go(i+1)});
  if(i>0){var bk2=el('button','btn w','上一步');bk2.type='button';bk2.addEventListener('click',function(){go(i-1)});f.appendChild(bk2)}
  f.appendChild(sk);f.appendChild(ok);s.appendChild(f)});
 var dots=$('wzDots');steps.forEach(function(s,i){var li=el('li');var b=el('button',null,String(i+1));b.type='button';b.setAttribute('aria-label','第 '+(i+1)+' 步：'+(s.dataset.name||'送出登記'));b.appendChild(el('small',null,s.dataset.name||'登記'));b.addEventListener('click',function(){go(i)});li.appendChild(b);dots.appendChild(li)});
