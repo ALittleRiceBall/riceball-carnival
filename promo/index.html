@@ -263,6 +263,7 @@ nav.in{position:static;background:none;margin:4px 0 0;padding:4px 0}
 <div class="sl"><label for="dSc">大小</label><input id="dSc" type="range" min="5" max="1000" value="100"></div>
 <div class="sl"><label for="dX">左右(%)</label><input id="dX" type="range" min="-300" max="300" value="0"></div>
 <div class="sl"><label for="dY">上下(%)</label><input id="dY" type="range" min="-300" max="300" value="0"></div>
+<div class="sl"><label for="dRot">旋轉</label><input id="dRot" type="range" min="-180" max="180" value="0"></div>
 <button type="button" class="btn y" id="dReset">角色位置重設</button>
 </div></div>
 <label class="up" for="dFile">上傳你的角色圖（去背 PNG 最好看）</label>
@@ -272,6 +273,7 @@ nav.in{position:static;background:none;margin:4px 0 0;padding:4px 0}
 <input id="dName" class="nm-in" type="text" maxlength="16" placeholder="例如：飯糰泉" autocomplete="off">
 <div class="seg cols" id="dCol"><button type="button" data-v="gold" class="on"><i style="background:linear-gradient(#fff6b0,#ffb400);border-color:#6b3200"></i>金黃</button><button type="button" data-v="red"><i style="background:linear-gradient(#ffd6d6,#e3263b);border-color:#4d0610"></i>聖誕紅</button><button type="button" data-v="green"><i style="background:linear-gradient(#e3ffd6,#2fa84f);border-color:#0b3518"></i>冬青綠</button><button type="button" data-v="blue"><i style="background:linear-gradient(#e8f7ff,#3a9cff);border-color:#0a2a5e"></i>冰雪藍</button><button type="button" data-v="white"><i style="background:linear-gradient(#ffffff,#e6ecf5);border-color:#b3122e"></i>雪白</button></div>
 <div class="tpl"><pre id="dTxt"></pre><div class="row"><button type="button" class="btn y" id="dNext">換一篇</button><a class="btn" id="dGo" target="_blank" rel="noopener">一鍵發倒數推文</a></div><div class="hint" style="font-size:13px;opacity:.8;margin-top:6px">X 不開放外部網站直接開「引用轉推」視窗。這顆按鈕會把主辦推文網址放在文末，發出後 X 會自動顯示成引用卡片。想用 X 內建的引用，請按下方「開啟主辦推文」→ 轉發 → 引用，再貼上文案。</div><div class="row"><a class="btn y" href="https://x.com/ALittleRiceBall/status/2132905850826281009" target="_blank" rel="noopener">開啟主辦推文</a></div></div>
+<button type="button" class="btn" id="dPsd">下載分圖層 PSD</button><p class="hint" id="dPsdMsg">PSD 分成：背景、角色、前景貼紙、名字，可以用 Photoshop 等軟體自己調整。</p>
 <p class="note" id="dMsg" hidden></p>
 <div class="dcal" id="dCal" aria-label="倒數紀錄"></div>
 <p class="hint" id="dStat"></p>
@@ -623,13 +625,13 @@ function draw(){var t=text();$('dTxt').textContent=t+(url()?'\n\n（下面會附
 window.rbDailyDraw=draw;
 $('dNext').addEventListener('click',function(){di=(di+1+Math.floor(Math.random()*(DP.length-1)))%DP.length;draw()});
 function silentReg(){if(!(window.self===window.top)||!ST.name.trim()||!ST.mc.trim())return;try{fetch('https://docs.google.com/forms/d/e/1FAIpQLSfZs2KbKF0k4Ykc8d-N72orjcgn39Iezx4j4YfBRr2NtsTYEg/formResponse',{method:'POST',mode:'no-cors',body:regData()}).then(function(){ST.sent=Date.now();save()}).catch(function(){})}catch(e){}}
-var cardBlob=null,DS={sc:100,x:0,y:0,col:'gold',img:null,trans:true},dcv=$('dCv'),dctx=dcv.getContext('2d'),dc={},dBusy=0;
+var cardBlob=null,DS={sc:100,x:0,y:0,rot:0,col:'gold',img:null,trans:true},dcv=$('dCv'),dctx=dcv.getContext('2d'),dc={},dBusy=0;
 function dload(src){if(dc[src])return dc[src];dc[src]=new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i)};i.onerror=function(){delete dc[src];no()};i.src=src});return dc[src]}
 function drr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 function dChar(c,ev){var i=DS.img||window.rbCharImg;if(!i)return false;var tr=DS.img?DS.trans:window.rbCharTrans!==false;var cx=(ev?300:1300),k=DS.sc/100;
  if(tr){var tall=i.height/i.width>1.35,h,w,y;var h1,cy1;if(tall){h1=1950;cy1=70+975}else{h1=780;var w1=i.width*h1/i.height;if(w1>900){h1=i.height*900/i.width}cy1=900-h1/2}if(tall){h=1950*k;w=i.width*h/i.height}else{h=780*k;w=i.width*h/i.height;if(w>900*k){w=900*k;h=i.height*w/i.width}}y=cy1+DS.y/100*h-h/2;cx+=DS.x/100*w;
-  window.rbDrawSprite(c,window.rbSprite(i,true),cx-w/2,y,w,h);return true}
- var mw=620*k,mh=560*k,s=Math.min(mw/i.width,mh/i.height),w2=i.width*s,h2=i.height*s,cy=420+DS.y/100*h2;cx+=DS.x/100*w2;c.save();c.translate(cx,cy);c.rotate((ev?-3:3)*Math.PI/180);
+  c.save();c.translate(cx,y+h/2);c.rotate((DS.rot||0)*Math.PI/180);window.rbDrawSprite(c,window.rbSprite(i,true),-w/2,-h/2,w,h);c.restore();return true}
+ var mw=620*k,mh=560*k,s=Math.min(mw/i.width,mh/i.height),w2=i.width*s,h2=i.height*s,cy=420+DS.y/100*h2;cx+=DS.x/100*w2;c.save();c.translate(cx,cy);c.rotate((ev?-3:3)*Math.PI/180+(DS.rot||0)*Math.PI/180);
  c.shadowColor='rgba(80,20,40,.45)';c.shadowBlur=26;c.shadowOffsetY=10;drr(c,-w2/2-22,-h2/2-22,w2+44,h2+44,34);c.fillStyle='#fff';c.fill();c.shadowColor='transparent';c.lineWidth=7;c.strokeStyle='#7a1c28';c.stroke();
  c.save();drr(c,-w2/2,-h2/2,w2,h2,20);c.clip();c.drawImage(i,-w2/2,-h2/2,w2,h2);c.restore();c.restore();return true}
 var paint=(window.rbRaf||function(f){return f})(paintNow),blobT=0;function paintNow(){var N=TODAY_N,ev=N%2===0,p=('0'+N).slice(-2),my=++dBusy;Promise.all([dload('cd/bg_'+p+'.jpg'),dload('cd/fg_'+p+'.webp')]).then(function(r){if(my!==dBusy)return;var c=dctx;c.clearRect(0,0,1600,900);c.drawImage(r[0],0,0,1600,900);var has=dChar(c,ev);c.drawImage(r[1],0,0,1600,900);
@@ -639,8 +641,18 @@ var paint=(window.rbRaf||function(f){return f})(paintNow),blobT=0;function paint
 window.rbDailyPaint=paint;
 if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',function(){paint()});
 $('dFile').addEventListener('change',function(e){var f=e.target.files&&e.target.files[0];if(!f)return;var i=new Image();i.onload=function(){i=window.rbShrink?window.rbShrink(i):i;DS.img=i;DS.trans=window.rbHasAlpha?window.rbHasAlpha(i):true;$('dFinfo').textContent='已選：'+f.name+(DS.trans?'（偵測到去背）':'（沒有去背，會加相框）');paint()};i.onerror=function(){$('dFinfo').textContent='這張圖讀不到，換一張 PNG 或 JPG 試試。'};i.src=URL.createObjectURL(f)});
-[['dSc','sc'],['dX','x'],['dY','y']].forEach(function(a){$(a[0]).addEventListener('input',function(e){DS[a[1]]=+e.target.value;paint()})});
-$('dReset').addEventListener('click',function(){[['dSc',100,'sc'],['dX',0,'x'],['dY',0,'y']].forEach(function(a){$(a[0]).value=a[1];DS[a[2]]=a[1]});paint()});
+[['dSc','sc'],['dX','x'],['dY','y'],['dRot','rot']].forEach(function(a){$(a[0]).addEventListener('input',function(e){DS[a[1]]=+e.target.value;paint()})});
+$('dPsd').addEventListener('click',function(){var b=this,m=$('dPsdMsg');var N=TODAY_N,ev=N%2===0,p=('0'+N).slice(-2);
+ b.disabled=true;b.textContent='PSD 製作中…';
+ (window.agPsd?Promise.resolve():new Promise(function(ok,no){var t=document.createElement('script');t.src='ag-psd.js';t.onload=ok;t.onerror=no;document.head.appendChild(t)})).then(function(){return Promise.all([dload('cd/bg_'+p+'.jpg'),dload('cd/fg_'+p+'.webp')])}).then(function(r){
+  function L(){var c=document.createElement('canvas');c.width=1600;c.height=900;return c}
+  var bg=L();bg.getContext('2d').drawImage(r[0],0,0,1600,900);var ch=L();dChar(ch.getContext('2d'),ev);var fg=L();fg.getContext('2d').drawImage(r[1],0,0,1600,900);
+  var nl=L(),nm=ST.name.trim();if(nm&&window.rbBubble)window.rbBubble(nl.getContext('2d'),nm,ev?300:1300,690,560,DS.col,100);
+  var ls=[['背景',bg],['角色',ch],['前景貼紙',fg],['名字',nl]];
+  var buf=window.agPsd.writePsd({width:1600,height:900,canvas:dcv,children:ls.map(function(l){return {name:l[0],canvas:l[1],left:0,top:0}})},{generateThumbnail:false});
+  var url=URL.createObjectURL(new Blob([buf],{type:'image/vnd.adobe.photoshop'}));var a=document.createElement('a');a.href=url;a.download='飯糰聖誕嘉年華_倒數'+N+'天_分圖層.psd';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},60000);
+  m.textContent='已下載 PSD（背景、角色、前景貼紙、名字 四個圖層）。手機可能無法開 PSD，建議用電腦。'}).catch(function(){m.textContent='PSD 製作失敗（今天的倒數圖可能還在準備中），請重新整理再試一次。'}).then(function(){b.disabled=false;b.textContent='下載分圖層 PSD'})});
+$('dReset').addEventListener('click',function(){[['dSc',100,'sc'],['dX',0,'x'],['dY',0,'y'],['dRot',0,'rot']].forEach(function(a){$(a[0]).value=a[1];DS[a[2]]=a[1]});paint()});
 $('dCol').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;DS.col=b.dataset.v;[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});paint()});
 function getCard(){return cardBlob?Promise.resolve(cardBlob):new Promise(function(ok,no){dcv.toBlob(function(b){b?ok(b):no()},'image/png')})}
 $('dGo').addEventListener('click',function(e){var m=$('dMsg'),href=this.href;if(!open){e.preventDefault();m.textContent=n>10?'每日倒數從 12/15 開始，到時候再來按！':'倒數已經結束囉，12/25 樂園見！';m.hidden=false;return}
