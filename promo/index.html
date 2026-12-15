@@ -61,6 +61,7 @@ nav.in{position:static;background:none;margin:4px 0 0;padding:4px 0}
 .sl{display:grid;grid-template-columns:48px 1fr;align-items:center;gap:8px}.sl label{margin:0}.sl input{padding:0;border:0;accent-color:var(--r)}
 #gcv,#dCv{width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 4px 0 #f3d4d0;background:#eee}
 
+.tabs .tk{display:block;font-size:11px;font-weight:700;opacity:.75}.qtag{display:inline-block;background:var(--r);color:#fff;font-weight:700;font-size:13px;border-radius:999px;padding:3px 12px;margin-bottom:6px}
 .wz-top{position:sticky;top:58px;z-index:4;padding:10px 14px}
 .wz-coin{text-align:center;font-weight:700;color:var(--r2);font-size:17px}.wz-coin b{font-size:28px;color:var(--r);margin:0 4px;display:inline-block}
 .wz-coin b.pop{animation:pop .6s}@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.6)}100%{transform:scale(1)}}
@@ -89,8 +90,8 @@ nav.in{position:static;background:none;margin:4px 0 0;padding:4px 0}
 </head><body><div class="w">
 <h1>飯糰聖誕嘉年華　一鍵造勢包</h1>
 <div class="tabs" role="tablist" aria-label="分頁">
-<button role="tab" id="t-promo" aria-controls="promo" aria-selected="true">造勢任務</button>
-<button role="tab" id="t-daily" aria-controls="daily" aria-selected="false">每日倒數</button>
+<button role="tab" id="t-promo" aria-controls="promo" aria-selected="true">造勢任務<small class="tk">主線任務</small></button>
+<button role="tab" id="t-daily" aria-controls="daily" aria-selected="false">每日倒數<small class="tk">每日任務</small></button>
 <button role="tab" id="t-assets" aria-controls="assets" aria-selected="false">素材包</button>
 <button role="tab" id="t-faq" aria-controls="faq-p" aria-selected="false">常見問題</button>
 </div>
@@ -108,6 +109,7 @@ nav.in{position:static;background:none;margin:4px 0 0;padding:4px 0}
 </section>
 <div class="who" id="who" hidden><span id="whoTxt"></span><span id="sync"></span><button type="button" class="lnk" id="lgOut">登出</button></div>
 <div class="card wz-top">
+<div class="qtag">主線任務｜一次做完，最多 500 飯糰幣</div>
 <div class="wz-coin" aria-live="polite">目前可領 <b id="wzCoin">0</b> 飯糰幣<span id="wzTitle"></span></div>
 <div class="wz-bar" aria-hidden="true"><i id="wzBar"></i></div>
 <ol class="wz-dots" id="wzDots" aria-label="步驟"></ol>
@@ -248,6 +250,7 @@ nav.in{position:static;background:none;margin:4px 0 0;padding:4px 0}
 </div>
 <div class="panel" id="daily" role="tabpanel" aria-labelledby="t-daily" hidden>
 <section class="card">
+<div class="qtag">每日任務｜12/15～12/25 每天都能做</div>
 <h2 id="dHead">每日倒數</h2>
 <p class="hint" id="dSub">12/15～12/25 每天一張倒數圖：放上你的角色和名字，一鍵發倒數推文。每天 +10 飯糰幣（另外算，不佔 500 上限），累計 5 天再送稱號「倒數達人」。</p>
 <canvas id="dCv" width="1600" height="900" aria-label="今天的倒數圖預覽"></canvas>
@@ -265,7 +268,7 @@ nav.in{position:static;background:none;margin:4px 0 0;padding:4px 0}
 <p class="note" id="dMsg" hidden></p>
 <div class="dcal" id="dCal" aria-label="倒數紀錄"></div>
 <p class="hint" id="dStat"></p>
-<p class="hint" id="dMcHint" hidden>還沒在「造勢任務」第 1 步填名字和 Minecraft ID，填好之後按這裡的獎勵才會自動登記。</p>
+<p class="hint" id="dMcHint" hidden>還沒在主線任務（造勢任務）第 1 步填名字和 Minecraft ID，填好之後按這裡的獎勵才會自動登記。</p>
 </section>
 </div>
 <div class="panel" id="assets" role="tabpanel" aria-labelledby="t-assets" hidden>
