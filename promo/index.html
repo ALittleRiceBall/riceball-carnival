@@ -134,7 +134,7 @@ nav.in{position:static;background:none;margin:4px 0 0;padding:4px 0}
 <tr><td>1. 登記名字和 Minecraft ID</td><td class="n">+20</td></tr>
 <tr><td>2. 引用轉推主辦的活動貼文</td><td class="n">+50</td></tr>
 <tr><td>3. 做好自己的直播封面</td><td class="n">+80</td></tr>
-<tr><td>4. 帶著封面發「我要參加」貼文</td><td class="n">+100</td></tr>
+<tr><td>4. 帶著封面發「我要參加」貼文</td><td class="n">+250</td></tr>
 <tr><td>5. 建好 12/25 的 YouTube 待機室或 Twitch 時間表</td><td class="n">+300 和稱號「聖誕先鋒」</td></tr>
 <tr><td>6. 邀朋友報名</td><td class="n">每人 +80，最多 3 人</td></tr>
 <tr><td>7. 送出登記訊息</td><td class="n">領取全部獎勵</td></tr>
@@ -187,7 +187,7 @@ nav.in{position:static;background:none;margin:4px 0 0;padding:4px 0}
 </div>
 </section>
 
-<section class="step card" id="s-post" data-rw="100" data-name="參加貼文">
+<section class="step card" id="s-post" data-rw="250" data-name="參加貼文">
 <h2>帶著封面發一則參加推文</h2>
 <p class="hint">不喜歡就按「換一篇」，滿意就按「一鍵發推（附封面）」。手機會直接帶圖分享；電腦會先把封面複製好，打開 X 後在推文框按 <b>Ctrl+V</b> 貼上你的封面。就算沒貼，推文也會自動顯示活動大圖（第 1 步填了直播連結的話，會顯示你直播的縮圖）。</p>
 <img id="pCover" alt="你的直播封面" class="hero" hidden>
@@ -196,8 +196,9 @@ nav.in{position:static;background:none;margin:4px 0 0;padding:4px 0}
 <input id="pName" class="nm-in" type="text" maxlength="20" placeholder="例如：飯糰泉" autocomplete="off">
 <div class="tpl"><pre id="pTxt"></pre><div class="row"><button type="button" class="btn y" id="pNext">換一篇</button><a class="btn" id="pGo" target="_blank" rel="noopener">一鍵發推（附封面）</a></div><p class="note" id="pKeyHint"><b>電腦：</b>按了會自動複製封面，X 推文框打開後按 <b>Ctrl+V</b>（Mac 按 <b>⌘+V</b>）貼上封面。<br><b>手機：</b>會跳出分享選單，選 X 就會自動帶封面。</p></div>
 <p class="note" id="pPaste" hidden></p>
-<label for="postLink">（選填）貼上你的推文連結</label>
-<input id="postLink" type="url" inputmode="url" placeholder="https://x.com/…" autocomplete="off">
+<label for="postLink">發完後貼上你的推文網址（領獎需要）</label>
+<input id="postLink" type="url" inputmode="url" placeholder="https://x.com/你的帳號/status/…" autocomplete="off">
+<p class="wz-err" id="postErr" role="alert"></p>
 </section>
 
 
@@ -523,7 +524,8 @@ function err(id,m){var e=$(id);if(e)e.textContent=m||''}
 function okLabel(i){var s=steps[i];var r=rwOf(i);if(ST.st[s.id]==='done')return '已完成，下一步';if(s.id==='s-inv')return r?'完成，領 +'+r+' 飯糰幣':'填好朋友名字再領獎';return '完成，領 +'+s.dataset.rw+' 飯糰幣'}
 function validate(i){var s=steps[i];
  if(s.id==='s-me'){var n=ST.name.trim(),m=ST.mc.trim();if(!n){err('meErr','請填你的名字');return false}if(!(API&&AUTH)&&!/^[A-Za-z0-9_]{3,16}$/.test(m)){err('meErr','Minecraft ID 是 3 到 16 個英文字母、數字或底線，請再檢查一下');return false}err('meErr','');return true}
- if(s.id==='s-room'){if(!/^https:\/\/\S+\.\S+/.test(ST.room.trim())){err('roomErr','請貼上待機室或 Twitch 頻道連結（https:// 開頭）');return false}err('roomErr','');return true}
+ if(s.id==='s-post'){if(!/^https:\/\/(www\.|mobile\.)?(x|twitter)\.com\/\w+\/status\/\d+/i.test(ST.post.trim())){err('postErr','請貼上你剛發的推文網址（像 https://x.com/帳號/status/數字），貼好才能領獎');return false}err('postErr','');return true}
+ if(s.id==='s-room'){if(!/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be|twitch\.tv)\/\S+/i.test(ST.room.trim())){err('roomErr','請貼上 YouTube 待機室或 Twitch 頻道網址（https:// 開頭），貼好才能領獎');return false}err('roomErr','');return true}
  if(s.id==='s-inv'){if(!friends().length){err('invErr','至少填一位朋友的名字，或按「跳過」');return false}err('invErr','');return true}
  return true}
 var toastEl=el('div','toast');toastEl.setAttribute('role','status');document.body.appendChild(toastEl);var tt=0;
