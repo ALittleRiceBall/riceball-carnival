@@ -474,11 +474,11 @@ var NPAL={gold:['#fff6b0','#ffb400','#6b3200'],red:['#ffd6d6','#e3263b','#4d0610
 var NFAM='Huninn,"Mochiy Pop One","Zen Maru Gothic","ZCOOL KuaiLe",RBH,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif';
 var nfLoaded={};function nameFont(t){if(!document.fonts||!t||nfLoaded[t])return;nfLoaded[t]=1;var fs=['"Mochiy Pop One"','Huninn','"Zen Maru Gothic"','"ZCOOL KuaiLe"'];Promise.all(fs.map(function(f){return document.fonts.load('400 100px '+f,t).catch(function(){})})).then(function(){draw()})}
 function bubbleText(t,cx,cy,maxW,sz0){nameFont(t);var P=NPAL[S.col]||NPAL.gold;var ch=Array.from(t),sz=sz0||150,gap,ws;
- function meas(){ctx.font='400 '+sz+'px '+NFAM;gap=sz*0.02;ws=ch.map(function(c){return ctx.measureText(c).width});return ws.reduce(function(a,b){return a+b},0)+gap*(ch.length-1)}
+ function meas(){ctx.font='400 '+Math.round(sz*0.85)+'px '+NFAM;gap=sz*0.02;ws=ch.map(function(c){return ctx.measureText(c).width});return ws.reduce(function(a,b){return a+b},0)+gap*(ch.length-1)}
  var tw=meas();while(tw+sz*1.25>maxW&&sz>40){sz-=4;tw=meas()}
  ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.miterLimit=2;
  var pos=[],x=cx-tw/2;ch.forEach(function(c,j){var w=ws[j];pos.push([x+w/2,cy,0]);x+=w+gap});
- var pw=tw+sz*1.25,ph=sz*1.7,px=cx-pw/2,py=cy-ph/2;ctx.save();rr(px,py,pw,ph,ph/2);ctx.fillStyle='#fff';ctx.fill();ctx.restore();
+ var pw=tw+sz*1.25,ph=sz*1.58,px=cx-pw/2,py=cy-ph/2;ctx.save();rr(px,py,pw,ph,ph/2);ctx.fillStyle='#fff';ctx.fill();ctx.restore();
  rr(px,py,pw,ph,ph/2);ctx.lineWidth=sz*0.07;ctx.strokeStyle=P[2];ctx.stroke();rr(px+sz*0.14,py+sz*0.14,pw-sz*0.28,ph-sz*0.28,(ph-sz*0.28)/2);var pg=ctx.createLinearGradient(0,py,0,py+ph);pg.addColorStop(0,P[0]);pg.addColorStop(1,'#fff');ctx.fillStyle=pg;ctx.fill();ctx.setLineDash([sz*0.12,sz*0.1]);ctx.lineWidth=sz*0.035;ctx.strokeStyle=P[1];ctx.stroke();ctx.setLineDash([]);
  function pass(fn){ch.forEach(function(c,j){var q=pos[j];ctx.save();ctx.translate(q[0],q[1]);ctx.rotate(q[2]);fn(c);ctx.restore()})}
  ctx.save();ctx.lineWidth=sz*0.5;ctx.strokeStyle=P[2];pass(function(c){ctx.strokeText(c,0,0)});ctx.restore();
