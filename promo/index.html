@@ -513,13 +513,14 @@ function rbLayers(){return Promise.all([load(bgf(S.bg)),load('gen_'+(S.side==='R
  var sp=L(),sx=sp.getContext('2d'),b=r[2],sw=520,sh=b.height*sw/b.width;sx.shadowColor='rgba(80,20,40,.4)';sx.shadowBlur=14;sx.shadowOffsetY=5;sx.drawImage(b,S.side==='R'?1920-sw-26:26,22,sw,sh);
  var nm=L();if(S.name)window.rbBubble(nm.getContext('2d'),S.name,(S.side==='R'?1440:480),975,760,S.col,120);
  return [['背景',bg],['角色',ch],['Logo與貼紙',ov],['贊助標',sp],['名字',nm]]})}
+function rbParts(dir,name){return fetch(dir+'parts.json').then(function(r){return r.json()}).then(function(j){return Promise.all(j.parts.map(function(p){return new Promise(function(ok,no){var i=new Image();i.onload=function(){var c=document.createElement('canvas');c.width=i.width;c.height=i.height;c.getContext('2d').drawImage(i,0,0);ok({name:p.n,canvas:c,left:p.x,top:p.y})};i.onerror=no;i.src=dir+p.f})})).then(function(ch){return {name:name,opened:true,children:ch}})})}window.rbParts=rbParts;
 function rbLoadPsd(){if(window.agPsd)return Promise.resolve();return new Promise(function(ok,no){var t=document.createElement('script');t.src='ag-psd.js';t.onload=ok;t.onerror=no;document.head.appendChild(t)})}
 document.getElementById('gpsd').addEventListener('click',function(){var b=this,m=document.getElementById('gpsdMsg');if(!S.img){m.textContent='請先選一張角色圖。';return}
- b.disabled=true;b.textContent='PSD 製作中…';rbLoadPsd().then(rbLayers).then(function(ls){
-  var psd={width:1920,height:1080,canvas:cv,children:ls.map(function(l){return {name:l[0],canvas:l[1],left:0,top:0}})};
+ b.disabled=true;b.textContent='PSD 製作中…';rbLoadPsd().then(rbLayers).then(function(ls){return rbParts('gp_'+(S.side==='R'?'L':'R')+S.v+'/','Logo與貼紙').then(function(g){ls[2]=g;return ls})}).then(function(ls){
+  var psd={width:1920,height:1080,canvas:cv,children:ls.map(function(l){return l.length?{name:l[0],canvas:l[1],left:0,top:0}:l})};
   var buf=window.agPsd.writePsd(psd,{generateThumbnail:false});var url=URL.createObjectURL(new Blob([buf],{type:'image/vnd.adobe.photoshop'}));
   var a=document.createElement('a');a.href=url;a.download='飯糰聖誕嘉年華_我的封面_分圖層.psd';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},60000);
-  m.textContent='已下載 PSD（背景、角色、Logo 與貼紙、贊助標、名字 五個圖層）。手機可能無法開 PSD，建議用電腦。'}).catch(function(e){m.textContent='PSD 製作失敗，請重新整理再試一次。'}).then(function(){b.disabled=false;b.textContent='下載分圖層 PSD'})});
+  m.textContent='已下載 PSD（背景、角色、Logo 與每張貼紙、贊助標、名字都是獨立圖層）。手機可能無法開 PSD，建議用電腦。'}).catch(function(e){m.textContent='PSD 製作失敗，請重新整理再試一次。'}).then(function(){b.disabled=false;b.textContent='下載分圖層 PSD'})});
 })();
 
 (function(){
@@ -649,10 +650,10 @@ $('dPsd').addEventListener('click',function(){var b=this,m=$('dPsdMsg');var N=TO
   function L(){var c=document.createElement('canvas');c.width=1600;c.height=900;return c}
   var bg=L();bg.getContext('2d').drawImage(r[0],0,0,1600,900);var ch=L();dChar(ch.getContext('2d'),ev);var fg=L();fg.getContext('2d').drawImage(r[1],0,0,1600,900);
   var nl=L(),nm=ST.name.trim();if(nm&&window.rbBubble)window.rbBubble(nl.getContext('2d'),nm,ev?300:1300,690,560,DS.col,100);
-  var ls=[['背景',bg],['角色',ch],['前景貼紙',fg],['名字',nl]];
-  var buf=window.agPsd.writePsd({width:1600,height:900,canvas:dcv,children:ls.map(function(l){return {name:l[0],canvas:l[1],left:0,top:0}})},{generateThumbnail:false});
+  var ls=[['背景',bg],['角色',ch],['前景貼紙',fg],['名字',nl]];return window.rbParts('cd/p_'+p+'/','前景貼紙').then(function(g){ls[2]=g;return ls},function(){return ls})}).then(function(ls){
+  var buf=window.agPsd.writePsd({width:1600,height:900,canvas:dcv,children:ls.map(function(l){return l.length?{name:l[0],canvas:l[1],left:0,top:0}:l})},{generateThumbnail:false});
   var url=URL.createObjectURL(new Blob([buf],{type:'image/vnd.adobe.photoshop'}));var a=document.createElement('a');a.href=url;a.download='飯糰聖誕嘉年華_倒數'+N+'天_分圖層.psd';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},60000);
-  m.textContent='已下載 PSD（背景、角色、前景貼紙、名字 四個圖層）。手機可能無法開 PSD，建議用電腦。'}).catch(function(){m.textContent='PSD 製作失敗（今天的倒數圖可能還在準備中），請重新整理再試一次。'}).then(function(){b.disabled=false;b.textContent='下載分圖層 PSD'})});
+  m.textContent='已下載 PSD（背景、角色、每張前景貼紙、名字都是獨立圖層）。手機可能無法開 PSD，建議用電腦。'}).catch(function(){m.textContent='PSD 製作失敗（今天的倒數圖可能還在準備中），請重新整理再試一次。'}).then(function(){b.disabled=false;b.textContent='下載分圖層 PSD'})});
 $('dReset').addEventListener('click',function(){[['dSc',100,'sc'],['dX',0,'x'],['dY',0,'y'],['dRot',0,'rot']].forEach(function(a){$(a[0]).value=a[1];DS[a[2]]=a[1]});paint()});
 $('dCol').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;DS.col=b.dataset.v;[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});paint()});
 function getCard(){return cardBlob?Promise.resolve(cardBlob):new Promise(function(ok,no){dcv.toBlob(function(b){b?ok(b):no()},'image/png')})}
