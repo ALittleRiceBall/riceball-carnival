@@ -162,8 +162,8 @@ nav.in{position:static;background:none;margin:4px 0 0;padding:4px 0}
 <div class="pv"><canvas id="gcv" width="1920" height="1080" aria-label="封面預覽"></canvas>
 <div class="adj"><p class="hint"><b>微調角色</b>（邊看上面預覽邊拉）</p>
 <div class="sl"><label for="gsc">大小</label><input id="gsc" type="range" min="15" max="300" value="100"></div>
-<div class="sl"><label for="gx">左右</label><input id="gx" type="range" min="-1200" max="1200" value="0"></div>
-<div class="sl"><label for="gy">上下</label><input id="gy" type="range" min="-1000" max="1000" value="0"></div>
+<div class="sl"><label for="gx">左右</label><input id="gx" type="range" min="-2400" max="2400" value="0"></div>
+<div class="sl"><label for="gy">上下</label><input id="gy" type="range" min="-2000" max="2000" value="0"></div>
 <div class="sl"><label for="grot">旋轉</label><input id="grot" type="range" min="-180" max="180" value="0"></div>
 <button type="button" class="btn y" id="greset">角色位置重設</button>
 </div></div>
@@ -260,8 +260,8 @@ nav.in{position:static;background:none;margin:4px 0 0;padding:4px 0}
 <div class="pv"><canvas id="dCv" width="1600" height="900" aria-label="今天的倒數圖預覽"></canvas>
 <div class="adj"><p class="hint"><b>微調角色</b>（邊看上面預覽邊拉）</p>
 <div class="sl"><label for="dSc">大小</label><input id="dSc" type="range" min="15" max="300" value="100"></div>
-<div class="sl"><label for="dX">左右</label><input id="dX" type="range" min="-1000" max="1000" value="0"></div>
-<div class="sl"><label for="dY">上下</label><input id="dY" type="range" min="-900" max="900" value="0"></div>
+<div class="sl"><label for="dX">左右</label><input id="dX" type="range" min="-2000" max="2000" value="0"></div>
+<div class="sl"><label for="dY">上下</label><input id="dY" type="range" min="-1800" max="1800" value="0"></div>
 <button type="button" class="btn y" id="dReset">角色位置重設</button>
 </div></div>
 <label class="up" for="dFile">上傳你的角色圖（去背 PNG 最好看）</label>
@@ -496,7 +496,7 @@ function bubbleText(t,cx,cy,maxW,sz0){nameFont(t);var P=NPAL[S.col]||NPAL.gold;v
 var busy=0;
 var draw=rbRaf(drawNow);function drawNow(){if(!started)return;var my=++busy;Promise.all([load(bgf(S.bg)),load('gen_'+(S.side==='R'?'L':'R')+S.v+'.png'),load('sponsor_badge.png')]).then(function(r){if(my!==busy)return;
  ctx.clearRect(0,0,1920,1080);ctx.drawImage(r[0],0,0,1920,1080);drawChar();ctx.drawImage(r[1],0,0,1920,1080);var sp=r[2],sw=520,sh=sp.height*sw/sp.width;ctx.save();ctx.shadowColor='rgba(80,20,40,.4)';ctx.shadowBlur=14;ctx.shadowOffsetY=5;ctx.drawImage(sp,S.side==='R'?1920-sw-26:26,22,sw,sh);ctx.restore();
- if(S.name){var nx=(S.side==='R'?1440:480)+S.x*0.5;nx=Math.max(380,Math.min(1540,nx));window.rbBubble(ctx,S.name,nx,975,760,S.col,120)}
+ if(S.name){var nx=(S.side==='R'?1440:480);window.rbBubble(ctx,S.name,nx,975,760,S.col,120)}
  if(!S.img){ctx.save();ctx.fillStyle='rgba(255,255,255,.82)';var px=S.side==='R'?1060:100;rr(px,300,760,300,40);ctx.fill();ctx.fillStyle='#c9304a';ctx.font='700 56px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('角色會放在這裡',px+380,420);ctx.font='400 36px sans-serif';ctx.fillText('先在上面選一張圖片',px+380,500);ctx.restore()}
 }).catch(function(){})}
 document.getElementById('gmake').addEventListener('click',function(){var b=this;if(!S.img){b.textContent='請先選一張角色圖';setTimeout(function(){b.textContent='產生封面圖'},1800);return}
