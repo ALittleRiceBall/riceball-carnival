@@ -475,7 +475,7 @@ var NFAM='Huninn,"Mochiy Pop One","Zen Maru Gothic","ZCOOL KuaiLe",RBH,"PingFang
 var nfLoaded={};function nameFont(t){if(!document.fonts||!t||nfLoaded[t])return;nfLoaded[t]=1;var fs=['"Mochiy Pop One"','Huninn','"Zen Maru Gothic"','"ZCOOL KuaiLe"'];Promise.all(fs.map(function(f){return document.fonts.load('400 100px '+f,t).catch(function(){})})).then(function(){draw()})}
 function bubbleText(t,cx,cy,maxW,sz0){nameFont(t);var P=NPAL[S.col]||NPAL.gold;var ch=Array.from(t),sz=sz0||150,gap,ws;
  function meas(){ctx.font='400 '+sz+'px '+NFAM;gap=sz*0.02;ws=ch.map(function(c){return ctx.measureText(c).width});return ws.reduce(function(a,b){return a+b},0)+gap*(ch.length-1)}
- var tw=meas();while(tw+sz*1.75>maxW&&sz>40){sz-=4;tw=meas()}
+ var tw=meas();while(tw+sz*1.25>maxW&&sz>40){sz-=4;tw=meas()}
  ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.miterLimit=2;
  var pos=[],x=cx-tw/2;ch.forEach(function(c,j){var w=ws[j];pos.push([x+w/2,cy,0]);x+=w+gap});
  var pw=tw+sz*1.75,ph=sz*2.0,px=cx-pw/2,py=cy-ph/2;ctx.save();rr(px,py,pw,ph,ph/2);ctx.fillStyle='#fff';ctx.fill();ctx.restore();
