@@ -59,7 +59,7 @@ nav.in{position:static;background:none;margin:4px 0 0;padding:4px 0}
 .bgb img{width:100%;border-radius:8px;display:block}.bgb.on{border-color:var(--r)}
 .seg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.seg button{flex:1 1 140px;border:2px solid #ffc7c1;background:#fff;border-radius:999px;padding:9px;font-weight:700;font-size:15px;font-family:inherit;color:var(--r);cursor:pointer}.seg button.on{background:var(--r);color:#fff;border-color:var(--r)}
 .sl{display:grid;grid-template-columns:48px 1fr;align-items:center;gap:8px}.sl label{margin:0}.sl input{padding:0;border:0;accent-color:var(--r)}
-#gcv{width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 4px 0 #f3d4d0;background:#eee}
+#gcv,#dCv{width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 4px 0 #f3d4d0;background:#eee}
 
 .wz-top{position:sticky;top:58px;z-index:4;padding:10px 14px}
 .wz-coin{text-align:center;font-weight:700;color:var(--r2);font-size:17px}.wz-coin b{font-size:28px;color:var(--r);margin:0 4px;display:inline-block}
@@ -249,11 +249,19 @@ nav.in{position:static;background:none;margin:4px 0 0;padding:4px 0}
 <div class="panel" id="daily" role="tabpanel" aria-labelledby="t-daily" hidden>
 <section class="card">
 <h2 id="dHead">每日倒數</h2>
-<p class="hint" id="dSub">12/16～12/25 每天按一次，幫主辦的倒數推文引用轉推。每天 +10 飯糰幣（另外算，不佔 500 上限），累計 5 天再送稱號「倒數達人」。</p>
-<img id="dImg" class="hero" alt="今天的倒數卡">
+<p class="hint" id="dSub">12/15～12/25 每天一張倒數圖：放上你的角色和名字，一鍵發倒數推文。每天 +10 飯糰幣（另外算，不佔 500 上限），累計 5 天再送稱號「倒數達人」。</p>
+<canvas id="dCv" width="1600" height="900" aria-label="今天的倒數圖預覽"></canvas>
+<label class="up" for="dFile">上傳你的角色圖（去背 PNG 最好看）</label>
+<input id="dFile" type="file" accept="image/*" class="vh">
+<p class="hint" id="dFinfo">還沒選圖片。做過直播封面的話會自動用同一張。圖片只在你的瀏覽器裡合成，不會上傳。</p>
 <label for="dName">你的名字</label>
-<input id="dName" class="nm-in" type="text" maxlength="20" placeholder="例如：飯糰泉" autocomplete="off">
-<div class="tpl"><pre id="dTxt"></pre><div class="row"><button type="button" class="btn y" id="dNext">換一篇</button><a class="btn" id="dGo" target="_blank" rel="noopener">一鍵引用轉推</a></div></div>
+<input id="dName" class="nm-in" type="text" maxlength="16" placeholder="例如：飯糰泉" autocomplete="off">
+<div class="seg cols" id="dCol"><button type="button" data-v="gold" class="on"><i style="background:linear-gradient(#fff6b0,#ffb400);border-color:#6b3200"></i>金黃</button><button type="button" data-v="red"><i style="background:linear-gradient(#ffd6d6,#e3263b);border-color:#4d0610"></i>聖誕紅</button><button type="button" data-v="green"><i style="background:linear-gradient(#e3ffd6,#2fa84f);border-color:#0b3518"></i>冬青綠</button><button type="button" data-v="blue"><i style="background:linear-gradient(#e8f7ff,#3a9cff);border-color:#0a2a5e"></i>冰雪藍</button><button type="button" data-v="white"><i style="background:linear-gradient(#ffffff,#e6ecf5);border-color:#b3122e"></i>雪白</button></div>
+<div class="sl"><label for="dSc">大小</label><input id="dSc" type="range" min="15" max="300" value="100"></div>
+<div class="sl"><label for="dX">左右</label><input id="dX" type="range" min="-1000" max="1000" value="0"></div>
+<div class="sl"><label for="dY">上下</label><input id="dY" type="range" min="-900" max="900" value="0"></div>
+<button type="button" class="btn y" id="dReset">角色位置重設</button>
+<div class="tpl"><pre id="dTxt"></pre><div class="row"><button type="button" class="btn y" id="dNext">換一篇</button><a class="btn" id="dGo" target="_blank" rel="noopener">一鍵發倒數推文</a></div></div>
 <p class="note" id="dMsg" hidden></p>
 <div class="dcal" id="dCal" aria-label="倒數紀錄"></div>
 <p class="hint" id="dStat"></p>
@@ -426,13 +434,14 @@ function start(){if(started)return;started=true;
  try{var f=new FontFace('RBH','url(rbfont.woff2)');f.load().then(function(ff){document.fonts.add(ff);fontOK=true;draw()}).catch(function(){})}catch(e){}
  var box=document.getElementById('gbgs');BG.forEach(function(b){var d=el('button','bgb'+(b[0]===S.bg?' on':''));d.type='button';var im=el('img');im.src=bgf(b[0],1);im.alt='';d.appendChild(im);d.appendChild(el('span',null,b[1]));d.addEventListener('click',function(){S.bg=b[0];[].forEach.call(box.children,function(c){c.classList.remove('on')});d.classList.add('on');draw()});box.appendChild(d)});
  draw()}
-window.rbGenStart=start;
+window.rbGenStart=start;window.rbHasAlpha=hasAlpha;
+window.rbBubble=function(c2,t,cx,cy,mw,col,sz){var o=ctx,oc=S.col;ctx=c2;S.col=col||'gold';try{bubbleText(t,cx,cy,mw,sz)}finally{ctx=o;S.col=oc}};
 function seg(id,key){var g=document.getElementById(id);g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S[key]=b.dataset.v;[].forEach.call(g.children,function(c){c.classList.toggle('on',c===b)});draw()})}
 seg('gside','side');seg('gcol','col');seg('gvar','v');seg('gframe','frame');
 ['gsc','gx','gy','grot'].forEach(function(id){document.getElementById(id).addEventListener('input',function(e){S[{gsc:'sc',gx:'x',gy:'y',grot:'rot'}[id]]=+e.target.value;draw()})});
 document.getElementById('greset').addEventListener('click',function(){[['gsc',100,'sc'],['gx',0,'x'],['gy',0,'y'],['grot',0,'rot']].forEach(function(a){document.getElementById(a[0]).value=a[1];S[a[2]]=a[1]});draw()});
 document.getElementById('gname').addEventListener('input',function(e){S.name=e.target.value.trim();draw()});
-document.getElementById('gfile').addEventListener('change',function(e){var f=e.target.files&&e.target.files[0];if(!f)return;var u=URL.createObjectURL(f);var i=new Image();i.onload=function(){S.img=i;S.trans=hasAlpha(i);document.getElementById('gfinfo').textContent='已選：'+f.name+(S.trans?'（偵測到去背）':'（沒有去背，會加相框）');document.getElementById('gout').hidden=true;draw()};i.onerror=function(){document.getElementById('gfinfo').textContent='這張圖讀不到，換一張 PNG 或 JPG 試試。'};i.src=u});
+document.getElementById('gfile').addEventListener('change',function(e){var f=e.target.files&&e.target.files[0];if(!f)return;var u=URL.createObjectURL(f);var i=new Image();i.onload=function(){S.img=i;S.trans=hasAlpha(i);window.rbCharImg=i;window.rbCharTrans=S.trans;if(window.rbDailyDraw)window.rbDailyDraw();document.getElementById('gfinfo').textContent='已選：'+f.name+(S.trans?'（偵測到去背）':'（沒有去背，會加相框）');document.getElementById('gout').hidden=true;draw()};i.onerror=function(){document.getElementById('gfinfo').textContent='這張圖讀不到，換一張 PNG 或 JPG 試試。'};i.src=u});
 function hasAlpha(i){var c=document.createElement('canvas');c.width=64;c.height=64;var x=c.getContext('2d');x.drawImage(i,0,0,64,64);var d=x.getImageData(0,0,64,64).data,n=0,t=0;for(var k=0;k<64;k++){[[k,0],[k,63],[0,k],[63,k]].forEach(function(p){t++;if(d[(p[1]*64+p[0])*4+3]<200)n++})}return n/t>0.15}
 function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
 function drawChar(){var i=S.img;if(!i)return;var cx=(S.side==='R'?1440:480)+S.x,k=S.sc/100;var framed=S.frame==='on'||(S.frame==='auto'&&!S.trans);
@@ -445,7 +454,7 @@ function drawChar(){var i=S.img;if(!i)return;var cx=(S.side==='R'?1440:480)+S.x,
 var NPAL={gold:['#fff6b0','#ffb400','#6b3200'],red:['#ffd6d6','#e3263b','#4d0610'],green:['#e3ffd6','#2fa84f','#0b3518'],blue:['#e8f7ff','#3a9cff','#0a2a5e'],white:['#ffffff','#e6ecf5','#b3122e']};
 var NFAM='Huninn,"Mochiy Pop One","Zen Maru Gothic","ZCOOL KuaiLe",RBH,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif';
 var nfLoaded={};function nameFont(t){if(!document.fonts||!t||nfLoaded[t])return;nfLoaded[t]=1;var fs=['"Mochiy Pop One"','Huninn','"Zen Maru Gothic"','"ZCOOL KuaiLe"'];Promise.all(fs.map(function(f){return document.fonts.load('400 100px '+f,t).catch(function(){})})).then(function(){draw()})}
-function bubbleText(t,cx,cy,maxW){nameFont(t);var P=NPAL[S.col]||NPAL.gold;var ch=Array.from(t),sz=150,gap,ws;
+function bubbleText(t,cx,cy,maxW,sz0){nameFont(t);var P=NPAL[S.col]||NPAL.gold;var ch=Array.from(t),sz=sz0||150,gap,ws;
  function meas(){ctx.font='400 '+sz+'px '+NFAM;gap=sz*0.02;ws=ch.map(function(c){return ctx.measureText(c).width});return ws.reduce(function(a,b){return a+b},0)+gap*(ch.length-1)}
  var tw=meas();while(tw+sz*1.25>maxW&&sz>40){sz-=4;tw=meas()}
  ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.miterLimit=2;
@@ -552,8 +561,8 @@ if(API){$('lgMc').value=(AUTH&&AUTH.mc)||ST.mc||'';
  if(AUTH){call({action:'login',mc:AUTH.mc,pin:AUTH.pin}).then(function(r){if(r&&r.ok&&r.state&&r.state.st){for(var k in ST){if(r.state[k]!=null)ST[k]=r.state[k]}render()}syncTxt('已同步 ✓')}).catch(function(){syncTxt('離線中',true)})}}
 applyAuth();
 (function(){var D0=Date.UTC(2026,11,25);function tpeDate(){var d=new Date(Date.now()+8*3600e3);return d.toISOString().slice(0,10)}
-var today=(location.search.match(/[?&]day=(\d{4}-\d\d-\d\d)/)||[])[1]||tpeDate(),n=Math.round((D0-Date.parse(today+'T00:00:00Z'))/864e5),DAYS=[];for(var k=9;k>=0;k--){DAYS.push(new Date(D0-k*864e5).toISOString().slice(0,10))}
-var open=n>=0&&n<=9,QT={},di=0;if(!ST.daily)ST.daily={};
+var today=(location.search.match(/[?&]day=(\d{4}-\d\d-\d\d)/)||[])[1]||tpeDate(),n=Math.round((D0-Date.parse(today+'T00:00:00Z'))/864e5),DAYS=[];for(var k=10;k>=0;k--){DAYS.push(new Date(D0-k*864e5).toISOString().slice(0,10))}
+var open=n>=0&&n<=10,QT={},di=0;if(!ST.daily)ST.daily={};
 var DSIG='主辦 @ALittleRiceBall｜鑽石託管贊助',DHT='#飯糰聖誕嘉年華 #Minecraft #VTuber #台V #聖誕節';
 function J(){return [].slice.call(arguments).filter(function(x){return x}).join('\n\n')}
 function cnt(n){return n===0?'就是今天！':n===1?'就是明天！':'倒數 '+n+' 天！'}
@@ -565,27 +574,45 @@ function(n,nm){return J('✨ '+cnt(n)+' 好期待！',nm+' 已經準備好去 Mi
 function(n,nm){return J('🔔 叮叮噹～'+cnt(n),nm+' 跟大家一起倒數「飯糰聖誕嘉年華」🎡\n12/25（五）21:00 開園',DSIG,DHT)},
 function(n,nm){return J('🍙 '+nm+' 幫忙倒數！'+cnt(n),'聖誕夜就在 Minecraft 聖誕樂園一起玩到半夜🎆\n12/25（五）21:00',DSIG,DHT)}
 ];
-var TODAY_N=Math.max(0,Math.min(9,n)),url=function(){return QT[today]||''};
+var TODAY_N=Math.max(0,Math.min(10,n)),url=function(){return QT[today]||''};
 di=Math.floor(Math.random()*DP.length);
 function nmx(){return ST.name.trim()||'我'}
 function text(){return DP[di](TODAY_N,nmx())}
 function draw(){var t=text();$('dTxt').textContent=t+(url()?'\n\n（下面會附上主辦今天的倒數推文）':'');$('dGo').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(t)+(url()?'&url='+encodeURIComponent(url()):'');
- var src='cd_'+('0'+TODAY_N).slice(-2)+'.jpg';if($('dImg').getAttribute('src')!==src)$('dImg').src=src;
- $('dHead').textContent=open?'今天 '+today.slice(5).replace('-','/')+'｜'+cnt(n):(n>9?'每日倒數 12/16 開始':'倒數結束，12/25 見！');
+ $('dHead').textContent=open?'今天 '+today.slice(5).replace('-','/')+'｜'+cnt(n):(n>10?'每日倒數 12/15 開始':'倒數結束，12/25 見！');
  var c=$('dCal');c.textContent='';DAYS.forEach(function(d){var e=el('span',(ST.daily[d]?'on':'')+(d===today?' now':'')+(d>today?' fut':''),d.slice(5).replace('-','/'));c.appendChild(e)});
  var k=dDays();$('dStat').textContent='已完成 '+k+' 天，每日倒數獎勵 '+Math.min(100,k*10)+' 飯糰幣'+(k>=5?'＋稱號「倒數達人」':'（再 '+(5-k)+' 天拿稱號「倒數達人」）');
- $('dGo').textContent=ST.daily[today]?'今天已完成，再發一次':'一鍵引用轉推 +10';
+ $('dGo').textContent=ST.daily[today]?'今天已完成，再發一次':'一鍵發倒數推文 +10';paint();
  $('dMcHint').hidden=!!(ST.name.trim()&&ST.mc.trim())}
 window.rbDailyDraw=draw;
 $('dNext').addEventListener('click',function(){di=(di+1+Math.floor(Math.random()*(DP.length-1)))%DP.length;draw()});
 function silentReg(){if(!(window.self===window.top)||!ST.name.trim()||!ST.mc.trim())return;try{fetch('https://docs.google.com/forms/d/e/1FAIpQLSfZs2KbKF0k4Ykc8d-N72orjcgn39Iezx4j4YfBRr2NtsTYEg/formResponse',{method:'POST',mode:'no-cors',body:regData()}).then(function(){ST.sent=Date.now();save()}).catch(function(){})}catch(e){}}
-var cardBlob=null;function getCard(){if(cardBlob)return Promise.resolve(cardBlob);var i=$('dImg');return new Promise(function(ok,no){if(!i.complete||!i.naturalWidth)return no();var c=document.createElement('canvas');c.width=i.naturalWidth;c.height=i.naturalHeight;c.getContext('2d').drawImage(i,0,0);c.toBlob(function(pb){cardBlob=pb;ok(pb)},'image/png')})}
-$('dImg').addEventListener('load',function(){cardBlob=null;getCard().catch(function(){})});
-$('dGo').addEventListener('click',function(e){var m=$('dMsg'),href=this.href;if(!open){e.preventDefault();m.textContent=n>9?'每日倒數從 12/16 開始，到時候再來按！':'倒數已經結束囉，12/25 樂園見！';m.hidden=false;return}
+var cardBlob=null,DS={sc:100,x:0,y:0,col:'gold',img:null,trans:true},dcv=$('dCv'),dctx=dcv.getContext('2d'),dc={},dBusy=0;
+function dload(src){if(dc[src])return dc[src];dc[src]=new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i)};i.onerror=function(){delete dc[src];no()};i.src=src});return dc[src]}
+function drr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function dChar(c,ev){var i=DS.img||window.rbCharImg;if(!i)return false;var tr=DS.img?DS.trans:window.rbCharTrans!==false;var cx=(ev?300:1300)+DS.x,k=DS.sc/100;
+ if(tr){var tall=i.height/i.width>1.35,h,w,y;if(tall){h=1950*k;w=i.width*h/i.height;y=70+DS.y}else{h=780*k;w=i.width*h/i.height;if(w>900*k){w=900*k;h=i.height*w/i.width}y=900-h+DS.y}
+  c.save();c.shadowColor='#fff';c.shadowBlur=0;[[-8,0],[8,0],[0,-8],[0,8],[-6,-6],[6,6],[-6,6],[6,-6]].forEach(function(o){c.shadowOffsetX=o[0];c.shadowOffsetY=o[1];c.drawImage(i,cx-w/2,y,w,h)});c.restore();
+  c.save();c.shadowColor='rgba(80,20,40,.4)';c.shadowBlur=24;c.shadowOffsetY=10;c.drawImage(i,cx-w/2,y,w,h);c.restore();return true}
+ var mw=620*k,mh=560*k,s=Math.min(mw/i.width,mh/i.height),w2=i.width*s,h2=i.height*s,cy=420+DS.y;c.save();c.translate(cx,cy);c.rotate((ev?-3:3)*Math.PI/180);
+ c.shadowColor='rgba(80,20,40,.45)';c.shadowBlur=26;c.shadowOffsetY=10;drr(c,-w2/2-22,-h2/2-22,w2+44,h2+44,34);c.fillStyle='#fff';c.fill();c.shadowColor='transparent';c.lineWidth=7;c.strokeStyle='#7a1c28';c.stroke();
+ c.save();drr(c,-w2/2,-h2/2,w2,h2,20);c.clip();c.drawImage(i,-w2/2,-h2/2,w2,h2);c.restore();c.restore();return true}
+function paint(){var N=TODAY_N,ev=N%2===0,p=('0'+N).slice(-2),my=++dBusy;Promise.all([dload('cd/bg_'+p+'.jpg'),dload('cd/fg_'+p+'.webp')]).then(function(r){if(my!==dBusy)return;var c=dctx;c.clearRect(0,0,1600,900);c.drawImage(r[0],0,0,1600,900);var has=dChar(c,ev);c.drawImage(r[1],0,0,1600,900);
+ var nm=ST.name.trim();if(nm&&window.rbBubble)window.rbBubble(c,nm,ev?300:1300,690,560,DS.col,100);
+ if(!has){c.save();c.fillStyle='rgba(255,255,255,.85)';var px=ev?40:1020;drr(c,px,250,540,230,36);c.fill();c.fillStyle='#c9304a';c.font='700 46px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('你的角色放這裡',px+270,335);c.font='400 30px sans-serif';c.fillText('在下面上傳角色圖',px+270,405);c.restore()}
+ cardBlob=null;dcv.toBlob(function(b){if(my===dBusy)cardBlob=b},'image/png')}).catch(function(){var c=dctx;c.clearRect(0,0,1600,900);c.fillStyle='#fff3f1';c.fillRect(0,0,1600,900);c.fillStyle='#c9304a';c.font='700 60px sans-serif';c.textAlign='center';c.fillText('今天的倒數圖準備中，晚點再來看看',800,450)})}
+window.rbDailyPaint=paint;
+if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',function(){paint()});
+$('dFile').addEventListener('change',function(e){var f=e.target.files&&e.target.files[0];if(!f)return;var i=new Image();i.onload=function(){DS.img=i;DS.trans=window.rbHasAlpha?window.rbHasAlpha(i):true;$('dFinfo').textContent='已選：'+f.name+(DS.trans?'（偵測到去背）':'（沒有去背，會加相框）');paint()};i.onerror=function(){$('dFinfo').textContent='這張圖讀不到，換一張 PNG 或 JPG 試試。'};i.src=URL.createObjectURL(f)});
+[['dSc','sc'],['dX','x'],['dY','y']].forEach(function(a){$(a[0]).addEventListener('input',function(e){DS[a[1]]=+e.target.value;paint()})});
+$('dReset').addEventListener('click',function(){[['dSc',100,'sc'],['dX',0,'x'],['dY',0,'y']].forEach(function(a){$(a[0]).value=a[1];DS[a[2]]=a[1]});paint()});
+$('dCol').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;DS.col=b.dataset.v;[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});paint()});
+function getCard(){return cardBlob?Promise.resolve(cardBlob):new Promise(function(ok,no){dcv.toBlob(function(b){b?ok(b):no()},'image/png')})}
+$('dGo').addEventListener('click',function(e){var m=$('dMsg'),href=this.href;if(!open){e.preventDefault();m.textContent=n>10?'每日倒數從 12/15 開始，到時候再來按！':'倒數已經結束囉，12/25 樂園見！';m.hidden=false;return}
  var first=!ST.daily[today];ST.daily[today]=1;save();render();draw();if(first){toast('+10 飯糰幣！',dDays()===5?'還拿到稱號「倒數達人」':'每日倒數第 '+dDays()+' 天')}silentReg();
  var b=cardBlob,mob=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
- if(b&&mob&&navigator.canShare){var f=new File([b],'倒數卡.png',{type:'image/png'});if(navigator.canShare({files:[f]})){e.preventDefault();navigator.share({files:[f],text:text()+(url()?'\n'+url():'')}).catch(function(){window.open(href,'_blank')});return}}
- if(b&&navigator.clipboard&&window.ClipboardItem&&!mob){e.preventDefault();navigator.clipboard.write([new ClipboardItem({'image/png':b})]).then(function(){m.innerHTML='<b>倒數卡已經複製好了！</b>想附圖的話，在 X 推文框按 <b>Ctrl+V</b>（Mac 按 <b>⌘+V</b>）貼上。';m.hidden=false},function(){}).then(function(){var w=window.open(href,'_blank');if(!w){m.innerHTML+='<br><a class="btn" target="_blank" rel="noopener" href="'+href+'">打開 X 推文框</a>';m.hidden=false}})}});
+ if(b&&mob&&navigator.canShare){var f=new File([b],'倒數圖.png',{type:'image/png'});if(navigator.canShare({files:[f]})){e.preventDefault();navigator.share({files:[f],text:text()+(url()?'\n'+url():'')}).catch(function(){window.open(href,'_blank')});return}}
+ if(b&&navigator.clipboard&&window.ClipboardItem&&!mob){e.preventDefault();navigator.clipboard.write([new ClipboardItem({'image/png':b})]).then(function(){m.innerHTML='<b>倒數圖已經複製好了！</b>想附圖的話，在 X 推文框按 <b>Ctrl+V</b>（Mac 按 <b>⌘+V</b>）貼上。';m.hidden=false},function(){}).then(function(){var w=window.open(href,'_blank');if(!w){m.innerHTML+='<br><a class="btn" target="_blank" rel="noopener" href="'+href+'">打開 X 推文框</a>';m.hidden=false}})}});
 fetch('daily.json?'+Math.floor(Date.now()/60000)).then(function(r){return r.ok?r.json():{}}).then(function(j){QT=j||{};draw()}).catch(function(){draw()});
 $('dName').addEventListener('input',draw);
 draw()})();
